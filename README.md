@@ -50,8 +50,8 @@ pak::pak("wep69/CCAflow")
 # 2. Pinned release tag (recommended for reproducibility)
 pak::pak("wep69/CCAflow@v0.9.3.9018")
 
-# 3. From the source tarball attached to the GitHub release
-pak::local_install("path/to/CCAflow_0.9.3.9018.tar.gz")
+# 3. From the source tarball attached to the GitHub release (pak's local:: source)
+pak::pak("local::path/to/CCAflow_0.9.3.9018.tar.gz")
 ```
 
 ### With base R (local source tarball)
