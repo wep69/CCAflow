@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "label_invariance": {
+      "pass": true,
+      "value": null
+    },
+    "pair_denominator": {
+      "pass": true,
+      "value": null
+    },
+    "noise_not_cluster": {
+      "pass": true,
+      "value": null
+    },
+    "bounds": {
+      "pass": true,
+      "value": null
+    },
+    "coverage_rejection": {
+      "pass": true,
+      "value": null
+    },
+    "coverage_acceptance": {
+      "pass": true,
+      "value": null
+    },
+    "consensus_partition": {
+      "pass": true,
+      "value": null
+    },
+    "all_noise_undefined": {
+      "pass": true,
+      "value": null
+    }
+  },
+  "passed": 8,
+  "total": 8
+}

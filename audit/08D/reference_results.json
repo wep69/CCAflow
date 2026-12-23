@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "attempted_mass_one": true,
+    "conditional_mass_one": true,
+    "unknown_preserved": true,
+    "fractional_ties_preserved": true,
+    "failure_bounds": true,
+    "all_invalid_mass_unknown": true
+  },
+  "metrics": {
+    "lower": 0.5,
+    "conditional": 0.6666666666666666,
+    "upper": 0.75,
+    "unknown": [
+      0.25,
+      0.25
+    ]
+  },
+  "passed": 6,
+  "total": 6
+}

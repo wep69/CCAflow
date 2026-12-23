@@ -1,0 +1,31 @@
+{
+  "phase": "05E",
+  "checks": {
+    "counts_partition": true,
+    "unknown_not_rejection": true,
+    "long_table_cardinality": true,
+    "distinct_labels": true
+  },
+  "passed": 4,
+  "total": 4,
+  "reference": {
+    "selection_counts_by_rule": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "scope": "Independent mathematical reference; R implementation not executed"
+}

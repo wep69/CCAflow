@@ -1,0 +1,74 @@
+---
+title: "Cross-validation and tuning"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Cross-validation and tuning}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Cross-validation and tuning.](figures/infographics/37-cross-validation.svg)
+
+## Scientific question
+
+How can hyperparameters be selected without rewarding failed folds?
+
+## Statistical approach
+
+Choose a partition at the correct experimental unit, tune exclusively inside training, record every attempt and evaluate the selected fit on independent holdout data. Compare signed external score correlations to training correlations.
+
+The methodological background for this topic includes [@Helmer2024Stability]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("moderate",n=120,seed=37)
+v <- cca_validate(d$X,d$Y,method="ridge",params=list(ncomp=2),folds=4,repeats=2,seed=37)
+cca_validation_audit(v)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Do not use an external holdout to choose the winner and then report it as independent validation. Grouped and temporal partition assumptions need scientific justification.
+
+## Exercise and review
+
+Induce a failed fold and inspect the validation ledger rather than silently averaging only successful folds. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Cross-validation estimates performance under a specified partition rule. A tuning procedure chooses hyperparameters using training folds, and nested validation separates this decision from evaluation. Fold estimates can be dependent because training sets overlap. A failed fold is part of the evaluation, not an invitation to report the mean of a favorable subset. A held-out score correlation is signed after fixing the training orientation.
+
+## Decision framework and interpretation
+
+For grouped samples split by the independent group; for serial observations use a temporal rule with leakage control. Fit preprocessing, selection and regularization in each training partition. Compare methods on shared folds with all attempts recorded. Distinguish descriptive Monte Carlo or fold variability from uncertainty for a new study. A declared independent test set must not be reused to tune the final model.
+
+## Worked reasoning exercise
+
+If a method has four successful folds with correlation 0.8 and a fifth failed fold, reporting 0.8 alone hides availability of only 80 percent. Record the failed fold and apply the prespecified eligibility rule. Do not assign a fabricated correlation to the failure or retune on the held-out observations.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_validate-01` | Classical fixed estimator folds | `inference-validation.Rd:179` | NORMAL_TOPIC |
+| `cca_validate-02` | High-dimensional ridge folds | `inference-validation.Rd:184` | NORMAL_TOPIC |
+| `cca_validate-03` | Nonlinear kernel folds | `inference-validation.Rd:190` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/11.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

@@ -1,0 +1,32 @@
+{
+  "parent": "CCAflow_0.9.3.9006_source_12A.tar.gz",
+  "parent_sha256": "096d5d690de2c9672c7aaec54e23ce856965bb0fe4b3b85d7a5bc5433193f0d1",
+  "changed": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/alignment-06b.R",
+    "R/inference-06c.R",
+    "R/inference-diagnostics.R",
+    "R/plots-tables.R",
+    "R/report-version.R",
+    "R/resampling-06a.R",
+    "README.md",
+    "man/inference-06c.Rd",
+    "man/inference-validation.Rd",
+    "vignettes/classical-inference.Rmd"
+  ],
+  "removed": [],
+  "new": [
+    "R/legacy-inference-12b1.R",
+    "audit/12B1/REPORT.md",
+    "audit/12B1/findings.csv",
+    "audit/12B1/gates.csv",
+    "audit/12B1/parent.sha256",
+    "audit/12B1/reference_checks.py",
+    "audit/12B1/reference_results.json",
+    "audit/12B1/roadmap.csv",
+    "audit/12B1/validate_12B1.R",
+    "tests/testthat/test-legacy-inference-12b1.R"
+  ],
+  "runtime": "NOT_RUN"
+}

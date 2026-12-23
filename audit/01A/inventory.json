@@ -1,0 +1,18 @@
+{
+  "original_file_count": 57,
+  "manifest_records": 55,
+  "manifest_mismatch": 13,
+  "manifest_unlisted": [
+    ".gitignore",
+    "MANIFEST.sha256"
+  ],
+  "exports": 71,
+  "s3": 32,
+  "definitions_detected": 184,
+  "missing_export_aliases": [],
+  "missing_s3_aliases": [],
+  "test_blocks": 33,
+  "original_blocks": 44,
+  "R_available": false,
+  "Rscript_available": false
+}

@@ -1,0 +1,78 @@
+---
+title: "Ridge and shrinkage CCA"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Ridge and shrinkage CCA}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Ridge and shrinkage CCA.](figures/infographics/10-ridge-shrinkage.svg)
+
+## Scientific question
+
+How does regularization affect in-sample and external associations?
+
+## Statistical approach
+
+Ridge adds positive penalties to the within-block covariance matrices. Joint shrinkage modifies a coherent joint covariance; marginal shrinkage is retained as a legacy option. Compare optimization quantities separately from the observed score correlations.
+
+The methodological background for this topic includes [@Gonzalez2008CCA; @Helmer2024Stability]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("collinear",n=80,seed=10)
+a <- cca_ridge(d$X,d$Y,lambda_x=.1,lambda_y=.1,ncomp=2)
+b <- cca_shrinkage(d$X,d$Y,shrinkage_scope="joint",ncomp=2)
+cca_canonical_metrics(a)
+cca_canonical_metrics(b)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Do not select penalties on the final validation dataset. Marginal shrinkage objectives can exceed one; they are not correlations.
+
+## Exercise and review
+
+Compare the same data under two ridge penalties and joint shrinkage. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Ridge regularizes the covariance metrics by adding positive diagonal terms, decreasing the influence of small within-block eigenvalues. Shrinkage estimates covariance matrices by combining empirical information with a target; the joint scope estimates the joint covariance consistently rather than assuming every separately regularized cross-block matrix is compatible. These are choices about numerical estimation, not proofs of association. Penalty values refer to the selected scaling convention.
+
+## Decision framework and interpretation
+
+Compare the classical, ridge and shrinkage fits on the same preprocessed observations and holdout definition. Inspect rank, condition, the optimization record and observed score correlations. Use a fixed tuning grid chosen inside training; report the performance surface, not just the winner. A nearly unchanged training root can coexist with a materially different direction or external correlation. Joint positive semidefiniteness is a useful matrix check but not an accuracy certificate.
+
+## Worked reasoning exercise
+
+In a high-dimensional example with weak true association, regularization may lower the training association and improve held-out association. This is a hypothesis to test, not an expected outcome to enforce. If a penalty produces an undefined score or failed fit, keep the attempt in the ledger; do not compare it only on the successful subsets.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_ridge-01` | High-dimensional regularization | `core-methods.Rd:116` | NORMAL_TOPIC |
+| `cca_ridge-02` | Near-collinear variables | `core-methods.Rd:119` | NORMAL_TOPIC |
+| `cca_ridge-03` | Observed vehicle scales | `core-methods.Rd:122` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/02.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+For high-dimensional CCA with one low-dimensional block, reduced-rank regression provides a distinct approach [@DonnatTuzhilina2026]. This is literature context, not a claim that the corresponding estimator is implemented by CCAflow.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

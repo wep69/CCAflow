@@ -1,0 +1,77 @@
+---
+title: "Individual and consensus ranking"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Individual and consensus ranking}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Individual and consensus ranking.](figures/infographics/30-ranking-consensus.svg)
+
+## Scientific question
+
+How can disagreeing importance criteria be combined transparently?
+
+## Statistical approach
+
+Rank within a block and dimension or across dimensions. Use average ranks for ties, competition ranks for Top-k, and fixed comparison universes. Compare mean, median, Borda, weighted and Pareto summaries with agreement measures.
+
+The methodological background for this topic includes [@Kolde2012Ranks]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(seed=30)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+r <- cca_rank_variables(f,level="aggregate")
+cca_rank_consensus(r,method="weighted",weights=c(.4,.3,.3))$table
+cca_rank_compare(r)
+if(requireNamespace("ggplot2",quietly=TRUE)) cca_rank_plot(r,type="heatmap")
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Mean and Borda are equivalent for a fixed universe; correlated criteria are not independent evidence. Pareto fronts need not identify one best variable.
+
+## Exercise and review
+
+Change the criterion weights and report rankings and Kendall W together. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Ranks order variables within a fixed comparison set. Ties may receive average ranks; competition ranks are relevant for selecting top-k with ties. Mean, median, Borda, weighted and Pareto consensus summarize multiple criteria but do not make correlated criteria independent. Kendall's concordance and pairwise rank agreement quantify descriptive agreement conditional on the same universe.
+
+## Decision framework and interpretation
+
+Fix the block, dimensions, representation and metric directions before combining ranks. A criterion to maximize differs from one to minimize. State the consensus weights and examine rank sensitivity to those weights. If a criterion is undefined for a variable, the fixed-universe policy may suppress that comparison rather than silently re-rank a subset. Report ties and the actual number of top-k members.
+
+## Worked reasoning exercise
+
+Three variables have ranks (1,3), (2,2) and (3,1) on two criteria. Equal mean ranks are all 2; a weighted consensus favoring the first criterion distinguishes them. This is a transparent preference decision, not independent evidence that the first variable is statistically superior.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_rank_consensus-01` | Mean rank consensus | `cca-05d.Rd:24` | NORMAL_TOPIC |
+| `cca_rank_consensus-02` | Weighted rank consensus | `cca-05d.Rd:25` | NORMAL_TOPIC |
+| `cca_rank_consensus-03` | Pareto consensus | `cca-05d.Rd:26` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/08.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

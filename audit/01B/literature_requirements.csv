@@ -1,0 +1,19 @@
+id,bib_keys,phase,feature,acceptance_test,audit_findings
+L01,Hotelling1936;Gonzalez2008CCA,01C;02C,Classical fit,Compare full-rank SVD/QR and cancor; rank-deficient policy,A08;A13
+L02,StewartLove1968;SherryHenson2005,04A;04B,Weights and structure,Compare directly calculated cross-loadings; use projection R-squared for correlated scores,A06
+L03,Winkler2020PermCCA,01C;06C,Sequential permutation,"Complete roots, nuisance basis, closed testing; null simulation per root",A04;A13
+L04,PhipsonSmyth2010,06C,Permutation failure ledger,"No successful draws => unavailable; calibrated handling of partial failures, not automatic deletion",A04
+L05,Winkler2015Blocks;CruzCano2024SurveyCC,03E;06A,Design restrictions,Validate exchangeability and distinguish survey weights from experimental strata,A05;A09;A10
+L06,Helmer2024Stability,06;10,Generalization,Nested CV; compare held-out correlation and aligned loading stability,A03;A05
+L07,Fisher2016BootstrapPCA;Helmer2024Stability,06B;06E,Alignment,Sign and global assignment for isolated roots; principal angles for tied roots; simulate coverage,A03
+L08,Meinshausen2010Stability;Witten2009PMD,05A;06D,Selection,Separate bootstrap frequency and formal subsampling bounds; test false selections,A11
+L09,Kolde2012Ranks,05D,Consensus,"Tie-aware ranks, missingness policy, criterion families, no default RRA p-values",A11
+L10,Witten2009PMD;Tenenhaus2014SGCCA,09A;09E,Sparse fit,Check objective against reference; distinguish PMD constraints from classical CCA,A08
+L11,Tenenhaus2011RGCCA;Tenenhaus2015KGCCA;Gloaguen2022MGCCA;Girka2024TGCCA,09E,Multiblock,"Explicit graph, scheme, covariance objective, reference parity",A10
+L12,Yoon2020MixedCCA,09D,Mixed data,Supported variable types only; latent vs observed association and projection,A10
+L13,BachJordan2005;Klami2013BCCA;Andrew2013DCCA;Chapman2021CCAZoo,09C,Latent and nonlinear,Identification and convergence; leakage-free scoring; adapter version matrix,A07;A10
+L14,Sort2024FGCCA;Gorecki2026Repeated,03E;09D,Repeated/functional,"Unit-level resampling, basis/tuning refit; distinguish functional target and repeated residual target",A05;A10
+L15,DonnatTuzhilina2026,09A;10,Asymmetric high dimension,Candidate only; replicate published objective and compare accuracy/time,A08
+L16,Wickham2011Tourr;Spyrison2020Spinifex,08,Projection and graphics,No fabricated axes; common coordinate scaling; distinguish uncertainty from dispersion,A11
+L17,Helmer2024Stability;Kolde2012Ranks,05;06D;10,Ranking uncertainty,"Joint resamples, rank quantiles, Top-k probability, sensitivity to redundant criteria",A11
+L18,Helmer2024Stability;Winkler2020PermCCA,10,Benchmark,"Monte Carlo error reported; null size, power, coverage and external performance",A03;A04;A12;A13

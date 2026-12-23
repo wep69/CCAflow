@@ -1,0 +1,77 @@
+---
+title: "Multilevel and experimental-effect CCA"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Multilevel and experimental-effect CCA}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Multilevel and experimental-effect CCA.](figures/infographics/27-multilevel.svg)
+
+## Scientific question
+
+How can between-unit and within-unit association be separated?
+
+## Statistical approach
+
+Use sequential orthogonal projections of the centered paired blocks. The fitted effect matrices sum with the residual to reconstruct the centered input. The within-unit effect describes departures from unit means.
+
+The methodological background for this topic includes [@Winkler2015Blocks]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("split_plot",n=120,seed=27)
+m <- d$metadata; m$row_id <- m$id
+p <- cca_prepare_design(d$X,d$Y,m$id,m$id,metadata=m,roles=c(unit="whole_plot"))
+z <- cca_multilevel(p)
+z$ledger
+cca_fit_effect(z,"within",method="ridge",params=list(ncomp=2))
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Rows contribute equal weight, so units with more observations contribute more. Effect-specific CCA is descriptive; significance tests require the correct error stratum.
+
+## Exercise and review
+
+Check the ledger and compare between and within models under different unit definitions. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+For repeated units, a simple decomposition writes $x_{ij}=\bar x_i+(x_{ij}-\bar x_i)$. The unit means describe between-unit variation, whereas deviations describe within-unit variation. In an unbalanced layout, the weighting implicit in this decomposition must be stated. A split-plot design has different randomization strata for whole-plot and subplot factors, so a single iid error term is generally inappropriate.
+
+## Decision framework and interpretation
+
+Construct and inspect the unit and stratum ledger. Distinguish a descriptive decomposition from a mixed model that estimates a joint covariance structure. Fit between and within representations separately, retaining their row maps and ranks. Generic bootstrap of residualized or stratum effects is not a valid substitute for reconstructing the experimental design. Random slopes and residual dependence remain open implementation work.
+
+## Worked reasoning exercise
+
+Suppose irrigation is applied to whole plots and fertilization to subplots. The number of subplots is not the number of independent irrigation assignments. A within-whole-plot association concerns deviations at the subplot level; a between-whole-plot association concerns means. State the unit for each result and avoid using one stratum to infer another.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_multilevel-01` | Declared unit decomposition | `multilevel-cca.Rd:37` | NORMAL_TOPIC |
+| `cca_multilevel-02` | Alternative factor grouping A | `multilevel-cca.Rd:45` | NORMAL_TOPIC |
+| `cca_multilevel-03` | Alternative factor grouping B | `multilevel-cca.Rd:46` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/06.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

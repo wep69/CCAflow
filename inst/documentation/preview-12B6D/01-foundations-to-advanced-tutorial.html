@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CCAflow: From foundations to advanced scientific workflows</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+} </style>
+  <style type="text/css">body{max-width:900px;margin:auto;padding:2rem;color:#203448;background:#fff;font:17px/1.6 system-ui,sans-serif}h1,h2,h3{color:#173c56;line-height:1.25}h1{border-bottom:3px solid #207d73;padding-bottom:.5em}a{color:#145b86}table{border-collapse:collapse;width:100%}td,th{padding:.55em;border-bottom:1px solid #cddbe3;text-align:left;vertical-align:top}pre{padding:1em;background:#eef3f5;overflow:auto}img,svg{max-width:100%;height:auto}figure{margin:1.4em 0}figcaption{font-size:.9em;color:#4e6373}nav{background:#f1f5f7;padding:1rem}math[display=block]{overflow:auto} @media(max-width:650px){body{padding:.8rem;font-size:15px}}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">CCAflow: From foundations to advanced scientific
+workflows</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#purpose-and-scope" id="toc-purpose-and-scope">Purpose and
+scope</a>
+<ul>
+<li><a href="#mathematical-roadmap" id="toc-mathematical-roadmap">Mathematical roadmap</a></li>
+</ul></li>
+<li><a href="#a-complete-starter-workflow" id="toc-a-complete-starter-workflow">A complete starter
+workflow</a></li>
+<li><a href="#from-a-scientific-question-to-an-analysis-plan" id="toc-from-a-scientific-question-to-an-analysis-plan">From a
+scientific question to an analysis plan</a>
+<ul>
+<li><a href="#a-hand-calculated-example" id="toc-a-hand-calculated-example">A hand-calculated example</a></li>
+<li><a href="#plan-a-defensible-study" id="toc-plan-a-defensible-study">Plan a defensible study</a></li>
+</ul></li>
+<li><a href="#three-contrasting-analytical-routes" id="toc-three-contrasting-analytical-routes">Three contrasting
+analytical routes</a>
+<ul>
+<li><a href="#route-a-classical-association-and-a-justified-sequential-null" id="toc-route-a-classical-association-and-a-justified-sequential-null">Route
+A: classical association and a justified sequential null</a></li>
+<li><a href="#route-b-regularization-external-association-and-fixed-directions" id="toc-route-b-regularization-external-association-and-fixed-directions">Route
+B: regularization, external association and fixed directions</a></li>
+<li><a href="#route-c-experimental-association-at-a-derived-level" id="toc-route-c-experimental-association-at-a-derived-level">Route C:
+experimental association at a derived level</a></li>
+</ul></li>
+<li><a href="#uncertainty-identification-and-honest-reporting" id="toc-uncertainty-identification-and-honest-reporting">Uncertainty,
+identification and honest reporting</a></li>
+<li><a href="#reading-and-assessment-pathway" id="toc-reading-and-assessment-pathway">Reading and assessment
+pathway</a></li>
+<li><a href="#learning-path-from-foundations-to-advanced-workflows" id="toc-learning-path-from-foundations-to-advanced-workflows">Learning
+path: from foundations to advanced workflows</a>
+<ul>
+<li><a href="#getting-started-with-paired-data" id="toc-getting-started-with-paired-data">02. Getting started with
+paired data</a></li>
+<li><a href="#mathematical-foundations-of-cca" id="toc-mathematical-foundations-of-cca">03. Mathematical foundations of
+CCA</a></li>
+<li><a href="#data-diagnostics-pairing-and-preprocessing" id="toc-data-diagnostics-pairing-and-preprocessing">04. Data
+diagnostics, pairing and preprocessing</a></li>
+<li><a href="#classical-canonical-correlation" id="toc-classical-canonical-correlation">05. Classical canonical
+correlation</a></li>
+<li><a href="#weights-and-structural-coefficients" id="toc-weights-and-structural-coefficients">06. Weights and structural
+coefficients</a></li>
+<li><a href="#cross-loadings-communalities-and-redundancy" id="toc-cross-loadings-communalities-and-redundancy">07. Cross-loadings,
+communalities and redundancy</a></li>
+<li><a href="#dimension-selection-and-classical-inference" id="toc-dimension-selection-and-classical-inference">08. Dimension
+selection and classical inference</a></li>
+<li><a href="#sequential-permutation-inference" id="toc-sequential-permutation-inference">09. Sequential permutation
+inference</a></li>
+<li><a href="#ridge-and-shrinkage-cca" id="toc-ridge-and-shrinkage-cca">10. Ridge and shrinkage CCA</a></li>
+<li><a href="#sparse-canonical-directions" id="toc-sparse-canonical-directions">11. Sparse canonical
+directions</a></li>
+<li><a href="#group-structured-sparse-cca" id="toc-group-structured-sparse-cca">12. Group-structured sparse
+CCA</a></li>
+<li><a href="#resistant-canonical-association" id="toc-resistant-canonical-association">13. Resistant canonical
+association</a></li>
+<li><a href="#rank-and-copula-transformations" id="toc-rank-and-copula-transformations">14. Rank and copula
+transformations</a></li>
+<li><a href="#kernel-and-nonlinear-canonical-association" id="toc-kernel-and-nonlinear-canonical-association">15. Kernel and
+nonlinear canonical association</a></li>
+<li><a href="#probabilistic-and-bayesian-cca" id="toc-probabilistic-and-bayesian-cca">16. Probabilistic and Bayesian
+CCA</a></li>
+<li><a href="#deep-cca-and-external-encoders" id="toc-deep-cca-and-external-encoders">17. Deep CCA and external
+encoders</a></li>
+<li><a href="#functional-cca-for-seasonal-curves" id="toc-functional-cca-for-seasonal-curves">18. Functional CCA for
+seasonal curves</a></li>
+<li><a href="#dynamic-cca-and-lagged-association" id="toc-dynamic-cca-and-lagged-association">19. Dynamic CCA and lagged
+association</a></li>
+<li><a href="#mixed-and-ordinal-blocks" id="toc-mixed-and-ordinal-blocks">20. Mixed and ordinal blocks</a></li>
+<li><a href="#multiblock-canonical-association" id="toc-multiblock-canonical-association">21. Multiblock canonical
+association</a></li>
+<li><a href="#tensor-and-multiway-representations" id="toc-tensor-and-multiway-representations">22. Tensor and multiway
+representations</a></li>
+<li><a href="#partial-canonical-correlation" id="toc-partial-canonical-correlation">23. Partial canonical
+correlation</a></li>
+<li><a href="#cca-and-experimental-designs" id="toc-cca-and-experimental-designs">24. CCA and experimental
+designs</a></li>
+<li><a href="#treatment-means-and-supplementary-replicates" id="toc-treatment-means-and-supplementary-replicates">25. Treatment
+means and supplementary replicates</a></li>
+<li><a href="#adjusted-means-and-mixed-models" id="toc-adjusted-means-and-mixed-models">26. Adjusted means and mixed
+models</a></li>
+<li><a href="#multilevel-and-experimental-effect-cca" id="toc-multilevel-and-experimental-effect-cca">27. Multilevel and
+experimental-effect CCA</a></li>
+<li><a href="#variable-importance-across-dimensions" id="toc-variable-importance-across-dimensions">28. Variable importance
+across dimensions</a></li>
+<li><a href="#selection-criteria-and-threshold-sensitivity" id="toc-selection-criteria-and-threshold-sensitivity">29. Selection
+criteria and threshold sensitivity</a></li>
+<li><a href="#individual-and-consensus-ranking" id="toc-individual-and-consensus-ranking">30. Individual and consensus
+ranking</a></li>
+<li><a href="#design-aware-bootstrap-plans" id="toc-design-aware-bootstrap-plans">31. Design-aware bootstrap
+plans</a></li>
+<li><a href="#axis-alignment-and-subspace-stability" id="toc-axis-alignment-and-subspace-stability">32. Axis alignment and
+subspace stability</a></li>
+<li><a href="#bootstrap-importance-and-rank-stability" id="toc-bootstrap-importance-and-rank-stability">33. Bootstrap
+importance and rank stability</a></li>
+<li><a href="#clustering-and-partition-stability" id="toc-clustering-and-partition-stability">34. Clustering and partition
+stability</a></li>
+<li><a href="#scientific-two-dimensional-displays" id="toc-scientific-two-dimensional-displays">35. Scientific
+two-dimensional displays</a></li>
+<li><a href="#interactive-three-dimensional-displays-and-uncertainty" id="toc-interactive-three-dimensional-displays-and-uncertainty">36.
+Interactive three-dimensional displays and uncertainty</a></li>
+<li><a href="#cross-validation-and-tuning" id="toc-cross-validation-and-tuning">37. Cross-validation and
+tuning</a></li>
+<li><a href="#agricultural-and-environmental-applications" id="toc-agricultural-and-environmental-applications">38. Agricultural
+and environmental applications</a></li>
+<li><a href="#simulation-calibration-and-sample-size" id="toc-simulation-calibration-and-sample-size">39. Simulation,
+calibration and sample size</a></li>
+<li><a href="#reproducible-reporting-and-publication" id="toc-reproducible-reporting-and-publication">40. Reproducible
+reporting and publication</a></li>
+</ul></li>
+<li><a href="#scientific-acceptance-checklist" id="toc-scientific-acceptance-checklist">Scientific acceptance
+checklist</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</nav>
+<p><strong>Development status (0.9.3.9015).</strong> R examples have not
+been executed in this snapshot. The capability registry separates source
+exposure, scientific conditions and runtime status. Permutation p-values
+require justified null invariance; bootstrap summaries are exploratory
+and may be suppressed for insufficient valid draws. Nominal coverage is
+not established for zero or repeated roots. Interpret coefficients in
+their verified fitted representation, not automatically as
+original-variable effects. Optional engines require separate probes.</p>
+<figure>
+<svg id="svg_06d670d7573e9015b812" alt="Conceptual workflow and interpretation guardrail for CCAflow: From foundations to advanced scientific workflows." width="1000" height="630" viewBox="0 0 1000 630"><rect width="100%" height="100%" fill="white" /><rect x="0" y="0" width="1000" height="122" rx="0" fill="#16324B" stroke="none" /><text x="42" y="35" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#A8D8D5" font-weight="bold" text-anchor="start">CCAFLOW  /  FIELD GUIDE  /  01</text><text x="42" y="73" font-family="DejaVu Sans,sans-serif" font-size="27" fill="white" font-weight="bold" text-anchor="start">CCAflow: From foundations to advanced scientific workflows</text><text x="42" y="168" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#536575" font-weight="bold" text-anchor="start">SCIENTIFIC WORKFLOW</text><rect x="42" y="192" width="278" height="216" rx="12" fill="#F1F6F8" stroke="#E7EEF3" /><circle cx="84" cy="233" r="22" fill="#236B9B" opacity="1"></circle><text x="84" y="240" font-family="DejaVu Sans,sans-serif" font-size="21" fill="white" font-weight="bold" text-anchor="middle">1</text><text x="65" y="281" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">Define paired</text><text x="65" y="309" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">blocks</text><line x1="325" y1="300" x2="356" y2="300" stroke="#137C72" stroke-width="3"></line><path d="M348 293 L357 300 L348 307" fill="none" stroke="#137C72" stroke-width="3" /><rect x="363" y="192" width="278" height="216" rx="12" fill="#F1F6F8" stroke="#E7EEF3" /><circle cx="405" cy="233" r="22" fill="#137C72" opacity="1"></circle><text x="405" y="240" font-family="DejaVu Sans,sans-serif" font-size="21" fill="white" font-weight="bold" text-anchor="middle">2</text><text x="386" y="281" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">Choose the</text><text x="386" y="309" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">estimand</text><line x1="646" y1="300" x2="677" y2="300" stroke="#137C72" stroke-width="3"></line><path d="M669 293 L678 300 L669 307" fill="none" stroke="#137C72" stroke-width="3" /><rect x="684" y="192" width="278" height="216" rx="12" fill="#F1F6F8" stroke="#E7EEF3" /><circle cx="726" cy="233" r="22" fill="#236B9B" opacity="1"></circle><text x="726" y="240" font-family="DejaVu Sans,sans-serif" font-size="21" fill="white" font-weight="bold" text-anchor="middle">3</text><text x="707" y="281" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">Validate and</text><text x="707" y="309" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">report</text><rect x="42" y="450" width="916" height="116" rx="10" fill="#FFF2E8" stroke="#E9C2A5" /><text x="65" y="481" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#B65D28" font-weight="bold" text-anchor="start">INTERPRETATION GUARDRAIL</text><text x="65" y="514" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="normal" text-anchor="start">Keep descriptive association separate from inference and prediction.</text><text x="42" y="606" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#536575" font-weight="normal" text-anchor="start">Conceptual diagram | Source: CCAflow vignette 01-foundations-to-advanced-tutorial</text></svg>
+<figcaption aria-hidden="true">Conceptual workflow and interpretation
+guardrail for CCAflow: From foundations to advanced scientific
+workflows.</figcaption>
+</figure>
+<h2 id="purpose-and-scope">Purpose and scope</h2>
+<p>CCAflow integrates two-block and multiblock canonical association
+methods, experimental representations, model diagnostics, importance,
+ranking, validation, stability and graphics. Start with the scientific
+target, not the estimator name. A canonical correlation is the
+correlation between paired linear combinations selected to represent the
+relationship between two sets of variables. The original CCA objective
+<span class="citation" data-cites="Hotelling1936">(Hotelling
+1936)</span> is distinct from the observed correlation of regularized or
+nonlinear scores.</p>
+<h3 id="mathematical-roadmap">Mathematical roadmap</h3>
+<p>For centered paired matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>,
+with within-block covariance matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><annotation encoding="application/x-tex">S_{xx}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">S_{yy}</annotation></semantics></math>
+and cross covariance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">S_{xy}</annotation></semantics></math>,
+classical CCA solves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></munder><msup><mi>a</mi><mi>T</mi></msup><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mi>b</mi><mspace width="1.0em"></mspace><mtext mathvariant="normal">subject to</mtext><mspace width="1.0em"></mspace><msup><mi>a</mi><mi>T</mi></msup><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mi>a</mi><mo>=</mo><msup><mi>b</mi><mi>T</mi></msup><msub><mi>S</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mi>b</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_{a,b} a^T S_{xy}b \quad \text{subject to} \quad a^T S_{xx}a=b^T S_{yy}b=1.</annotation></semantics></math></p>
+<p>The whitened cross-covariance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><msubsup><mi>S</mi><mrow><mi>y</mi><mi>y</mi></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">S_{xx}^{-1/2}S_{xy}S_{yy}^{-1/2}</annotation></semantics></math>
+in the full-rank case. Its singular values are the ordered sample roots,
+and directions are recovered by inverse whitening. In ridge CCA, use the
+penalized metrics
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mi>x</mi></msub><mi>I</mi></mrow><annotation encoding="application/x-tex">S_{xx}+\lambda_x I</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mi>y</mi></msub><mi>I</mi></mrow><annotation encoding="application/x-tex">S_{yy}+\lambda_y I</annotation></semantics></math>.
+Their objective values must be separated from empirical correlations. In
+rank-deficient cases restrict the analysis to numerically estimable
+directions. Close or repeated roots make individual axes weakly
+identified even if a subspace is stable.</p>
+<p>For a centered variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+and a score matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+the projection-based communality is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>;</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mi>T</mi></msup><msub><mi>P</mi><mi>U</mi></msub><mi>z</mi></mrow><mrow><msup><mi>z</mi><mi>T</mi></msup><mi>z</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>U</mi></msub><mo>=</mo><mi>U</mi><msup><mi>U</mi><mo>+</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex"> R^2(z;U)=\frac{z^T P_U z}{z^T z}, \qquad P_U=UU^+,</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mo>+</mo></msup><annotation encoding="application/x-tex">U^+</annotation></semantics></math>
+is the Moore-Penrose inverse. The opposite block gives directional
+redundancy. When scores are nonorthogonal, the sum of squared marginal
+correlations need not equal the joint projection. This distinction
+extends the usual redundancy interpretation <span class="citation" data-cites="StewartLove1968">(Stewart and Love 1968)</span>.</p>
+<h2 id="a-complete-starter-workflow">A complete starter workflow</h2>
+<p>The following synthetic data describe soil and plant traits only for
+instructional purposes. The workflow intentionally separates model
+fitting, descriptive interpretation, selection, ranking and bootstrap
+assessment.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CCAflow)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">cca_agri_data</span>(<span class="at">n=</span><span class="dv">120</span>,<span class="at">seed=</span><span class="dv">101</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_audit</span>(d<span class="sc">$</span>X,d<span class="sc">$</span>Y)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">cca_ridge</span>(d<span class="sc">$</span>X,d<span class="sc">$</span>Y,<span class="at">ncomp=</span><span class="dv">3</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_canonical_metrics</span>(f)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_structure</span>(f)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_redundancy</span>(f)<span class="sc">$</span>blocks</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>importance <span class="ot">&lt;-</span> <span class="fu">cca_importance</span>(f)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>rank <span class="ot">&lt;-</span> <span class="fu">cca_rank_variables</span>(f,<span class="at">level=</span><span class="st">&quot;aggregate&quot;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>consensus <span class="ot">&lt;-</span> <span class="fu">cca_rank_consensus</span>(rank,<span class="at">method=</span><span class="st">&quot;weighted&quot;</span>,<span class="at">weights=</span><span class="fu">c</span>(.<span class="dv">4</span>,.<span class="dv">3</span>,.<span class="dv">3</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_rank_table</span>(consensus,<span class="at">format=</span><span class="st">&quot;wide&quot;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">cca_resampling_plan</span>(f<span class="sc">$</span>n,<span class="at">B=</span><span class="dv">100</span>,<span class="at">seed=</span><span class="dv">101</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>boot <span class="ot">&lt;-</span> <span class="fu">cca_align_bootstrap</span>(<span class="fu">cca_bootstrap_design</span>(f,plan))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>summary <span class="ot">&lt;-</span> <span class="fu">cca_bootstrap_importance</span>(boot,<span class="at">level=</span><span class="st">&quot;aggregate&quot;</span>,<span class="at">top_k=</span><span class="dv">2</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>summary<span class="sc">$</span>importance</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>summary<span class="sc">$</span>consensus_top_k</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">requireNamespace</span>(<span class="st">&quot;ggplot2&quot;</span>,<span class="at">quietly=</span><span class="cn">TRUE</span>)) <span class="fu">cca_rank_plot</span>(rank)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">requireNamespace</span>(<span class="st">&quot;plotly&quot;</span>,<span class="at">quietly=</span><span class="cn">TRUE</span>)) <span class="fu">cca_scores_3d</span>(f)</span></code></pre></div>
+<p>The example uses a classroom budget of 100 refits. Scientific
+uncertainty requires a justified number of resamples, explicit failure
+handling and calibration; the default percentage of valid refits alone
+does not ensure coverage. Do not interpret empirical frequencies as
+formal selection probabilities.</p>
+<h2 id="from-a-scientific-question-to-an-analysis-plan">From a
+scientific question to an analysis plan</h2>
+<p>The first decision is the target, not the software function. A study
+of paired soil properties and crop traits can ask whether combinations
+of the two blocks co-vary among plots, whether the association persists
+in independent plots, whether a treatment-level pattern remains after
+adjustment, or which measured variables are most represented by an
+estimated association. These are different targets. CCA is not in itself
+a causal model, an experimental treatment test, or a univariate
+prediction model. The following workflow separates those decisions
+before fitting any estimator.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Target</th>
+<th>Suitable starting point</th>
+<th>Essential qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Association among observed paired units</td>
+<td>Classical or regularized CCA</td>
+<td>Training correlations are optimized in the sample</td>
+</tr>
+<tr class="even">
+<td>Between-treatment association</td>
+<td>Treatment means or an estimable effect representation</td>
+<td>Derived rows are not independent plot-level replicates</td>
+</tr>
+<tr class="odd">
+<td>Association after adjustment</td>
+<td>Partial CCA</td>
+<td>Residualization does not establish exchangeability or causal
+identification</td>
+</tr>
+<tr class="even">
+<td>Temporal or functional association</td>
+<td>Aligned series or fixed-grid curve representation</td>
+<td>Keep the independent unit and alignment rule explicit</td>
+</tr>
+<tr class="odd">
+<td>Common representation of several blocks</td>
+<td>MAXVAR or a supported external multiblock method</td>
+<td>Consensus objective is not a two-block correlation</td>
+</tr>
+<tr class="even">
+<td>Generalization</td>
+<td>Fixed training fit and genuinely independent holdout</td>
+<td>No test-set tuning or reorientation</td>
+</tr>
+<tr class="odd">
+<td>Scientific inference</td>
+<td>Supported null-invariance procedure or separately justified interval
+method</td>
+<td>Check assumptions, target and calibration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-hand-calculated-example">A hand-calculated example</h3>
+<p>Consider population covariance matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">S_{xx}=S_{yy}=I_2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo>,</mo><mn>0.3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{xy}=\operatorname{diag}(0.8,0.3)</annotation></semantics></math>.
+The leading canonical directions are the first coordinate of each block,
+with population correlation 0.8. The next pair has correlation 0.3.
+These values follow from the singular values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">S_{xy}</annotation></semantics></math>;
+they do not require an R fit. With ridge penalties
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>x</mi></msub><mo>=</mo><msub><mi>λ</mi><mi>y</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda_x=\lambda_y=1</annotation></semantics></math>,
+the whitened penalized matrix is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">S_{xy}/2</annotation></semantics></math>,
+yielding objective values 0.4 and 0.15. The observed population
+correlations along the same coordinate directions are still 0.8 and 0.3.
+The direction, objective and empirical correlation are related but not
+interchangeable. In real data they must be computed and compared
+separately.</p>
+<h3 id="plan-a-defensible-study">Plan a defensible study</h3>
+<ol type="1">
+<li>Establish a unique identifier and the physical unit in both blocks.
+Record the hierarchy of plants, plots, blocks, farms or times. Decide
+whether the target is an individual observation, a mean, an adjusted
+effect or a curve.</li>
+<li>Write the data dictionary and preprocessing protocol. Use training
+estimates for centering, scaling, feature construction and selection.
+Retain exclusions and reasons.</li>
+<li>Assess complete paired rows and numerical rank. Fix the
+representation, estimator candidates and tuning protocol. Keep the same
+validation units for competing methods.</li>
+<li>Interpret observed score correlations, structural loadings and
+redundancy before choosing variables. Check coefficient-space
+availability. Avoid treating descriptive rankings as hypothesis
+tests.</li>
+<li>Decide the resampling unit and estimand. Record failure denominators
+and near-axis identification issues. Use an independent holdout when the
+question is generalization.</li>
+<li>Preserve the fit, settings, version metadata, attempted-fit ledger,
+figures and a written limitations statement. A planned analysis is not a
+completed computation.</li>
+</ol>
+<h2 id="three-contrasting-analytical-routes">Three contrasting
+analytical routes</h2>
+<h3 id="route-a-classical-association-and-a-justified-sequential-null">Route
+A: classical association and a justified sequential null</h3>
+<p>The synthetic Gaussian generator below supplies independent paired
+rows with known population roots. The complete classical fit is used for
+the sequential test. Do not transfer this code to derived effects,
+clustered rows, autocorrelated series or residualized data without a
+valid null-invariance argument.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>d0 <span class="ot">&lt;-</span> <span class="fu">cca_simulation_case</span>(<span class="st">&quot;sparse&quot;</span>, <span class="at">n=</span><span class="dv">120</span>, <span class="at">seed=</span><span class="dv">601</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>f0 <span class="ot">&lt;-</span> <span class="fu">cca_classic</span>(d0<span class="sc">$</span>X, d0<span class="sc">$</span>Y)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_canonical_metrics</span>(f0)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>p0 <span class="ot">&lt;-</span> <span class="fu">cca_permutation_sequential</span>(f0, <span class="at">B=</span><span class="dv">199</span>, <span class="at">seed=</span><span class="dv">602</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                                <span class="at">statistic=</span><span class="st">&quot;wilks&quot;</span>, <span class="at">exchangeable=</span><span class="cn">TRUE</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>p0<span class="sc">$</span>p_closed</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>p0<span class="sc">$</span>ledger</span></code></pre></div>
+<p>The closure controls the sequential decision only within its
+methodological scope. A failure to reject is not proof that all
+remaining associations are zero. The small number of permutations is
+pedagogical; a final study needs a justified Monte Carlo budget. Report
+the smallest attainable p-value, attempted permutations and the
+hypothesis family.</p>
+<h3 id="route-b-regularization-external-association-and-fixed-directions">Route
+B: regularization, external association and fixed directions</h3>
+<p>Use an independent synthetic training and holdout sample with the
+same known Gaussian covariance. Fix the penalty and retained dimension
+in advance for this illustration. Assign disjoint identifiers because
+the generator uses the same default ID pattern. The source-level
+validation routine checks those identifiers and variable names, but the
+scientific independence of the samples is a design property, not a
+consequence of naming.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> <span class="fu">cca_simulation_case</span>(<span class="st">&quot;moderate&quot;</span>, <span class="at">n=</span><span class="dv">120</span>, <span class="at">seed=</span><span class="dv">603</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>te <span class="ot">&lt;-</span> <span class="fu">cca_simulation_case</span>(<span class="st">&quot;moderate&quot;</span>, <span class="at">n=</span><span class="dv">240</span>, <span class="at">seed=</span><span class="dv">604</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(te<span class="sc">$</span>X) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(te<span class="sc">$</span>Y) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;holdout&quot;</span>, <span class="fu">seq_len</span>(<span class="fu">nrow</span>(te<span class="sc">$</span>X)))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>fr <span class="ot">&lt;-</span> <span class="fu">cca_ridge</span>(tr<span class="sc">$</span>X, tr<span class="sc">$</span>Y, <span class="at">ncomp=</span><span class="dv">1</span>, <span class="at">lambda_x=</span>.<span class="dv">1</span>, <span class="at">lambda_y=</span>.<span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ev <span class="ot">&lt;-</span> <span class="fu">cca_external_validate</span>(fr, te<span class="sc">$</span>X, te<span class="sc">$</span>Y,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">rownames</span>(te<span class="sc">$</span>X), <span class="fu">rownames</span>(te<span class="sc">$</span>Y), <span class="at">independent=</span><span class="cn">TRUE</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>ev<span class="sc">$</span>table</span></code></pre></div>
+<p>Compare training and signed held-out correlation, not the regularized
+optimization spectrum. A Fisher interval on independent bivariate-normal
+held-out scores can target the population correlation conditional on the
+fixed training directions. It is not an interval for the optimized
+population canonical root. A full example is supplied in
+<code>inst/extdata/holdout_inference_12B6B.R</code>. If a real holdout
+contains repeated plots or is selected after looking at results, the
+conditional inference needs a different justification.</p>
+<h3 id="route-c-experimental-association-at-a-derived-level">Route C:
+experimental association at a derived level</h3>
+<p>Use the blocked factorial generator to contrast plot-level and
+treatment-means association. The metadata deliberately identifies
+simulated blocks. Aggregation changes the number and meaning of
+observations, so a low-dimensional ridge fit can be used descriptively
+on the treatment rows. Do not use the number of plots as the sample size
+for inference on those mean scores.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>db <span class="ot">&lt;-</span> <span class="fu">cca_simulation_case</span>(<span class="st">&quot;blocked_factorial&quot;</span>, <span class="at">n=</span><span class="dv">120</span>, <span class="at">seed=</span><span class="dv">605</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>mb <span class="ot">&lt;-</span> db<span class="sc">$</span>metadata</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>mb<span class="sc">$</span>row_id <span class="ot">&lt;-</span> mb<span class="sc">$</span>id</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>mb<span class="sc">$</span>trt <span class="ot">&lt;-</span> <span class="fu">interaction</span>(mb<span class="sc">$</span>A, mb<span class="sc">$</span>B)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>pb <span class="ot">&lt;-</span> <span class="fu">cca_prepare_design</span>(db<span class="sc">$</span>X, db<span class="sc">$</span>Y, mb<span class="sc">$</span>id, mb<span class="sc">$</span>id, <span class="at">metadata=</span>mb,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">roles=</span><span class="fu">c</span>(<span class="at">treatment=</span><span class="st">&quot;trt&quot;</span>, <span class="at">block=</span><span class="st">&quot;block&quot;</span>))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>fb <span class="ot">&lt;-</span> <span class="fu">cca_experimental</span>(pb, <span class="st">&quot;means&quot;</span>, <span class="at">method=</span><span class="st">&quot;ridge&quot;</span>, <span class="at">params=</span><span class="fu">list</span>(<span class="at">ncomp=</span><span class="dv">1</span>))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_canonical_metrics</span>(fb)</span></code></pre></div>
+<p>The scientific report must label the treatment-level estimand.
+Plot-level, adjusted-means and within-block effect analyses answer other
+questions. Structured refitting, uncertainty propagation and
+randomization inference require matching design-specific procedures; the
+generic iid route remains restricted.</p>
+<h2 id="uncertainty-identification-and-honest-reporting">Uncertainty,
+identification and honest reporting</h2>
+<p>Ordered classical roots are nonnegative. A zero root lies at a
+boundary, while repeated roots make individual directions nonunique.
+Global sign alignment and matching do not restore identifiability. A
+matched-axis interval and a native-order interval describe different
+summaries; a stable subspace can coexist with unstable axes. Report
+sample near-tie flags only as diagnostics, not as tests of population
+separation.</p>
+<p>The independent reference study in 12B.6B used 100 independent
+Gaussian datasets per scenario and sample size and 199 resamples per
+configuration. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">n=240</annotation></semantics></math>,
+first-root coverage was 0%, 12%, 15% and 2% under the null for the
+percentile, basic and two subsampling configurations, respectively. For
+repeated roots the corresponding estimates were 39%, 77%, 73% and 61%.
+BCa frequently lacked an empirically resolvable adjusted quantile. These
+are observed pilot results for the reference implementation, not R
+validation or universal rankings of interval methods. In the same study,
+approximate Fisher intervals on independent held-out scores covered
+their distinct conditional targets in 93% to 97% of the replicates
+across configurations. With 100 replicates the Monte Carlo uncertainty
+is considerable. No method is certified here for general population-root
+confidence intervals.</p>
+<p>Use the default 20 valid draws and 90% valid fraction as eligibility
+thresholds, not statistical guarantees. At least four outputs matter:
+number attempted, number valid, the estimand or alignment definition,
+and whether the bounds have verified coverage. A missing value or a
+suppressed interval is not evidence of no association. For multiplicity,
+complex nuisance adjustment or structured resampling, the currently
+supported scope must be checked rather than assumed.</p>
+<h2 id="reading-and-assessment-pathway">Reading and assessment
+pathway</h2>
+<p>The 39 thematic chapters develop individual aspects of the pipeline.
+Every thematic chapter now identifies three specific curated cases from
+the installed <code>examples/12B6C/case_catalog.csv</code>. These
+references lead to the actual manual context and topic script, including
+guarded and expected-rejection cases. The case runner is described in
+<code>examples/12B6C/README.md</code>; select a case or topic rather
+than copying a single call that depends on earlier setup. All case
+executions remain pending. The 12 quick references are in
+<code>documentation/cheatsheets</code>, the 40 conceptual diagrams
+accompany the numbered sources, and the 255 independent-reference atlas
+figures are indexed in <code>documentation/atlas/index.csv</code>. None
+of the conceptual diagrams is a plot of a newly executed R fit.</p>
+<p>For a capstone exercise, choose a scientific question, complete a
+design and estimand checklist, execute one supported fit in a verified R
+environment, compare two training-only estimator configurations, and
+produce a reproducibility ledger and a paragraph distinguishing
+association, stability and inference. Mark outputs that cannot be
+estimated. Assessment should reward justified decisions and traceable
+failures, not the largest association or the smallest p-value.</p>
+<h2 id="learning-path-from-foundations-to-advanced-workflows">Learning
+path: from foundations to advanced workflows</h2>
+<h3 id="getting-started-with-paired-data">02. Getting started with
+paired data</h3>
+<p>How do soil properties relate to plant responses across the same
+plots? Start with a seeded synthetic agronomy dataset. Audit the blocks,
+fit a low-dimensional classical model, and compare observed score
+correlations with structural associations. The row, not the variable, is
+the paired sampling unit.</p>
+<p><strong>Decision checkpoint.</strong> A large training correlation is
+not an independent validation result. Synthetic data do not support
+claims about actual crops.</p>
+<p><strong>Practice.</strong> Repeat the fit with one component and
+explain which variables lose representation. Read
+<code>02-getting-started.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="mathematical-foundations-of-cca">03. Mathematical foundations of
+CCA</h3>
+<p>How can two sets of variables be represented by maximally associated
+linear combinations? For centered full-rank data, whiten the
+within-block covariance matrices, take an SVD of the whitened
+cross-covariance, and back-transform the singular vectors. The singular
+values are the ordered roots. The normalization uses unit variance of
+each canonical score. With rank deficiency use the estimable
+subspace.</p>
+<p><strong>Decision checkpoint.</strong> Ridge changes the metric; its
+objective is not generally the Pearson correlation of observed scores.
+Root multiplicity makes individual directions non-unique.</p>
+<p><strong>Practice.</strong> Reconstruct the first score pair from
+fitted weights and compare its observed correlation with the first root.
+Read <code>03-mathematical-foundations.Rmd</code> for an R example to
+validate locally.</p>
+<h3 id="data-diagnostics-pairing-and-preprocessing">04. Data
+diagnostics, pairing and preprocessing</h3>
+<p>What happens when a sensor table is sorted differently or one
+variable is collinear? Require unique explicit identifiers, then match Y
+only when its ID set equals X. Keep the row map when dropping incomplete
+paired rows. Inspect centered rank, scale and numerical condition before
+choosing a method. Fit transformations on training only.</p>
+<p><strong>Decision checkpoint.</strong> Do not treat missing rows as
+missing completely at random without evidence. Identifiers do not
+establish independence.</p>
+<p><strong>Practice.</strong> Introduce one missing value, inspect the
+retained IDs, and compare the rank diagnostics before and after removal.
+Read <code>04-data-diagnostics.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="classical-canonical-correlation">05. Classical canonical
+correlation</h3>
+<p>When is ordinary CCA numerically and statistically appropriate? Use a
+full-rank example with paired rows and standardize when units differ.
+Compare retained components and inspect all estimated associations
+before considering inference. Canonical scores are optimized within the
+training sample.</p>
+<p><strong>Decision checkpoint.</strong> High-dimensional sample roots
+can approach one even without population association. Ordered sample
+roots are biased in small samples.</p>
+<p><strong>Practice.</strong> Contrast the null generator with the
+strong generator using the same sample size. Read
+<code>05-classical-cca.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="weights-and-structural-coefficients">06. Weights and structural
+coefficients</h3>
+<p>Why can a variable have a large canonical coefficient but a small
+structural loading? Weights form the score conditional on the other
+input variables; loadings are marginal correlations with that score.
+Standardized weights use observed input and score variation. Compare
+both in the same fitted representation and inspect redundancy or
+suppressor patterns.</p>
+<p><strong>Decision checkpoint.</strong> Coefficient signs depend on
+arbitrary paired axis orientation. Feature-space and latent coefficients
+cannot be relabeled as original-variable coefficients.</p>
+<p><strong>Practice.</strong> Compare structural and standardized-weight
+ranks under different ridge penalties. Read
+<code>06-weights-structure.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="cross-loadings-communalities-and-redundancy">07. Cross-loadings,
+communalities and redundancy</h3>
+<p>How well do the opposite-block scores represent a soil variable?
+Calculate cross-loadings directly from stored variables and opposite
+scores. For multiple possibly nonorthogonal scores, calculate the
+squared norm of the projection of a centered standardized variable onto
+their span. Average across variables only when the directional block
+estimand is intended.</p>
+<p><strong>Decision checkpoint.</strong> Summing squared correlations is
+not generally valid for nonorthogonal scores. Redundancy is directional
+and descriptive, not a causal fraction explained.</p>
+<p><strong>Practice.</strong> Compare marginal cross-loadings with
+sequential projection increments for two ridge axes. Read
+<code>07-cross-redundancy.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="dimension-selection-and-classical-inference">08. Dimension
+selection and classical inference</h3>
+<p>How many dimensions carry evidence of association? Distinguish a
+dimension retained for description from a tested rank hypothesis.
+Classical Wilks inference needs the full nondegenerate spectrum and
+appropriate distributional assumptions. Compare the full fit with a
+deliberately truncated fit.</p>
+<p><strong>Decision checkpoint.</strong> A selected component count is
+not a new independent confirmatory test. Do not apply the classical
+Wilks approximation to regularized estimators.</p>
+<p><strong>Practice.</strong> Try inference with a truncated root
+spectrum and examine the rejection message. Read
+<code>08-dimension-inference.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="sequential-permutation-inference">09. Sequential permutation
+inference</h3>
+<p>How can a rank null be tested while accounting for preceding
+dimensions? In the implemented iid classical case, retain the
+complementary directions, permute under the exchangeability assumption,
+and recompute sequential Roy or Wilks statistics. Use closed adjusted
+p-values and retain failed permutations in the ledger.</p>
+<p><strong>Decision checkpoint.</strong> Do not apply iid permutations
+to autocorrelated, clustered, covariate-adjusted or mixed-model residual
+data without a valid scheme. A small B illustrates mechanics only.</p>
+<p><strong>Practice.</strong> Increase B and inspect the smallest
+possible Monte Carlo p-value. Read <code>09-permutation.Rmd</code> for
+an R example to validate locally.</p>
+<h3 id="ridge-and-shrinkage-cca">10. Ridge and shrinkage CCA</h3>
+<p>How does regularization affect in-sample and external associations?
+Ridge adds positive penalties to the within-block covariance matrices.
+Joint shrinkage modifies a coherent joint covariance; marginal shrinkage
+is retained as a legacy option. Compare optimization quantities
+separately from the observed score correlations.</p>
+<p><strong>Decision checkpoint.</strong> Do not select penalties on the
+final validation dataset. Marginal shrinkage objectives can exceed one;
+they are not correlations.</p>
+<p><strong>Practice.</strong> Compare the same data under two ridge
+penalties and joint shrinkage. Read <code>10-ridge-shrinkage.Rmd</code>
+for an R example to validate locally.</p>
+<h3 id="sparse-canonical-directions">11. Sparse canonical
+directions</h3>
+<p>Can a small subset of variables recover a known signal? Generate
+sparse population association. Fit internal sparse and elastic variants.
+Examine the deflated direction support separately from the effective
+input coefficients used to reconstruct scores. Compare against the
+generator support, not just the largest training root.</p>
+<p><strong>Decision checkpoint.</strong> A sparse estimate does not
+establish formal selection error control. Alternating optimization need
+not reach a global optimum.</p>
+<p><strong>Practice.</strong> Vary the penalty and record support size
+and reconstruction behavior. Read <code>11-sparse-cca.Rmd</code> for an
+R example to validate locally.</p>
+<h3 id="group-structured-sparse-cca">12. Group-structured sparse
+CCA</h3>
+<p>Can scientific variable groups be incorporated in sparse fitting?
+Define one group label per variable within each block and preserve
+order. Fit grouped sparse directions and examine effective coefficients.
+Distinguish penalty groups from descriptive post-fit importance
+groups.</p>
+<p><strong>Decision checkpoint.</strong> Grouping requires prior
+justification and sensitivity analysis. Groups of variables do not
+represent independent experimental units.</p>
+<p><strong>Practice.</strong> Reassign one variable to another group and
+compare support. Read <code>12-group-sparse.Rmd</code> for an R example
+to validate locally.</p>
+<h3 id="resistant-canonical-association">13. Resistant canonical
+association</h3>
+<p>How sensitive is a fitted association to atypical observations? Use a
+contamination scenario with known flagged IDs. Compare classical
+observed correlations with a winsorized resistant-scatter estimator.
+Keep the original rows for diagnostics and distinguish scatter-based
+objectives from observed projection correlations.</p>
+<p><strong>Decision checkpoint.</strong> A flagged row is not
+automatically an error. MCD and robust kernel adapters have separate
+assumptions and unverified runtime dependencies.</p>
+<p><strong>Practice.</strong> Repeat with heavy-tailed data and compare
+the estimand rather than selecting the largest correlation. Read
+<code>13-resistant-cca.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="rank-and-copula-transformations">14. Rank and copula
+transformations</h3>
+<p>Can monotone transformations stabilize the representation of
+nonlinear associations? Use training empirical rank maps with
+mid-distribution handling of ties. Copula scores transform ranks to
+finite normal quantiles. Compare observed association in the transformed
+space with association in the raw variables.</p>
+<p><strong>Decision checkpoint.</strong> Rank or copula CCA does not
+detect every nonlinear relation. Training maps must be reused for
+external prediction, including ties and tails.</p>
+<p><strong>Practice.</strong> Compare monotone and nonmonotone
+simulation cases using the same estimators. Read
+<code>14-rank-copula.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="kernel-and-nonlinear-canonical-association">15. Kernel and
+nonlinear canonical association</h3>
+<p>What if the relationship is nonlinear but the variables are numeric?
+Use the RBF kernel to represent nonlinear features and compare a linear
+kernel as a baseline. Fit with explicit penalties and inspect observed
+training score correlations separately from feature objectives.</p>
+<p><strong>Decision checkpoint.</strong> Feature-space coefficients are
+not original-variable weights. Kernel choices must be tuned inside
+training, with independent external evaluation to detect overfit.</p>
+<p><strong>Practice.</strong> Change gamma and the ridge penalty, then
+document the sensitivity rather than choosing the largest training root.
+Read <code>15-kernel-cca.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="probabilistic-and-bayesian-cca">16. Probabilistic and Bayesian
+CCA</h3>
+<p>What is the difference between a model-implied covariance root and an
+observed score correlation? The probabilistic formulation models shared
+latent variation plus block-specific noise. Monitor EM convergence and
+compare the model covariance roots with observed projected scores. A
+Bayesian fit instead summarizes posterior draws of model covariance
+roots.</p>
+<p><strong>Decision checkpoint.</strong> Latent orientations are not
+identified without constraints. Stan execution, R-hat, effective sample
+size and divergences must be evaluated; a short chain is not a
+scientific result.</p>
+<p><strong>Practice.</strong> Fit two latent dimensions and inspect
+convergence; plan a sensitivity analysis of posterior priors and
+diagnostics. Read <code>16-probabilistic-bayesian.Rmd</code> for an R
+example to validate locally.</p>
+<h3 id="deep-cca-and-external-encoders">17. Deep CCA and external
+encoders</h3>
+<p>When might nonlinear learned encoders help? Deep CCA learns paired
+representations rather than original linear weights. The CCAflow adapter
+requires a model or factory and explicit fit and transform callbacks.
+CCA-Zoo is a separate Python bridge. Inspect capability conditions and
+begin with a transparent baseline.</p>
+<p><strong>Decision checkpoint.</strong> Use fresh models for resampling
+and nested validation; training objective and latent orientation do not
+imply generalization. External engines need local installation and
+validation.</p>
+<p><strong>Practice.</strong> Specify a training-only preprocessing and
+nested-validation plan before attempting a neural encoder. Read
+<code>17-deep-cca.Rmd</code> for an R example to validate locally.</p>
+<h3 id="functional-cca-for-seasonal-curves">18. Functional CCA for
+seasonal curves</h3>
+<p>How can paired curves measured on a common time grid be related?
+Represent each curve by spline coefficients, then estimate a regularized
+CCA of the coefficient blocks. Store the basis and apply it unchanged to
+supplementary curves. Subjects are the rows, not the individual
+times.</p>
+<p><strong>Decision checkpoint.</strong> The common-grid implementation
+does not support arbitrary irregular grids; inference must reproduce
+curve-level sampling. Coefficient loadings belong to the basis
+representation.</p>
+<p><strong>Practice.</strong> Compare two spline dimensions and inspect
+stability of the association. Read <code>18-functional-cca.Rmd</code>
+for an R example to validate locally.</p>
+<h3 id="dynamic-cca-and-lagged-association">19. Dynamic CCA and lagged
+association</h3>
+<p>How does a delayed crop response change the pairing of two time
+series? A positive lag here pairs X at time t with Y at time t plus lag.
+Compare contemporaneous and prespecified delayed association. Keep
+chronology intact and report the lost endpoints.</p>
+<p><strong>Decision checkpoint.</strong> Searching many lags inflates
+apparent association. Do not use iid bootstrap or ordinary permutations
+on serially dependent observations.</p>
+<p><strong>Practice.</strong> Compare lag zero with the known generator
+lag; explain why choosing lags by training roots is optimistic. Read
+<code>19-dynamic-cca.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="mixed-and-ordinal-blocks">20. Mixed and ordinal blocks</h3>
+<p>How should a numeric latent association be distinguished from a
+relationship between observed ordinal categories? Mixed CCA is an
+external latent-variable adapter. The core ordinary CCA requires numeric
+input; coding ordinal values as integers changes the estimand. Use a
+rank-based numerical baseline and compare only like representations.</p>
+<p><strong>Decision checkpoint.</strong> MixedCCA supports specified
+block types; no unrestricted mixture of arbitrary types within a block
+is certified. Latent association and observed scores are not
+equivalent.</p>
+<p><strong>Practice.</strong> Generate ordinal data and identify the
+measurement assumptions before fitting the optional engine. Read
+<code>20-mixed-data.Rmd</code> for an R example to validate locally.</p>
+<h3 id="multiblock-canonical-association">21. Multiblock canonical
+association</h3>
+<p>How can soil, crop and environmental blocks share a common
+representation? Fit MAXVAR using orthonormal block bases and a common
+score minimizing reconstruction loss. Inspect pairwise correlations of
+fitted block scores rather than interpreting the MAXVAR objective as a
+single CCA root. RGCCA and SGCCA use different criteria.</p>
+<p><strong>Decision checkpoint.</strong> Blocks must have paired rows; a
+shared latent score is descriptive and may overfit. Multiblock bootstrap
+and external projection remain pending.</p>
+<p><strong>Practice.</strong> Compare two-block and three-block MAXVAR
+and inspect changes in the common score associations. Read
+<code>21-multiblock.Rmd</code> for an R example to validate locally.</p>
+<h3 id="tensor-and-multiway-representations">22. Tensor and multiway
+representations</h3>
+<p>How do subject-by-variable-by-occasion arrays enter a canonical
+model? Matricize the non-subject dimensions while preserving the subject
+index and array shape. The current two-block multiway wrapper fits an
+ordinary core CCA after flattening; TGCCA is a separate external
+adapter.</p>
+<p><strong>Decision checkpoint.</strong> Matricization does not enforce
+low-rank tensor structure or preserve all mode-specific interpretations.
+Do not call it tensor-structured inference.</p>
+<p><strong>Practice.</strong> Check the original shape and compare the
+fitted associations with a two-dimensional baseline. Read
+<code>22-tensor.Rmd</code> for an R example to validate locally.</p>
+<h3 id="partial-canonical-correlation">23. Partial canonical
+correlation</h3>
+<p>How much association remains after linear adjustment for measured
+nuisance variables? Residualize each paired block against the same
+nuisance design using training QR decomposition, then fit a core CCA of
+the residuals. Preserve nuisance metadata and apply the training design
+and coefficients at projection.</p>
+<p><strong>Decision checkpoint.</strong> Residual association is not a
+causal effect and unmeasured confounding remains possible. Generic Wilks
+and permutation inference are blocked for this representation.</p>
+<p><strong>Practice.</strong> Compare marginal and conditional roots and
+explain how an omitted covariate changes interpretation. Read
+<code>23-partial-cca.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="cca-and-experimental-designs">24. CCA and experimental
+designs</h3>
+<p>Which unit defines the association in a designed experiment? Record
+plot, treatment, block, repeated measurement and randomization level
+explicitly. Use the individual-row or treatment-mean estimator only
+after declaring the estimand. Decomposition of effects is separate from
+inference.</p>
+<p><strong>Decision checkpoint.</strong> Do not treat repeated subplots
+or measurements as independent replicates; sequential effects can depend
+on term order.</p>
+<p><strong>Practice.</strong> Run the blocked factorial case and compare
+two term orders in an unbalanced version. Read
+<code>24-experimental-design.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="treatment-means-and-supplementary-replicates">25. Treatment
+means and supplementary replicates</h3>
+<p>How can treatment associations be visualized without pretending that
+repeated plots were used to fit the mean-level CCA? Compute paired
+simple or weighted means. Fit CCA to the means with equal group weight,
+then project the original repetitions using the fitted transformations.
+The repetitions inherit group membership only for a treatment-level
+cluster.</p>
+<p><strong>Decision checkpoint.</strong> A mean-level model changes
+sample size and estimand; treatment means are not independent
+replicate-level evidence. Weighted aggregation is not weighted CCA.</p>
+<p><strong>Practice.</strong> Verify that mean projected scores agree
+with fitted group scores for simple means. Read
+<code>25-means-replicates.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="adjusted-means-and-mixed-models">26. Adjusted means and mixed
+models</h3>
+<p>How can treatment means be compared after accounting for blocks?
+Estimate additive fixed-effect marginal means on a common reference
+distribution; check estimability and residual degrees of freedom.
+Optional mixed means fit separate variable models with random
+intercepts. Compare the target population used for adjustment.</p>
+<p><strong>Decision checkpoint.</strong> Joint covariance of estimated
+means, random slopes and complex residual structures are not
+implemented. Raw repetitions cannot be projected as if adjusted means
+were ordinary means.</p>
+<p><strong>Practice.</strong> Compare simple means and fixed-effect
+adjusted means in a balanced block scenario, then consider missing
+cells. Read <code>26-adjusted-means.Rmd</code> for an R example to
+validate locally.</p>
+<h3 id="multilevel-and-experimental-effect-cca">27. Multilevel and
+experimental-effect CCA</h3>
+<p>How can between-unit and within-unit association be separated? Use
+sequential orthogonal projections of the centered paired blocks. The
+fitted effect matrices sum with the residual to reconstruct the centered
+input. The within-unit effect describes departures from unit means.</p>
+<p><strong>Decision checkpoint.</strong> Rows contribute equal weight,
+so units with more observations contribute more. Effect-specific CCA is
+descriptive; significance tests require the correct error stratum.</p>
+<p><strong>Practice.</strong> Check the ledger and compare between and
+within models under different unit definitions. Read
+<code>27-multilevel.Rmd</code> for an R example to validate locally.</p>
+<h3 id="variable-importance-across-dimensions">28. Variable importance
+across dimensions</h3>
+<p>Which variables consistently represent the association across
+retained axes? Use direct own and cross correlations, relative shares
+and projection-based communalities. Combine dimensions with equal or
+observed squared-correlation weights; report the chosen weight rule.
+Different criteria measure different aspects of representation.</p>
+<p><strong>Decision checkpoint.</strong> Importance is not causal
+contribution, and weighted squared loadings are not a variance
+decomposition across nonorthogonal axes.</p>
+<p><strong>Practice.</strong> Compare weighted and equal importance and
+record the changes in ranking. Read
+<code>28-variable-importance.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="selection-criteria-and-threshold-sensitivity">29. Selection
+criteria and threshold sensitivity</h3>
+<p>How dependent is the chosen variable set on arbitrary cutoffs? Use
+explicit rules with metric, operator and threshold. Compare all, any or
+a minimum number of rules; unknown outcomes remain distinct. Compute
+discrete and continuous persistence for a single threshold interval.</p>
+<p><strong>Decision checkpoint.</strong> Threshold persistence is not
+bootstrap probability or formal significance. Top-k retains ties and may
+select more than k variables.</p>
+<p><strong>Practice.</strong> Compare two thresholds and a nonuniform
+grid; explain why discrete persistence can change. Read
+<code>29-threshold-selection.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="individual-and-consensus-ranking">30. Individual and consensus
+ranking</h3>
+<p>How can disagreeing importance criteria be combined transparently?
+Rank within a block and dimension or across dimensions. Use average
+ranks for ties, competition ranks for Top-k, and fixed comparison
+universes. Compare mean, median, Borda, weighted and Pareto summaries
+with agreement measures.</p>
+<p><strong>Decision checkpoint.</strong> Mean and Borda are equivalent
+for a fixed universe; correlated criteria are not independent evidence.
+Pareto fronts need not identify one best variable.</p>
+<p><strong>Practice.</strong> Change the criterion weights and report
+rankings and Kendall W together. Read
+<code>30-ranking-consensus.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="design-aware-bootstrap-plans">31. Design-aware bootstrap
+plans</h3>
+<p>Which objects must be sampled to represent the data-generating
+process? Choose paired rows for iid sampling, strata for fixed strata,
+clusters for independent units, or time blocks for appropriate
+stationary series. Every refit contributes to a ledger. A small
+classroom B is not suitable for precise tail estimation.</p>
+<p><strong>Decision checkpoint.</strong> Do not resample adjusted means,
+residualized effects or functional coefficients generically. Interval
+estimates at zero and repeated roots are particularly problematic.</p>
+<p><strong>Practice.</strong> Compare pairs and stratified plans in an
+example with known strata; inspect failures. Read
+<code>31-bootstrap.Rmd</code> for an R example to validate locally.</p>
+<h3 id="axis-alignment-and-subspace-stability">32. Axis alignment and
+subspace stability</h3>
+<p>How can bootstrap solutions be compared when signs and axis order
+change? Use global assignment on structural loading similarity and joint
+sign orientation. Diagnose near ties using a configurable gap and
+inspect principal angles between subspaces. Procrustes is a geometric
+alignment, not a rotation of ordered roots.</p>
+<p><strong>Decision checkpoint.</strong> An assignment algorithm cannot
+make unidentified axes identifiable. Weak axes are suppressed for
+coordinate-specific inference.</p>
+<p><strong>Practice.</strong> Compare near-tied and distinct-root
+scenarios, reporting subspace stability separately. Read
+<code>32-alignment-subspace.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="bootstrap-importance-and-rank-stability">33. Bootstrap
+importance and rank stability</h3>
+<p>Does a highly ranked variable remain important after perturbing the
+sample? Recompute metrics on aligned refits and record valid counts. Use
+conditional selection frequency, attempted-denominator bounds, rank
+percentile summaries and consensus. Report sign stability only for
+oriented identified axes.</p>
+<p><strong>Decision checkpoint.</strong> Failure bounds are not
+confidence intervals. Empirical selection frequency is not a
+stability-selection error guarantee. Suppressed axes cannot be treated
+as unselected.</p>
+<p><strong>Practice.</strong> Compare frequencies and bounds with
+stricter minimum similarity and report the number of valid draws. Read
+<code>33-bootstrap-selection.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="clustering-and-partition-stability">34. Clustering and partition
+stability</h3>
+<p>Are observations or treatment means grouped in a reproducible way in
+canonical space? Fix the score representation and selected dimensions.
+Compare Euclidean K-means and hierarchical methods with coverage-aware
+diagnostics. Use coassociation to compare partitions independently of
+arbitrary labels.</p>
+<p><strong>Decision checkpoint.</strong> Joint scores can double-weight
+correlated information; internal indices depend on the geometry and do
+not establish biological classes. Noise must not count as one
+cluster.</p>
+<p><strong>Practice.</strong> Compare Ward and average linkage and
+inspect ARI, silhouette and coverage. Read
+<code>34-clustering.Rmd</code> for an R example to validate locally.</p>
+<h3 id="scientific-two-dimensional-displays">35. Scientific
+two-dimensional displays</h3>
+<p>How can scores and associations be displayed without mixing
+coordinate scales? Select two fitted components in one score block. Show
+correlations to those axes for variables of both blocks; draw the unit
+circle only for orthogonal scores. Keep score and loading panels in
+separate scales.</p>
+<p><strong>Decision checkpoint.</strong> Regularized scores may be
+nonorthogonal; a unit circle can be misleading. A paired score-loading
+panel is not automatically a factorization biplot.</p>
+<p><strong>Practice.</strong> Compare the two panels under classical and
+ridge fits; interpret the disappearance of the circle. Read
+<code>35-visualization-2d.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="interactive-three-dimensional-displays-and-uncertainty">36.
+Interactive three-dimensional displays and uncertainty</h3>
+<p>How can three estimated axes and empirical uncertainty be shown
+without inventing a third axis? Fit three estimable components, inspect
+their identity, and select three actual dimensions. Plot scores and
+vectors separately. Generate empirical ellipsoid geometry from complete
+bootstrap draws and suppress singular regions.</p>
+<p><strong>Decision checkpoint.</strong> A three-dimensional visual can
+obscure uncertainty and is not a confidence region with guaranteed
+coverage. Browser WebGL rendering and HTML export require local
+validation.</p>
+<p><strong>Practice.</strong> Construct a singular cloud and compare its
+diagnostic with a full-rank cloud. Read
+<code>36-visualization-3d.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="cross-validation-and-tuning">37. Cross-validation and
+tuning</h3>
+<p>How can hyperparameters be selected without rewarding failed folds?
+Choose a partition at the correct experimental unit, tune exclusively
+inside training, record every attempt and evaluate the selected fit on
+independent holdout data. Compare signed external score correlations to
+training correlations.</p>
+<p><strong>Decision checkpoint.</strong> Do not use an external holdout
+to choose the winner and then report it as independent validation.
+Grouped and temporal partition assumptions need scientific
+justification.</p>
+<p><strong>Practice.</strong> Induce a failed fold and inspect the
+validation ledger rather than silently averaging only successful folds.
+Read <code>37-cross-validation.Rmd</code> for an R example to validate
+locally.</p>
+<h3 id="agricultural-and-environmental-applications">38. Agricultural
+and environmental applications</h3>
+<p>How should CCA be incorporated into a soil-plant-climate research
+question? Declare the physical sampling unit and which variables are
+measured simultaneously. Use the agronomy teaching generator for
+exploratory soil-plant association, and a separate lagged simulation for
+climate timing. The twelve case scripts provide reproducible entry
+points.</p>
+<p><strong>Decision checkpoint.</strong> These synthetic analogues
+cannot support field-specific fertilization, irrigation or climate
+recommendations. Validation requires a real independent cohort with
+comparable measurements.</p>
+<p><strong>Practice.</strong> Replace a synthetic example with
+documented, de-identified paired data and write an explicit unit and
+missingness protocol. Read <code>38-agriculture-environment.Rmd</code>
+for an R example to validate locally.</p>
+<h3 id="simulation-calibration-and-sample-size">39. Simulation,
+calibration and sample size</h3>
+<p>What evidence is needed to design a study of canonical association?
+Define population roots, dimensionality, sample size, missingness and
+dependency structure. Simulate independent training replicates, evaluate
+signed external association and Monte Carlo uncertainty. Calibrate null
+rejection and interval coverage separately.</p>
+<p><strong>Decision checkpoint.</strong> The 10C independent Python
+reference found zero coverage for null roots and 41.5% coverage for the
+leading repeated root in one scenario. The results are not R execution
+or universal performance estimates.</p>
+<p><strong>Practice.</strong> Compare learning curves across association
+strength and dimension, then predefine acceptable error and stability
+thresholds. Read <code>39-simulation-sample-size.Rmd</code> for an R
+example to validate locally.</p>
+<h3 id="reproducible-reporting-and-publication">40. Reproducible
+reporting and publication</h3>
+<p>What should a scientific article report beyond the first canonical
+correlation? Record input blocks, units, centering/scaling, estimator
+and tuning, all retained roots, observed scores, importance definitions,
+uncertainty denominators, validation design and software versions.
+Export static figures in vector form and interactive figures
+separately.</p>
+<p><strong>Decision checkpoint.</strong> Do not present unexecuted
+example code as empirical results, and do not cite synthetic benchmarks
+as proof of field effectiveness. The R runtime and optional engines
+remain unvalidated in this snapshot.</p>
+<p><strong>Practice.</strong> Write a reproducible methods paragraph
+with a table of roots, a validation ledger and a limitation statement.
+Read <code>40-publication-reporting.Rmd</code> for an R example to
+validate locally.</p>
+<h2 id="scientific-acceptance-checklist">Scientific acceptance
+checklist</h2>
+<p>Before interpreting a CCA result, verify the paired row identifiers,
+block units, rank and numerical conditioning, design and independent
+sampling units, estimator-specific representation, tuning separation,
+the full spectrum required by inference, and the scope of every
+uncertainty statement. Report failed fits and undefined statistics,
+including the attempted denominator. Compare training and external
+performance on a prespecified scale. For experimental data, distinguish
+observed plots, treatment means, fixed-effect adjusted means and
+multilevel effects. Do not apply an iid inference procedure to repeated
+measurements or derived mean-level matrices without a justified
+resampling mechanism.</p>
+<p>The independent Python calibration in audit/10C is evidence about
+reference algorithms in its specified scenarios, not validation of the R
+implementation. In particular, ordinary percentile intervals failed to
+cover null roots in the assessed cases and performed poorly for some
+tied roots. See the local validation scripts and pending gates before
+using the package for confirmatory research. Relevant methodological
+background includes <span class="citation" data-cites="Winkler2020PermCCA Helmer2024Stability Witten2009PMD Tenenhaus2011RGCCA">(Winkler
+et al. 2020; Helmer et al. 2024; Witten, Tibshirani, and Hastie 2009;
+Tenenhaus and Tenenhaus 2011)</span>.</p>
+<h2 class="unnumbered" id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Helmer2024Stability" class="csl-entry" role="listitem">
+Helmer, Markus, Shaun Warrington, Ali-Reza Mohammadi-Nejad, Jie Lisa Ji,
+Amber Howell, Benjamin Rosand, Alan Anticevic, Stamatios N.
+Sotiropoulos, and John D. Murray. 2024. <span>“On the Stability of
+Canonical Correlation Analysis and Partial Least Squares with
+Application to Brain-Behavior Associations.”</span> <em>Communications
+Biology</em> 7: 217. <a href="https://doi.org/10.1038/s42003-024-05869-4">https://doi.org/10.1038/s42003-024-05869-4</a>.
+</div>
+<div id="ref-Hotelling1936" class="csl-entry" role="listitem">
+Hotelling, Harold. 1936. <span>“Relations Between Two Sets of
+Variates.”</span> <em>Biometrika</em> 28 (3-4): 321–77. <a href="https://doi.org/10.1093/biomet/28.3-4.321">https://doi.org/10.1093/biomet/28.3-4.321</a>.
+</div>
+<div id="ref-StewartLove1968" class="csl-entry" role="listitem">
+Stewart, D., and W. Love. 1968. <span>“A General Canonical Correlation
+Index.”</span> <em>Psychological Bulletin</em>. <a href="https://doi.org/10.1037/h0026143">https://doi.org/10.1037/h0026143</a>.
+</div>
+<div id="ref-Tenenhaus2011RGCCA" class="csl-entry" role="listitem">
+Tenenhaus, Arthur, and Michel Tenenhaus. 2011. <span>“Regularized
+Generalized Canonical Correlation Analysis.”</span>
+<em>Psychometrika</em> 76: 257–84. <a href="https://doi.org/10.1007/s11336-011-9206-8">https://doi.org/10.1007/s11336-011-9206-8</a>.
+</div>
+<div id="ref-Winkler2020PermCCA" class="csl-entry" role="listitem">
+Winkler, Anderson M., Olivier Renaud, Stephen M. Smith, and Thomas E.
+Nichols. 2020. <span>“Permutation Inference for Canonical Correlation
+Analysis.”</span> <em>NeuroImage</em> 220: 117065. <a href="https://doi.org/10.1016/j.neuroimage.2020.117065">https://doi.org/10.1016/j.neuroimage.2020.117065</a>.
+</div>
+<div id="ref-Witten2009PMD" class="csl-entry" role="listitem">
+Witten, Daniela M., Robert Tibshirani, and Trevor Hastie. 2009. <span>“A
+Penalized Matrix Decomposition, with Applications to Sparse Principal
+Components and Canonical Correlation Analysis.”</span>
+<em>Biostatistics</em> 10 (3): 515–34. <a href="https://doi.org/10.1093/biostatistics/kxp008">https://doi.org/10.1093/biostatistics/kxp008</a>.
+</div>
+</div>
+</body>
+</html>

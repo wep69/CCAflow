@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "global_beats_greedy": true,
+    "global_value": true,
+    "brute_force_oracle": true,
+    "sign_and_swap": true,
+    "subspace_invariance": true,
+    "procrustes": true
+  },
+  "optimal_score": 1.65,
+  "greedy_score": 1.0
+}

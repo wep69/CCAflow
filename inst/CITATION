@@ -1,7 +1,6 @@
-bibentry(
-  bibtype = "Manual",
-  title = "CCAflow: Integrated Canonical Correlation and Multiview Association Workflows",
-  author = person("CCAflow", "Development Team"),
-  year = "2026",
-  note = "R package version 0.1.0"
-)
+if (!exists("meta") || is.null(meta)) meta <- utils::packageDescription("CCAflow")
+bibentry(bibtype = "Manual", title = paste0("CCAflow: ", meta$Title),
+  author = person(given = c("Walter", "Esfrain"), family = "Pereira",
+                  comment = c(ORCID = "0000-0003-1085-0191")),
+  year = substr(meta$Date, 1L, 4L), note = paste("R package version", meta$Version),
+  url = meta$URL)

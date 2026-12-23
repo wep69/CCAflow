@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "average_ties": true,
+    "inclusive_top_k": true,
+    "conditional_frequency": true,
+    "failure_bounds": true,
+    "percentiles": true,
+    "sign_reorientation": true,
+    "consensus_ties": true
+  },
+  "values": {
+    "conditional_frequency": 0.75,
+    "failure_bounds": [
+      0.6,
+      0.8
+    ],
+    "ranks": [
+      1.0,
+      2.5,
+      2.5,
+      4.0
+    ]
+  },
+  "passed": 7,
+  "total": 7
+}

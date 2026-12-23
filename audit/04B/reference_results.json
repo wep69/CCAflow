@@ -1,0 +1,19 @@
+{
+  "phase": "04B",
+  "checks": {
+    "naive_exceeds_one": true,
+    "projection_equals_lstsq": true,
+    "bounded": true,
+    "duplicate_span": true,
+    "invariant_to_rotation": true,
+    "nested_monotone": true,
+    "orthogonal_sum": true,
+    "shares_sum_one": true
+  },
+  "passed": 8,
+  "total": 8,
+  "values": {
+    "naive": 1.9506238572788144,
+    "projection": 1.0000000000000004
+  }
+}

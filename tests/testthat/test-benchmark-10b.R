@@ -1,0 +1,10 @@
+test_that("benchmark retains paired replicate ledger and distinct estimands",{
+  a<-cca_benchmark("moderate",n=50,test_n=40,reps=3,methods=c("classic","ridge"),ncomp=2,seed=9)
+  expect_equal(nrow(a$ledger),12)
+  expect_true(all(a$ledger$valid))
+  expect_true(all(is.na(a$ledger$root_difference[a$ledger$method=="ridge"])))
+  expect_equal(length(unique(a$ledger$seed)),3)
+  b<-cca_benchmark("moderate",n=50,test_n=40,reps=3,methods=c("classic","ridge"),ncomp=2,seed=9)
+  expect_equal(a$ledger$external,b$ledger$external)
+  expect_error(cca_benchmark("ar1",reps=2))
+})

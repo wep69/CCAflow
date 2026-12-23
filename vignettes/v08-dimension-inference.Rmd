@@ -1,0 +1,76 @@
+---
+title: "Dimension selection and classical inference"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Dimension selection and classical inference}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Dimension selection and classical inference.](figures/infographics/08-dimension-inference.svg)
+
+## Scientific question
+
+How many dimensions carry evidence of association?
+
+## Statistical approach
+
+Distinguish a dimension retained for description from a tested rank hypothesis. Classical Wilks inference needs the full nondegenerate spectrum and appropriate distributional assumptions. Compare the full fit with a deliberately truncated fit.
+
+The methodological background for this topic includes [@Hotelling1936; @Winkler2020PermCCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("moderate",n=120,seed=8)
+f <- cca_classic(d$X,d$Y)
+cca_infer(f)
+short <- cca_classic(d$X,d$Y,ncomp=1)
+try(cca_infer(short))
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. A selected component count is not a new independent confirmatory test. Do not apply the classical Wilks approximation to regularized estimators.
+
+## Exercise and review
+
+Try inference with a truncated root spectrum and examine the rejection message. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Under the classical sequential hypothesis for dimension $k$, all remaining population roots $\rho_k,\ldots,\rho_m$ are zero, where $m=\min(p,q)$ for full rank. The sample Wilks statistic is $\Lambda_k=\prod_{j=k}^m(1-r_j^2)$. Asymptotic transformations rely on model assumptions and degrees of freedom; the full root spectrum is needed even when only the first few scores are displayed. The test does not quantify how precisely a particular nonzero magnitude is estimated.
+
+## Decision framework and interpretation
+
+Separate model order as a scientific choice from evidence against a rank hypothesis. Inspect full ranks, centering, independent units and sample adequacy before calling `cca_infer()`. A truncation used for plotting is not a new valid test. After testing, report the procedure, hypothesis family, assumptions and multiplicity handling. Non-rejection is compatible with low power and is not a demonstration of equality or absence.
+
+## Worked reasoning exercise
+
+If three sample roots are 0.6, 0.3 and 0.1, $\Lambda_1=0.576576$ and $\Lambda_2=0.9009$. Computing the first statistic from only 0.6 would yield 0.64 and omit two directions. Calculate the remaining statistic as 0.99. These are arithmetic illustrations, not p-values from a study.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_infer-01` | Synthetic agricultural classical inference illustration | `inference-validation.Rd:68` | NORMAL_TOPIC |
+| `cca_infer-02` | Botanical asymptotic output illustration | `inference-validation.Rd:70` | NORMAL_TOPIC |
+| `cca_infer-03` | Vehicle asymptotic output illustration | `inference-validation.Rd:72` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/09.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

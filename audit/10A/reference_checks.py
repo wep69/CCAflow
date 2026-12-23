@@ -1,0 +1,7 @@
+import numpy as np,json,re,pathlib
+r=np.random.default_rng(2026);n=150000;p=6;q=5;rho=np.array([.8,.4,.2]);x=r.normal(size=(n,p));y=r.normal(size=(n,q));y[:,:3]=x[:,:3]*rho+y[:,:3]*np.sqrt(1-rho*rho)
+def roots(x,y):
+ x=x-x.mean(0);y=y-y.mean(0);u=np.linalg.svd(x,full_matrices=False)[0];v=np.linalg.svd(y,full_matrices=False)[0];return np.linalg.svd(u.T@v,compute_uv=False)
+a=roots(x,y);rot=np.linalg.qr(r.normal(size=(p,p)))[0];sc=10**np.linspace(-3,3,p);z=r.normal(size=n);xc=x.copy();yc=y.copy();xc[:,0]+=2*z;yc[:,0]+=2*z;design=np.column_stack([np.ones(n),z]);xr=xc-design@np.linalg.lstsq(design,xc,rcond=None)[0];yr=yc-design@np.linalg.lstsq(design,yc,rcond=None)[0];lag=2;yl=np.vstack([r.normal(size=(lag,q)),y[:-lag]])
+checks={'population_covariance_psd':np.linalg.eigvalsh(np.block([[np.eye(p),np.pad(np.diag(rho),((0,p-3),(0,q-3)) )],[np.pad(np.diag(rho),((0,q-3),(0,p-3))),np.eye(q)]])).min()>0,'known_roots_mc':np.max(abs(a-np.r_[rho,0,0]))<.02,'rotation_invariance':np.allclose(roots(x@rot,y),a),'scale_invariance':np.allclose(roots(x*sc,y),a),'conditional_roots':np.max(abs(roots(xr,yr)-a))<.001,'lag_alignment':np.allclose(roots(x[:-lag],yl[lag:]),roots(x[:-lag],y[:-lag])),'rank_deficiency':np.linalg.matrix_rank(np.column_stack([x,x[:,0]]))==p,'tensor_matricization':np.array_equal(x[:100].reshape((100,3,2),order='F').reshape((100,p),order='F'),x[:100])}
+print(json.dumps({'checks':{k:bool(v) for k,v in checks.items()},'n_reference':n,'sample_roots':a.tolist(),'population_roots':np.r_[rho,0,0].tolist()},indent=2));assert all(checks.values())

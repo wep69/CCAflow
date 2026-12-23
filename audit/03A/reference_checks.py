@@ -1,0 +1,4 @@
+import json,numpy as np
+rng=np.random.default_rng(2026);g=np.repeat(np.arange(5),[2,3,4,5,6]);X=rng.normal(size=(len(g),3))+g[:,None];Y=rng.normal(size=(len(g),2))-.5*g[:,None]
+M=np.array([X[g==i].mean(0) for i in range(5)]);N=np.array([Y[g==i].mean(0) for i in range(5)]);A=np.eye(5)[g];counts=A.sum(0);P=(A/counts).T
+zx=(X-M.mean(0))/M.std(0,ddof=1);zm=(M-M.mean(0))/M.std(0,ddof=1);w=np.array([.2,.5,-.7]);checks={'paired_x_aggregation':np.allclose(P@X,M),'paired_y_aggregation':np.allclose(P@Y,N),'row_count':counts.sum()==len(g),'projection_centroid_identity':np.allclose(P@(zx@w),zm@w),'unequal_replication_changes_grand_mean':not np.allclose(M.mean(0),X.mean(0))};checks={k:bool(v) for k,v in checks.items()};assert all(checks.values());print(json.dumps({'checks':checks,'group_counts':counts.tolist(),'scope':'independent NumPy reference, not R execution'},indent=2))

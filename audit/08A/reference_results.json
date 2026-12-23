@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "axis_order": {
+      "pass": true,
+      "value": null
+    },
+    "centering": {
+      "pass": true,
+      "value": null
+    },
+    "scale": {
+      "pass": true,
+      "value": null
+    },
+    "cross_association": {
+      "pass": true,
+      "value": null
+    },
+    "orthogonal_circle": {
+      "pass": true,
+      "value": null
+    },
+    "nonorthogonal_no_circle": {
+      "pass": true,
+      "value": 1.9973096489869981
+    },
+    "keyed_groups": {
+      "pass": true,
+      "value": null
+    }
+  },
+  "passed": 7,
+  "total": 7
+}

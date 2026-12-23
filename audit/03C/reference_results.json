@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "residual_x_orthogonality": true,
+    "residual_y_orthogonality": true,
+    "qr_projection_equivalence_x": true,
+    "qr_projection_equivalence_y": true,
+    "canonical_roots_equivalent": true,
+    "nuisance_signal_invariance": true,
+    "train_only_external_residual": true,
+    "alias_detectable": true,
+    "residual_df": true,
+    "confounding_changes_raw_association": true
+  },
+  "raw_roots": [
+    0.942968905462576,
+    0.12322889561948921
+  ],
+  "partial_roots": [
+    0.7027334128259256,
+    0.034849229545835685
+  ],
+  "residual_df": 86,
+  "scope": "independent NumPy reference, not R execution"
+}

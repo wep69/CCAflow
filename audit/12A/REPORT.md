@@ -1,0 +1,16 @@
+# 12A | Final source audit (development snapshot 0.9.3.9006)
+
+## Conclusion
+No release authorization. This stage is a source audit, not an executed R validation or final certification. The parent 11E archive was reopened and all 1,102 manifest entries matched. No R or Rscript was found. The 53 R files, NAMESPACE, 51 Rd topics, 52 R test files and all documentation assets are unchanged. Only DESCRIPTION, NEWS and README plus audit/12A are modified.
+
+## Evidence
+166 unique exports and 34 registered S3 methods have unique source definitions or registered definitions found. All 166 exported names have an Rd alias and a matching ordered list of formal argument names in an Rd usage block (defaults not compared). Original 71 exports preserved. No lexical bracket mismatch found in R source. The lexical call scanner identified 889 call occurrences across all Rd examples (not limited to the function's own help topic), all 166 exports have >=3 occurrences. This is not the previous 563 own-topic count and does not certify three contrasting examples. No unknown named argument was detected by this limited check; it ignores dynamic calls, defaults, positional semantics and `...`. 52 test files with 134 `test_that` occurrences, not executed. All namespace-qualified dependencies detected in source are declared; availability/version compatibility not tested. 28 bibliography keys, 24 cited in new vignettes; zero unresolved keys. Four shared bibliography entries unused in those vignettes, not proof of erroneous references.
+
+## Scientific findings
+18 current findings in findings.csv, including six P0 release blockers. Original 13 inventory and 19 mathematical findings reconciled in original_findings_crosswalk.csv, with source mitigations distinguished from runtime closure. The existing compatibility registry is not authoritative for current exposure (zoo, maxvar, planned procedures); method_registry_review.csv reconciles 28 existing rows plus MAXVAR without changing runtime policies. The 19 earlier partial subphases are individually classified in partial_backlog.csv. BLOCK is a release condition for claimed features; SCOPE requires explicit restriction and checks of supported paths; FUTURE is deferrable only if omitted from release claims. Runtime validation remains mandatory for all supported paths.
+
+## Decisions
+Maintain the API and estimator source unchanged in this audit. Do not silently fix inferential behavior without tests. README explicitly separates historical checks and records severe pilot undercoverage. Citation attribution needs confirmation. Version 0.9.3.9006 follows the existing development sequence; not 1.0.0 or a release candidate. No new external research or software execution in R. Scientific Package Builder not invoked as an integrated skill. Source audit script is lexical, not an R parser. The final release gate is blocked.
+
+## Next
+12B: reconcile dependency/engine versions, capabilities, citation, and correct P0 code paths or disable unsupported inference explicitly; 12C: execute Windows validation matrix, including examples, optional engines and negative cases. 12D: candidate only after blockers resolved; 12E: release only with actual logs.

@@ -1,0 +1,41 @@
+number,file,title,code_eval,reference_keys,status
+1,01-foundations-to-advanced-tutorial.Rmd,CCAflow: From foundations to advanced scientific workflows,FALSE,Hotelling1936;StewartLove1968;Winkler2020PermCCA;Helmer2024Stability;Witten2009PMD;Tenenhaus2011RGCCA,DRAFT_RUNTIME_PENDING
+2,02-getting-started.Rmd,Getting started with paired data,FALSE,Gonzalez2008CCA;Hotelling1936,DRAFT_RUNTIME_PENDING
+3,03-mathematical-foundations.Rmd,Mathematical foundations of CCA,FALSE,Hotelling1936;Helmer2024Stability,DRAFT_RUNTIME_PENDING
+4,04-data-diagnostics.Rmd,"Data diagnostics, pairing and preprocessing",FALSE,Gonzalez2008CCA,DRAFT_RUNTIME_PENDING
+5,05-classical-cca.Rmd,Classical canonical correlation,FALSE,Hotelling1936;Helmer2024Stability,DRAFT_RUNTIME_PENDING
+6,06-weights-structure.Rmd,Weights and structural coefficients,FALSE,SherryHenson2005,DRAFT_RUNTIME_PENDING
+7,07-cross-redundancy.Rmd,"Cross-loadings, communalities and redundancy",FALSE,StewartLove1968;SherryHenson2005,DRAFT_RUNTIME_PENDING
+8,08-dimension-inference.Rmd,Dimension selection and classical inference,FALSE,Hotelling1936;Winkler2020PermCCA,DRAFT_RUNTIME_PENDING
+9,09-permutation.Rmd,Sequential permutation inference,FALSE,Winkler2020PermCCA;Winkler2015Blocks;PhipsonSmyth2010,DRAFT_RUNTIME_PENDING
+10,10-ridge-shrinkage.Rmd,Ridge and shrinkage CCA,FALSE,Gonzalez2008CCA;Helmer2024Stability,DRAFT_RUNTIME_PENDING
+11,11-sparse-cca.Rmd,Sparse canonical directions,FALSE,Witten2009PMD;Meinshausen2010Stability,DRAFT_RUNTIME_PENDING
+12,12-group-sparse.Rmd,Group-structured sparse CCA,FALSE,Witten2009PMD;Tenenhaus2014SGCCA,DRAFT_RUNTIME_PENDING
+13,13-resistant-cca.Rmd,Resistant canonical association,FALSE,CruzCano2024SurveyCC,DRAFT_RUNTIME_PENDING
+14,14-rank-copula.Rmd,Rank and copula transformations,FALSE,CruzCano2024SurveyCC,DRAFT_RUNTIME_PENDING
+15,15-kernel-cca.Rmd,Kernel and nonlinear canonical association,FALSE,Tenenhaus2015KGCCA;CruzCano2024SurveyCC,DRAFT_RUNTIME_PENDING
+16,16-probabilistic-bayesian.Rmd,Probabilistic and Bayesian CCA,FALSE,BachJordan2005;Klami2013BCCA,DRAFT_RUNTIME_PENDING
+17,17-deep-cca.Rmd,Deep CCA and external encoders,FALSE,Andrew2013DCCA;Chapman2021CCAZoo,DRAFT_RUNTIME_PENDING
+18,18-functional-cca.Rmd,Functional CCA for seasonal curves,FALSE,Sort2024FGCCA,DRAFT_RUNTIME_PENDING
+19,19-dynamic-cca.Rmd,Dynamic CCA and lagged association,FALSE,CruzCano2024SurveyCC,DRAFT_RUNTIME_PENDING
+20,20-mixed-data.Rmd,Mixed and ordinal blocks,FALSE,Yoon2020MixedCCA,DRAFT_RUNTIME_PENDING
+21,21-multiblock.Rmd,Multiblock canonical association,FALSE,Tenenhaus2011RGCCA;Tenenhaus2014SGCCA,DRAFT_RUNTIME_PENDING
+22,22-tensor.Rmd,Tensor and multiway representations,FALSE,Girka2024TGCCA,DRAFT_RUNTIME_PENDING
+23,23-partial-cca.Rmd,Partial canonical correlation,FALSE,Winkler2020PermCCA,DRAFT_RUNTIME_PENDING
+24,24-experimental-design.Rmd,CCA and experimental designs,FALSE,Winkler2015Blocks,DRAFT_RUNTIME_PENDING
+25,25-means-replicates.Rmd,Treatment means and supplementary replicates,FALSE,Hotelling1936,DRAFT_RUNTIME_PENDING
+26,26-adjusted-means.Rmd,Adjusted means and mixed models,FALSE,Winkler2015Blocks,DRAFT_RUNTIME_PENDING
+27,27-multilevel.Rmd,Multilevel and experimental-effect CCA,FALSE,Winkler2015Blocks,DRAFT_RUNTIME_PENDING
+28,28-variable-importance.Rmd,Variable importance across dimensions,FALSE,StewartLove1968;SherryHenson2005,DRAFT_RUNTIME_PENDING
+29,29-threshold-selection.Rmd,Selection criteria and threshold sensitivity,FALSE,Meinshausen2010Stability,DRAFT_RUNTIME_PENDING
+30,30-ranking-consensus.Rmd,Individual and consensus ranking,FALSE,Kolde2012Ranks,DRAFT_RUNTIME_PENDING
+31,31-bootstrap.Rmd,Design-aware bootstrap plans,FALSE,Fisher2016BootstrapPCA;Helmer2024Stability,DRAFT_RUNTIME_PENDING
+32,32-alignment-subspace.Rmd,Axis alignment and subspace stability,FALSE,Helmer2024Stability;Fisher2016BootstrapPCA,DRAFT_RUNTIME_PENDING
+33,33-bootstrap-selection.Rmd,Bootstrap importance and rank stability,FALSE,Meinshausen2010Stability;Helmer2024Stability,DRAFT_RUNTIME_PENDING
+34,34-clustering.Rmd,Clustering and partition stability,FALSE,Helmer2024Stability,DRAFT_RUNTIME_PENDING
+35,35-visualization-2d.Rmd,Scientific two-dimensional displays,FALSE,SherryHenson2005,DRAFT_RUNTIME_PENDING
+36,36-visualization-3d.Rmd,Interactive three-dimensional displays and uncertainty,FALSE,Fisher2016BootstrapPCA;Wickham2011Tourr,DRAFT_RUNTIME_PENDING
+37,37-cross-validation.Rmd,Cross-validation and tuning,FALSE,Helmer2024Stability,DRAFT_RUNTIME_PENDING
+38,38-agriculture-environment.Rmd,Agricultural and environmental applications,FALSE,Gonzalez2008CCA,DRAFT_RUNTIME_PENDING
+39,39-simulation-sample-size.Rmd,"Simulation, calibration and sample size",FALSE,Helmer2024Stability;Winkler2020PermCCA,DRAFT_RUNTIME_PENDING
+40,40-publication-reporting.Rmd,Reproducible reporting and publication,FALSE,Gonzalez2008CCA;SherryHenson2005,DRAFT_RUNTIME_PENDING

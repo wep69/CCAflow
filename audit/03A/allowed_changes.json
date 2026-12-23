@@ -1,0 +1,9 @@
+[
+  "DESCRIPTION",
+  "MANIFEST.sha256",
+  "NAMESPACE",
+  "NEWS.md",
+  "R/000-utils.R",
+  "R/capabilities.R",
+  "R/inference-diagnostics.R"
+]

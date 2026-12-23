@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "classical_qr_equivalence": true,
+    "metric_normalization": true,
+    "observed_classical": true,
+    "ridge_distinct": true,
+    "joint_psd": true,
+    "joint_objective_bounded": true,
+    "marginal_counterexample": true,
+    "duplicate_rank_reference": true,
+    "one_variable": true
+  },
+  "passed": 9,
+  "total": 9,
+  "classical": [
+    0.8979809841369012,
+    0.7750049900427014,
+    0.2026695192055841
+  ],
+  "ridge_objective": [
+    0.5534458155697913,
+    0.4624248502063632,
+    0.0989848678124442
+  ],
+  "ridge_observed": [
+    0.8946506735840981,
+    0.7762638098594034,
+    0.20235006680917045
+  ],
+  "joint_min_eigenvalue": 0.7964398036929938,
+  "marginal_max_objective": 1.9000000000000004,
+  "scope": "Independent NumPy reference; not R execution"
+}

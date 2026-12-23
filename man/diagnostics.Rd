@@ -34,9 +34,11 @@ cca_prepare(X, Y, center = TRUE, scale = TRUE,
 \item{center,scale,na_action}{Preprocessing controls for \code{cca_prepare()}.}
 \item{...}{Additional method-specific arguments.}
 }
-\value{A diagnostic/audit object, recommendation list, comparison object, prepared data object, or version table.}
-\details{Recommendations are advisory and never select a method solely because it maximizes training correlation.}
+\value{A diagnostic/audit object, recommendation list, comparison object, prepared data object, or version table. The version table retains package, available and version; available indicates installed metadata satisfying declared minimum versions, not loadability. The Python row is NA in the passive report; explicit probe results are stored separately. Additional columns identify declaration, profile, status, namespace_loaded and runtime. The environment attribute records platform, library paths and tool discovery.}
+\details{\code{cca_version_info()} reads the installed dependency inventory without initializing Python or loading optional engines. Use the explicit environment scripts in inst/environment to test engines. Weight diagnostics report native fitted coefficients in weight and fully standardized coefficients in standardized_weight. Sign-reversal and inflation flags use the latter, with unavailable weights producing NA flags. VIF and Pearson associations use the stored numeric block; these are descriptive diagnostics, not causal suppression tests. Recommendations are advisory and never select a method solely because it maximizes training correlation.}
 \examples{
+# Reproducible topic setup; numerical output requires local R validation.
+set.seed(1262026)
 d  <- cca_agri_data(seed = 1)
 out <- cca_simulate(scenario = "outliers", seed = 2)
 nm <- cca_simulate(scenario = "nonmonotone", seed = 3)
@@ -101,12 +103,15 @@ fit <- cca_set_metadata(fit, supplementary = data.frame(cyl = mtcars$cyl, hp = m
 head(fit$metadata$supplementary)
 
 ## cca_version_info ---------------------------------------------------------
-cca_version_info()
-vi <- cca_version_info()
-vi[vi$available, ]
-vi[!is.na(vi$version), c("package", "version")]
-n_engines <- sum(cca_version_info()$available)
-n_engines
+## Core dependency metadata
+vi_core <- cca_version_info()
+subset(vi_core, profile == "core", select = c(package, available, version))
+## Optional graphics: components requiring separate loadability probes
+vi_graphics <- cca_version_info()
+subset(vi_graphics, profile == "graphics", select = c(package, status, runtime))
+## Reproducibility: interpreter, libraries and external tools
+vi_env <- cca_version_info()
+attr(vi_env, "environment")
 
 ## cca_prepare --------------------------------------------------------------
 prep <- cca_prepare(d$X, d$Y)

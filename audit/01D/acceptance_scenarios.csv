@@ -1,0 +1,21 @@
+id,method,procedure,condition,expected,status
+C01,classic,wilks_bartlett,truncated roots,reject until complete spectrum,PENDING_IMPLEMENTATION_AND_R
+C02,ridge,wilks_bartlett,any fitted ridge,not applicable,PENDING_IMPLEMENTATION_AND_R
+C03,kernel,input_linear_weights,RBF feature coefficients,not applicable,PENDING_IMPLEMENTATION_AND_R
+C04,deep,external_projection,only one block,reject,PENDING_IMPLEMENTATION_AND_R
+C05,mixed,scores_3d,one estimated pair,reject,PENDING_IMPLEMENTATION_AND_R
+C06,zoo,iid_nested_cv,public dispatcher,reject current path,PENDING_IMPLEMENTATION_AND_R
+C07,functional,iid_bootstrap,raw curves absent,block full-workflow CI,PENDING_IMPLEMENTATION_AND_R
+C08,dynamic,time_permutation,invalid shifts or null,block,PENDING_IMPLEMENTATION_AND_R
+C09,repeated,experimental_design,wide subject rows,do not claim mixed-model inference,PENDING_IMPLEMENTATION_AND_R
+C10,multiway,analysis_space_weights,flattened columns,label flattened coordinates,PENDING_IMPLEMENTATION_AND_R
+C11,elastic,sparse_selection_frequency,L2 cancellation unresolved,block,PENDING_IMPLEMENTATION_AND_R
+C12,sgcca,multiblock_engine_resampling,sparse RGCCA engine,verify engine and calibration,PENDING_IMPLEMENTATION_AND_R
+C13,kernel_mcca,multiblock_engine_resampling,multiCCA object passed to RGCCA,reject,PENDING_IMPLEMENTATION_AND_R
+C14,bayes,posterior_uncertainty,unidentified posterior directions,block,PENDING_IMPLEMENTATION_AND_R
+C15,classic,scores_3d,only two axes,reject,PENDING_IMPLEMENTATION_AND_R
+C16,classic,iid_permutation_first,all refits fail,no p-value,PENDING_IMPLEMENTATION_AND_R
+C17,robust,external_projection,winsor training mismatch,block,PENDING_IMPLEMENTATION_AND_R
+C18,rank,external_projection,ties or unseen values,block pending parity,PENDING_IMPLEMENTATION_AND_R
+C19,classic,experimental_design,split plot without strata,reject,PENDING_IMPLEMENTATION_AND_R
+C20,ridge,joint_communality_redundancy,nonorthogonal scores,block legacy sum,PENDING_IMPLEMENTATION_AND_R

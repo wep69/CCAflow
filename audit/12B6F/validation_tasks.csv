@@ -1,0 +1,13 @@
+task_id,task,required_evidence,findings,gates,state,decision
+V01,Source identity and isolated library,"SHA-256, package version, R/Rtools/architecture, installed library and session",F01;PRE01,G04;G13,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V02,"Parse, install, namespace and API",Parse all R; install source; compare exports/S3; citation and dependencies,F01;F08;F09;F10,G04;G05;G12;G13,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V03,Full testthat suite,"All test results with failures, warnings and skip reasons; no unresolved regression",F02;F03;F04;F05;F14;F17;PRE02,G03;G07,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V04,Core numerical parity,"Classical/ridge/shrinkage; roots, objective, score reconstruction and prediction vs independent computations",F05;F15,G03;G06,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V05,Specialized engines and structured data,"One ledger per claimed engine; objective, convergence, prediction, limitations; Stan and Python separately",F08;F14;F15,G05;G06;G12,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V06,Inference calibration,R comparison with archived independent data/reference; uncertainty and availability; F06 retained if not calibrated,F02;F06;F17,G03;G06;G08,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V07,Benchmark and external validation,"Paired simulation tasks, failures, time and Monte Carlo uncertainty, train/test separation",F15;F16,G08,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V08,Examples and case studies,"498 case states, full Rd examples and 12 case studies, expected errors and optional skip review",F11;F18;PRE02,G10;G11,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V09,Vignettes and figures,"Applicable chunks, 46 vignette sources, graphical exports, widgets and failures, no fabricated outputs",F12;F18,G09;G11,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V10,Capabilities contract,870 rows and object-specific guards; blocked calls and declared conditions never certify,F07,G01;G04,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V11,R CMD build and check,"Actual built archive hash, full check logs, ERROR/WARNING/NOTE adjudication; optional profiles separately",F01;F08;F10,G07;G12;G13,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE
+V12,Release decision,"All 21 findings, 19 partial backlog records, bibliography, all 14 gates; approved scope and unresolved blockers",F01;F06;F13;F15;F16,G01;G02;G14,NOT_RUN,NO_PASS_WITHOUT_EVIDENCE

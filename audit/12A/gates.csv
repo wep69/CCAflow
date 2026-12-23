@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"Backlog distinguishes scope, blockers and future features.",12A,2026-12-06
+G02,Literature and gap analysis,PARTIAL,"28 bibliography keys, 24 cited in new vignettes; external metadata and novelty review pending.",12A,2026-12-06
+G03,Mathematics and statistics,PARTIAL,Original findings crosswalk; calibration limitations and legacy inference remain open.,12A,2026-12-06
+G04,Architecture/API compatibility,PARTIAL,166 exports and 34 S3 definitions; registry stale; runtime not established.,12A,2026-12-06
+G05,Implementation,PARTIAL,53 R files unchanged; known legacy issues recorded.,12A,2026-12-06
+G06,Independent mathematical validation,PARTIAL,Earlier references preserved; no new estimator numerical execution in 12A.,12A,2026-12-06
+G07,Unit and regression tests,BLOCKED,"52 test files, 134 lexical test_that calls; R unavailable.",12A,2026-12-06
+G08,Simulation and benchmarks,PARTIAL,Pilot results preserved; package-wide calibration absent.,12A,2026-12-06
+G09,Scientific visualization,PARTIAL,Source-only portal preserved; R graphics untested.,12A,2026-12-06
+G10,Contrasting examples and applications,PARTIAL,166 exports with >=3 call occurrences; contrast not certified.,12A,2026-12-06
+G11,Manual and vignettes,PARTIAL,166 aliases and formal argument names in usage matched; R rendering pending.,12A,2026-12-06
+G12,References/dependencies/compatibility,PARTIAL,29 namespace-qualified packages declared; inventory and citation require reconciliation.,12A,2026-12-06
+G13,Reproducibility/runtime,BLOCKED,R and Rscript unavailable; no R CMD build/check.,12A,2026-12-06
+G14,Scientific audit and release,BLOCKED,P0 findings open; no release authorization.,12A,2026-12-06

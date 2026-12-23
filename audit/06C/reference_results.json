@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "full_unequal_basis": true,
+    "full_score_crossproduct": true,
+    "remaining_root_identity": true,
+    "truncated_wilks_differs": true,
+    "plus_one_and_closure": true,
+    "basic_interval": true,
+    "cyclic_group": true,
+    "restricted_not_group": true
+  },
+  "roots": [
+    0.6878642089015157,
+    0.12326619622462312
+  ],
+  "example_raw": [
+    0.01,
+    0.73
+  ],
+  "example_closed": [
+    0.01,
+    0.73
+  ],
+  "note": "Illustrative independent reference, not calibration; shared row permutation per replicate."
+}

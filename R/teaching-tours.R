@@ -89,16 +89,20 @@ cca_agri_data <- function(n = 120, seed = 1) {
 }
 
 .cca_basis <- function(object, block="x", n_axes=2) {
-  block <- match.arg(block,c("x","y"))
-  W <- if(block=="x") object$weights_x else object$weights_y
-  p <- if(block=="x") object$p else object$q
-  if (is.null(W) || nrow(W)!=p) {
-    L <- if(block=="x") object$loadings_x else object$loadings_y
-    W <- L
-  }
-  n_axes <- min(n_axes,ncol(W),nrow(W))
-  Q <- qr.Q(qr(W[,seq_len(n_axes),drop=FALSE]))[,seq_len(n_axes),drop=FALSE]
-  rownames(Q) <- rownames(W); colnames(Q) <- paste0("Axis",seq_len(n_axes)); Q
+  block<-match.arg(block,c("x","y")); c0<-.cca_weight_contract(object,block)
+  f<-.cca_association_view(object)
+  W<-if(c0$available) c0$standardized_weight else f[[paste0("loadings_",block)]]
+  if(any(!is.finite(W))) .cca_stop("Finite projection directions required.")
+  n_axes<-min(n_axes,ncol(W),nrow(W)); W<-W[,seq_len(n_axes),drop=FALSE]
+  q<-qr(W);if(q$rank<n_axes) .cca_stop("Rank-deficient tour target.")
+  Q<-qr.Q(q)[,seq_len(n_axes),drop=FALSE];rownames(Q)<-rownames(W);colnames(Q)<-paste0("Axis",seq_len(n_axes))
+  attr(Q,"basis_scope")<-if(c0$available) c0$space else "loading_surrogate_not_canonical_weights"
+  Q
+}
+.cca_tour_data <- function(object,block) {
+  Z<-object[[toupper(block)]];s<-apply(Z,2,stats::sd)
+  if(any(!is.finite(s)|s<=0)) .cca_stop("Tour needs finite nonconstant stored features.")
+  scale(Z)
 }
 
 .cca_start_basis <- function(data,n_axes=2) {
@@ -130,10 +134,10 @@ cca_tour <- function(object, block = c("x","y"), frames = 40,
                      animate = FALSE) {
   if(!inherits(object,"cca_fit")) .cca_stop("object must inherit from 'cca_fit'.")
   block <- match.arg(block); start <- match.arg(start); renderer <- match.arg(renderer)
-  data <- if(block=="x") object$Xs else object$Ys
+  data <- .cca_tour_data(object,block)
   target <- .cca_basis(object,block,min(2,ncol(data)))
   st <- if(start=="pca") .cca_start_basis(data,ncol(target)) else diag(ncol(data))[,seq_len(ncol(target)),drop=FALSE]
-  out <- cca_basis_tour(data,st,target,frames); out$fit <- object; out$block <- block; out$type <- "canonical"
+  out <- cca_basis_tour(data,st,target,frames); out$fit <- object; out$block <- block; out$type <- if(identical(attr(target,"basis_scope"),"loading_surrogate_not_canonical_weights")) "loading-surrogate" else "canonical"; out$basis_scope<-attr(target,"basis_scope")
   if(renderer=="spinifex") {
     .cca_require("spinifex","cca_tour(renderer='spinifex')")
     out$rendered <- cca_tour_render(out, engine = "spinifex", animate = if (animate) "plotly" else "none")
@@ -148,7 +152,7 @@ cca_guided_tour <- function(object, block = c("x","y"), frames = 40, start = "pc
   block <- match.arg(block); tr <- cca_tour(object,block,frames,start,"none",FALSE)
   opp <- if(block=="x") object$scores_y[,1] else object$scores_x[,1]
   tr$objective <- vapply(tr$projections,function(P) abs(stats::cor(P[,1],opp,use="complete.obs")),numeric(1))
-  tr$type <- "guided-canonical-association"; class(tr) <- c("cca_guided_tour","cca_tour"); tr
+  tr$type <- "guided-score-association"; class(tr) <- c("cca_guided_tour","cca_tour"); tr
 }
 
 #' Grand-tour wrapper through tourr
@@ -181,10 +185,11 @@ plot.cca_grand_tour <- function(x, ...) {
 #' @export
 cca_compare_tour <- function(object1, object2, block = c("x","y"), frames = 40) {
   block <- match.arg(block)
-  data <- if(block=="x") object1$Xs else object1$Ys
+  if(!identical(object1[[toupper(block)]],object2[[toupper(block)]])||!identical(.cca_association_space(object1),.cca_association_space(object2))) .cca_stop("Comparison requires the same stored features, rows and coordinate space.")
+  data <- .cca_tour_data(object1,block)
   b1 <- .cca_basis(object1,block,min(2,ncol(data))); b2 <- .cca_basis(object2,block,ncol(b1))
   if(nrow(b1)!=nrow(b2)) .cca_stop("Models do not share a compatible variable space.")
-  tr <- cca_basis_tour(data,b1,b2,frames); tr$fit1<-object1;tr$fit2<-object2;tr$block<-block;tr$type<-"model-comparison"
+  tr <- cca_basis_tour(data,b1,b2,frames); tr$fit1<-object1;tr$fit2<-object2;tr$block<-block;tr$type<-"model-comparison";tr$basis_scope<-c(attr(b1,"basis_scope"),attr(b2,"basis_scope"))
   tr
 }
 

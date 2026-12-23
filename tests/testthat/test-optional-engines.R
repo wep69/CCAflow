@@ -12,10 +12,10 @@ test_that("optional mixedCCA adapter returns a common fit object", {
   set.seed(102)
   n <- 80
   latent <- rnorm(n)
-  X <- cbind(x1 = latent + rnorm(n, sd = .5), x2 = rnorm(n))
-  Y <- cbind(y1 = latent + rnorm(n, sd = .5), y2 = rnorm(n))
-  fit <- cca_mixed(X, Y, type_x = rep("continuous", 2),
-                   type_y = rep("continuous", 2), BICtype = 1)
+  X <- cbind(x1 = latent + rnorm(n, sd = .5), x2 = rnorm(n), x3 = rnorm(n))
+  Y <- cbind(y1 = latent + rnorm(n, sd = .5), y2 = rnorm(n), y3 = rnorm(n))
+  fit <- cca_mixed(X, Y, type_x = rep("continuous", 3),
+                   type_y = rep("continuous", 3), BICtype = 1)
   expect_s3_class(fit, "cca_fit")
   expect_true(all(is.finite(fit$correlations)))
 })
@@ -60,7 +60,9 @@ test_that("optional TGCCA wrapper exposes tensor RGCCA without flattening", {
 
 test_that("optional CCA-Zoo bridge returns common scores when Python engine is configured", {
   skip_if_not_installed("reticulate")
-  if (!reticulate::py_module_available("cca_zoo")) skip("Python package cca-zoo is unavailable.")
+  if (!nzchar(Sys.getenv("RETICULATE_PYTHON")) && !reticulate::py_available(initialize=FALSE))
+    skip("Explicit Python environment not configured; run the environment profile.")
+  # In a selected environment, incompatibility is a failure rather than a skip.
   set.seed(106)
   z <- cca_simulate(n = 50, scenario = "linear", seed = 106)
   fit <- cca_zoo(z$X, z$Y, model = "CCA", module = "linear", ncomp = 1)

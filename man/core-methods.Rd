@@ -3,13 +3,13 @@
 \alias{cca_sparse}\alias{cca_elastic}\alias{cca_group_sparse}\alias{cca_rank}\alias{cca_copula}\alias{cca_nonlinear}
 \alias{cca_robust}\alias{cca_mcd}\alias{cca_robust_sparse}\alias{cca_robust_kernel}\alias{cca_kernel}
 \title{Fit canonical correlation models}
-\description{Fit classical and modern two-block canonical correlation estimators using a common object interface.}
+\description{New rank and copula fits use a training mid-distribution map with exact training parity including ties and finite tail clipping. Resistant sparse fits use resistant scatter rather than ordinary cross-products of rescaled outliers. Their observed scores remain affine projections of raw observations. Internal sparse fits use effective input coefficients that reproduce deflated scores; sparse direction support is distinct. Elastic updates use alternating penalized least-squares regressions with L1 and L2 penalties, not a globally optimal sparse CCA. Fit classical and modern two-block canonical correlation estimators using a common object interface.}
 \usage{
 cca_fit(X, Y,
   method = c("classic", "ridge", "shrinkage", "sparse", "elastic",
     "group_sparse", "robust", "mcd", "rank", "copula", "kernel",
     "robust_sparse", "robust_kernel", "probabilistic", "bayes",
-    "mixed", "deep"),
+    "mixed", "deep", "zoo"),
   ...)
 cca_classic(X, Y, ncomp = NULL, center = TRUE, scale = TRUE,
   na_action = c("fail", "complete"), tol = 1e-10)
@@ -18,7 +18,8 @@ cca_ridge(X, Y, lambda_x = 0.1, lambda_y = 0.1, ncomp = NULL,
   tol = 1e-10)
 cca_shrinkage(X, Y, alpha_x = NULL, alpha_y = NULL, ncomp = NULL,
   engine = c("internal", "corpcor", "auto"), center = TRUE,
-  scale = TRUE, na_action = c("fail", "complete"), tol = 1e-10)
+  scale = TRUE, na_action = c("fail", "complete"), tol = 1e-10,
+  shrinkage_scope = c("marginal", "joint"))
 cca_sparse(X, Y, ncomp = 1, penalty_x = 0.1, penalty_y = 0.1,
   engine = c("internal", "PMA", "auto"), center = TRUE, scale = TRUE,
   na_action = c("fail", "complete"), max_iter = 200, tol = 1e-7)
@@ -58,6 +59,7 @@ cca_robust_kernel(X, Y, kernel = c("rbf", "linear", "polynomial"),
 \item{center,scale}{Logical preprocessing controls.}
 \item{na_action}{Missing-data handling: fail with an error or restrict to complete observations.}
 \item{lambda_x,lambda_y,alpha_x,alpha_y,penalty_x,penalty_y,l1_x,l1_y,l2_x,l2_y}{Method-specific regularization parameters.}
+\item{shrinkage_scope}{Marginal preserves the legacy within-block shrinkage objective; joint shrinks cross-block covariance coherently. Marginal objectives can exceed one and are not correlations.}
 \item{kernel}{Kernel family for kernel CCA.}
 \item{engine}{Numerical engine: internal implementations or optional external engines.}
 \item{groups_x,groups_y}{Group identifiers, one per variable in each block, for group-structured sparse CCA.}
@@ -70,8 +72,10 @@ cca_robust_kernel(X, Y, kernel = c("rbf", "linear", "polynomial"),
 \item{...}{Additional method-specific arguments.}
 }
 \value{An object inheriting from \code{cca_fit}, containing canonical scores, correlations, weights when defined, loadings, cross-loadings, variance extracted, redundancy and preprocessing information.}
-\details{Training canonical correlation is not a model-selection criterion by itself. Use \code{cca_validate}, \code{cca_stability} and, when tuning, \code{cca_nested_cv}.}
+\details{Rank and copula fit fields may retain transformed-space cached loadings for compatibility; use \code{cca_structure()} or \code{cca_table()} for harmonized associations with stored numeric input. Engine-specific feature weights must not be interpreted as original-variable coefficients. Training canonical correlation is not a model-selection criterion by itself. Use \code{cca_validate}, \code{cca_stability} and, when tuning, \code{cca_nested_cv}.}
 \examples{
+# Reproducible topic setup; numerical output requires local R validation.
+set.seed(1262026)
 ## Synthetic and teaching datasets (fast, reproducible)
 d_linear   <- cca_simulate(n = 80, scenario = "linear",      seed = 1)
 d_agri     <- cca_agri_data(seed = 2)

@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "center": true,
+    "covariance": true,
+    "ellipsoid_axes": true,
+    "empirical_containment": true,
+    "singularity": true,
+    "rotation_invariance": true,
+    "fixed_projection": true
+  },
+  "values": {
+    "radius": 1.224744871391589,
+    "axes_product": [
+      [
+        0.9999999999999998,
+        0.0
+      ],
+      [
+        0.0,
+        0.9999999999999998
+      ]
+    ],
+    "projection": [
+      0.0,
+      0.5
+    ]
+  },
+  "passed": 7,
+  "total": 7
+}

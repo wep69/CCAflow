@@ -159,10 +159,10 @@
   ld <- .cca_loadings(Xs, Ys, U, V)
   vx <- colMeans(ld$loadings_x^2, na.rm = TRUE)
   vy <- colMeans(ld$loadings_y^2, na.rm = TRUE)
-  rx <- vx * rho^2
-  ry <- vy * rho^2
-  comm_x <- rowSums(ld$loadings_x^2, na.rm = TRUE)
-  comm_y <- rowSums(ld$loadings_y^2, na.rm = TRUE)
+  rx <- colMeans(ld$cross_x^2, na.rm = TRUE)
+  ry <- colMeans(ld$cross_y^2, na.rm = TRUE)
+  comm_x <- .cca_projection_r2(Xs,U)$r2
+  comm_y <- .cca_projection_r2(Ys,V)$r2
   list(
     loadings_x = ld$loadings_x,
     loadings_y = ld$loadings_y,
@@ -283,15 +283,11 @@
 }
 
 .cca_refit_like <- function(fit, X, Y, overrides = list()) {
+  .cca_require_design_inference(fit)
   pars <- fit$refit_params %||% fit$tuning %||% list()
   pars <- utils::modifyList(pars, overrides)
   method <- fit$method
-  # Structured wrappers are resampled in the representation stored in the fit.
-  # Their method-specific preprocessing (e.g., spline basis or lag alignment)
-  # has already produced X and Y in that analysis space.
-  if (method %in% c("functional", "dynamic", "repeated", "multiway")) {
-    method <- fit$base_method %||% fit$functional_method %||% "ridge"
-  }
+  # Structured, partial and experimental fits were rejected by the guard above.
   fn <- .cca_fit_function(method)
   if (is.null(fn)) .cca_stop(sprintf("No refit engine is registered for method '%s'.", method))
   pars <- .cca_filter_call_args(fn, pars)
@@ -316,17 +312,23 @@
   })
   if (is.vector(transform_train)) transform_train <- matrix(transform_train, ncol = ncol(X))
   colnames(transform_train) <- colnames(X)
-  list(maps = maps, train = transform_train, gaussian = gaussian)
+  list(maps = maps, train = transform_train, gaussian = gaussian, map_version = 2L)
 }
 
 .cca_empirical_map_apply <- function(X, map) {
   X <- .cca_as_matrix(X, "newdata")
+  if (any(!is.finite(X))) .cca_stop("New rank data must be finite.")
   if (ncol(X) != length(map$maps)) .cca_stop("New data have an incompatible number of variables.")
   out <- matrix(NA_real_, nrow(X), ncol(X), dimnames = list(rownames(X), names(map$maps)))
   for (j in seq_len(ncol(X))) {
     s <- map$maps[[j]]; n <- length(s)
-    u <- (findInterval(X[, j], s) + 0.5) / (n + 1)
-    u <- pmin(pmax(u, 1 / (2 * n + 2)), 1 - 1 / (2 * n + 2))
+    if (identical(map$map_version,2L)) {
+      less <- findInterval(X[,j],s,left.open=TRUE); le <- findInterval(X[,j],s)
+      u <- (less+le)/(2*n); u<-pmin(pmax(u,.5/n),1-.5/n)
+    } else {
+      u <- (findInterval(X[, j], s) + 0.5) / (n + 1)
+      u <- pmin(pmax(u, 1 / (2 * n + 2)), 1 - 1 / (2 * n + 2))
+    }
     out[, j] <- if (isTRUE(map$gaussian)) stats::qnorm(u) else u
   }
   out
@@ -347,9 +349,8 @@
 
 .cca_has_orig_weights <- function(object, block = c("both", "x", "y")) {
   block <- match.arg(block)
-  ok_x <- !is.null(object$weights_x) && nrow(object$weights_x) == object$p
-  ok_y <- !is.null(object$weights_y) && nrow(object$weights_y) == object$q
-  switch(block, x = ok_x, y = ok_y, both = ok_x && ok_y)
+  if (block == "both") return(.cca_has_orig_weights(object,"x") && .cca_has_orig_weights(object,"y"))
+  isTRUE(.cca_weight_contract(object,block)$original)
 }
 
 .cca_assert_orig_weights <- function(object, block = c("both", "x", "y"),
@@ -358,7 +359,7 @@
   if (!.cca_has_orig_weights(object, block)) {
     .cca_stop(sprintf(paste0(
       "%s requires original-variable canonical weights (weights_x / weights_y ",
-      "matching p and q). Kernel and latent-feature models without direct ",
+      "with verified affine reconstruction in the original input space). Models without direct ",
       "original-variable weights cannot draw this display."
     ), feature))
   }

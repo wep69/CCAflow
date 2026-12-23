@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "simple_projection_commutes": {
+      "pass": true,
+      "value": null
+    },
+    "weighted_projection_commutes": {
+      "pass": true,
+      "value": null
+    },
+    "mean_recipe_preserved": {
+      "pass": true,
+      "value": null
+    },
+    "membership_inheritance": {
+      "pass": true,
+      "value": null
+    }
+  },
+  "passed": 4,
+  "total": 4
+}

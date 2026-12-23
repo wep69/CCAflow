@@ -1,0 +1,14 @@
+id,priority,source,finding,action
+A01,critical,MANIFEST.sha256,13/55 recorded hashes differ; no authenticated historical baseline,01A: preserve original; new manifest; origin of changes unresolved
+A02,high,IMPLEMENTATION_STATUS.md; STATIC_VALIDATION_REPORT.md; LOCAL_VALIDATION.md,Historical documentation describes 0.1.0; README reports prior local checks without raw logs in ZIP,01A/12: distinguish historical claims from current validation
+A03,critical,R/inference-diagnostics.R:185-203,Greedy matching on abs Pearson similarity; sign selected by dot product; close or tied roots and undefined similarities need handling,06B: global assignment and subspace diagnostics
+A04,critical,R/inference-diagnostics.R:101-152,Sequential residualization/permutation and max-statistic require validation for later roots; all failed draws can yield p=1,01C/06C: mathematically justified null and valid draw accounting
+A05,high,R/inference-diagnostics.R:210-289,Grouped bootstrap lacks variable draws and redundancy; conf not explicitly constrained; refit errors discarded,06A/06D: common contract and failure ledger
+A06,high,R/000-utils.R:158-175; R/kernel.R:72-76,Sum of squared loadings may exceed 1 for nonorthogonal scores; own loading squared times rho squared need not equal cross-loading squared,04B: separate classical identities from general projection measures
+A07,high,R/core.R:17-24; R/000-utils.R:245-283,zoo accepted in internal dispatcher but absent from cca_fit method choices,02D: reconcile public routing without changing existing methods now
+A08,high,"R/core.R:51-74; R/000-utils.R:116-127,180-194",Regularized SVD objective differs from observed score correlation; store both and document ordering,02C: explicit objective and observed association
+A09,high,R/inference-diagnostics.R:158-181,"Circular-shift bounds require explicit validation; sample(shifts,1) has R singleton numeric sampling semantics",06A/06C: validate shift indices and null assumptions
+A10,high,R/000-utils.R:285-298,"Structured wrappers refit stored transformed representation, not necessarily full preprocessing pipeline",02D/06A: define refit scope and resampling unit
+A11,high,R/inference-diagnostics.R:359-466; R/plots-tables.R,"Participation diagnostics exist, but no unified multicriteria rank, ranking uncertainty or dedicated 3D API",04/05/08: expand without replacing existing figures
+A12,high,DESCRIPTION; tests/testthat; inst/stan,No R/Rscript available in this audit; runtime and optional engines unverified,12: local runtime gates mandatory
+A13,critical,R/inference-diagnostics.R:59-70,Wilks product uses only retained correlations but degrees of freedom use full p and q; truncated fits require explicit policy and validation,01C/06C: require full estimable roots for classical sequential inference or derive correct alternative

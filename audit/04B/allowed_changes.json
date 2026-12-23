@@ -1,0 +1,10 @@
+[
+  "DESCRIPTION",
+  "NEWS.md",
+  "NAMESPACE",
+  "MANIFEST.sha256",
+  "R/000-utils.R",
+  "R/kernel.R",
+  "R/extended.R",
+  "R/plots-tables.R"
+]

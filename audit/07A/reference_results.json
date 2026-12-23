@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "sample_scaling": true,
+    "translation_invariance": true,
+    "ward_recovery": true,
+    "ward_ss": true,
+    "average_recovery": true,
+    "average_ss": true,
+    "complete_recovery": true,
+    "complete_ss": true
+  },
+  "values": {
+    "ward_accuracy": 1.0,
+    "average_accuracy": 1.0,
+    "complete_accuracy": 1.0
+  },
+  "passed": 8,
+  "total": 8
+}

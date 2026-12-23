@@ -1,0 +1,21 @@
+{
+  "scope": "Independent Python numerical identities; not execution of R or engine validation",
+  "seed": 20261206,
+  "checks": {
+    "affine_raw_reconstruction": true,
+    "standardized_score_reconstruction": true,
+    "feature_unit_invariance": true,
+    "positive_score_scale_invariance": true,
+    "same_shape_wrong_projection_detected": true,
+    "raw_and_transformed_loading_not_equivalent": true,
+    "joint_projection_not_marginal_sum": true,
+    "common_tour_coordinate_invariance": true,
+    "no_unit_circle_for_nonorthogonal_axes": true
+  },
+  "passed": 9,
+  "total": 9,
+  "max_raw_transformed_loading_difference": 0.09549607539896424,
+  "joint_r_squared": 1.0,
+  "sum_marginal_squared_correlations": 1.9794158536271698,
+  "native_standardized_max_difference": 0.5901500681962107
+}

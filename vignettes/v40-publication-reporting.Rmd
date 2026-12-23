@@ -1,0 +1,79 @@
+---
+title: "Reproducible reporting and publication"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Reproducible reporting and publication}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Reproducible reporting and publication.](figures/infographics/40-publication-reporting.svg)
+
+## Scientific question
+
+What should a scientific article report beyond the first canonical correlation?
+
+## Statistical approach
+
+Record input blocks, units, centering/scaling, estimator and tuning, all retained roots, observed scores, importance definitions, uncertainty denominators, validation design and software versions. Export static figures in vector form and interactive figures separately.
+
+The methodological background for this topic includes [@Gonzalez2008CCA; @SherryHenson2005]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(seed=40)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+cca_table(f,"correlations")
+cca_version_info()
+file <- tempfile(fileext=".md")
+cca_report(f,file=file,format="markdown",include_figures=FALSE)
+# Keep the report, session information and input data provenance together.
+sessionInfo()
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Do not present unexecuted example code as empirical results, and do not cite synthetic benchmarks as proof of field effectiveness. The R runtime and optional engines remain unvalidated in this snapshot.
+
+## Exercise and review
+
+Write a reproducible methods paragraph with a table of roots, a validation ledger and a limitation statement. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+A reproducible report separates data provenance, preprocessing, estimator, descriptive results, inference, stability and external performance. A canonical score direction is a fitted object; report the representation and any identification convention. Record the actual versions and engine rather than only the package name. Retain warnings and failed fits in machine-readable records alongside figures and prose.
+
+## Decision framework and interpretation
+
+A methods paragraph should specify the paired sampling unit, block dimensions, treatment or dependence structure, center/scale rules, numerical rank, tuning protocol, selected dimension, metric definitions and any resampling assumptions. Report uncertainty denominators and scope. Cite the software version and the methodological references appropriate to the estimand. Do not use historical Python reference simulations as evidence that the R implementation ran.
+
+## Worked reasoning exercise
+
+Draft a results sentence for an exploratory bootstrap table with insufficient valid draws. A defensible form is: the interval was suppressed because the predefined valid-draw threshold was not met; no inference on the root magnitude was made. This is preferable to substituting zero or omitting the failure. Attach the validation ledger and exact version metadata.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_report-01` | Exploratory bootstrap report | `publication.Rd:197` | NORMAL_TOPIC |
+| `cca_report-02` | External validation and permutation diagnostic report | `publication.Rd:206` | NORMAL_TOPIC |
+| `cca_report-03` | Kernel association report | `publication.Rd:212` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/12.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

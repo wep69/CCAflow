@@ -1,0 +1,76 @@
+---
+title: "Kernel and nonlinear canonical association"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Kernel and nonlinear canonical association}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Kernel and nonlinear canonical association.](figures/infographics/15-kernel-cca.svg)
+
+## Scientific question
+
+What if the relationship is nonlinear but the variables are numeric?
+
+## Statistical approach
+
+Use the RBF kernel to represent nonlinear features and compare a linear kernel as a baseline. Fit with explicit penalties and inspect observed training score correlations separately from feature objectives.
+
+The methodological background for this topic includes [@Tenenhaus2015KGCCA; @CruzCano2024SurveyCC]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("nonlinear",n=80,seed=15)
+a <- cca_kernel(d$X,d$Y,kernel="linear",ncomp=2)
+b <- cca_kernel(d$X,d$Y,kernel="rbf",ncomp=2)
+cca_canonical_metrics(a)
+cca_canonical_metrics(b)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Feature-space coefficients are not original-variable weights. Kernel choices must be tuned inside training, with independent external evaluation to detect overfit.
+
+## Exercise and review
+
+Change gamma and the ridge penalty, then document the sensitivity rather than choosing the largest training root. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Kernel CCA represents samples through similarities rather than a finite original-variable linear combination. A centered Gram matrix is $K_c=HKH$, with $H=I-\mathbf{1}\mathbf{1}^T/n$. A linear kernel represents dot products; an RBF kernel introduces a bandwidth controlling similarity decay. High flexibility can create strong training associations even for weakly related variables. The regularized feature objective and empirical correlations are separate quantities.
+
+## Decision framework and interpretation
+
+Choose kernel and regularization using training data, with a validation scheme that respects units. The cross-kernel matrix for a new observation must use training reference observations and training centering, not a new independent Gram centering. Report the kernel, scale, regularization and selected dimension. Use original-input descriptive loadings only with their stated interpretation; a nonlinear score does not have a single global original-variable weight.
+
+## Worked reasoning exercise
+
+In a symmetric distribution with $Y=X^2$, Pearson correlation can be near zero despite strong deterministic dependence. An RBF representation can reveal nonlinear association, but an apparent high sample correlation alone does not establish generalization. Hold out independent observations and inspect performance rather than choosing bandwidth from the test data.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_kernel-01` | RBF on nonmonotone association | `core-methods.Rd:249` | NORMAL_TOPIC |
+| `cca_kernel-02` | Linear kernel reference | `core-methods.Rd:251` | NORMAL_TOPIC |
+| `cca_kernel-03` | Polynomial kernel on agricultural blocks | `core-methods.Rd:253` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/03.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

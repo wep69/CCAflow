@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1.0",
+  "phase": "01D",
+  "implemented": false,
+  "proposed_function": "cca_capabilities(object_or_method, procedure = NULL, context = list())",
+  "current_code": [
+    "EXPOSED",
+    "LIMITED",
+    "REJECTED",
+    "NOT_APPLICABLE",
+    "PLANNED"
+  ],
+  "scientific_policy": [
+    "CONDITIONAL",
+    "BLOCKED",
+    "NOT_APPLICABLE",
+    "PLANNED"
+  ],
+  "runtime": [
+    "NOT_RUN"
+  ],
+  "context_required": [
+    "object_class",
+    "method",
+    "engine",
+    "engine_version",
+    "base_method",
+    "coordinate_space",
+    "effective_dimensions",
+    "rank_x",
+    "rank_y",
+    "complete_roots",
+    "paired_ids",
+    "sampling_unit",
+    "exchangeability_scheme",
+    "preprocessing_recipe",
+    "refit_recipe",
+    "convergence",
+    "projection_parity",
+    "sparsity",
+    "dependency_availability",
+    "resample_success",
+    "runtime_validation"
+  ],
+  "decision_order": [
+    "unknown method/procedure: reject",
+    "wrong class or semantic scope: reject",
+    "BLOCKED/NOT_APPLICABLE/PLANNED: do not run by default",
+    "CONDITIONAL: require object and context checks; unknown context fails closed",
+    "runtime checks and dependency availability must pass",
+    "record reason codes and evidence; never infer permission from existence of a function"
+  ],
+  "return_fields": [
+    "method",
+    "procedure",
+    "current_code",
+    "scientific_policy",
+    "coordinate_scope",
+    "runtime",
+    "reason",
+    "target_phase",
+    "audit_refs",
+    "decision",
+    "missing_checks"
+  ],
+  "design_note": "Static registry is not executable authorization. No public function added in 01D."
+}

@@ -1,0 +1,77 @@
+---
+title: "Design-aware bootstrap plans"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Design-aware bootstrap plans}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Design-aware bootstrap plans.](figures/infographics/31-bootstrap.svg)
+
+## Scientific question
+
+Which objects must be sampled to represent the data-generating process?
+
+## Statistical approach
+
+Choose paired rows for iid sampling, strata for fixed strata, clusters for independent units, or time blocks for appropriate stationary series. Every refit contributes to a ledger. A small classroom B is not suitable for precise tail estimation.
+
+The methodological background for this topic includes [@Fisher2016BootstrapPCA; @Helmer2024Stability]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("moderate",n=100,seed=31)
+f <- cca_ridge(d$X,d$Y,ncomp=2)
+p <- cca_resampling_plan(f$n,B=50,seed=31)
+b <- cca_bootstrap_design(f,p)
+b$ledger
+cca_bootstrap_ci(b,min_valid=20)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Do not resample adjusted means, residualized effects or functional coefficients generically. Interval estimates at zero and repeated roots are particularly problematic.
+
+## Exercise and review
+
+Compare pairs and stratified plans in an example with known strata; inspect failures. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Bootstrap estimates a sampling distribution by resampling the correct exchangeable units. In iid paired data, both blocks use the same sampled row indices. For clusters, entire units must be retained, including all their within-cluster observations. A block bootstrap targets serial dependence through a justified block scheme. The ordinary percentile interval uses empirical quantiles; the basic interval reflects them about the observed statistic. Neither automatically handles a nonregular root at zero or multiplicity.
+
+## Decision framework and interpretation
+
+Inspect `valid`, `attempted`, `valid_fraction`, `interval_available`, `reference_weak_axis`, `bounds_outside_domain` and `claim_scope`. The default minimum 20 and 90 percent is an eligibility check, not a coverage guarantee. Native estimator order differs from matched-axis summaries. Basic bounds are not clipped. The independent 12B.6B experiment found inadequate coverage for the assessed root procedures; BCa and subsampling are not public calibrated alternatives.
+
+## Worked reasoning exercise
+
+With 100 attempted fits and 88 valid draws, the default 90 percent requirement is not met; the interval is suppressed even if all 88 values are finite. With 92 valid draws the summary is eligible but still exploratory. A zero root at the population boundary can be missed systematically because positive sample roots are produced by optimization.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_bootstrap_ci-01` | Native percentile summaries | `inference-06c.Rd:33` | NORMAL_TOPIC |
+| `cca_bootstrap_ci-02` | Basic bounds with raw domain flag | `inference-06c.Rd:39` | NORMAL_TOPIC |
+| `cca_bootstrap_ci-03` | Matched-axis percentile summaries | `inference-06c.Rd:41` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/09.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

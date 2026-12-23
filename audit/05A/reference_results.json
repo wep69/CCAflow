@@ -1,0 +1,18 @@
+{
+  "phase": "05A",
+  "scope": "Independent Python mathematical fixtures, not R execution",
+  "checks": {
+    "exhaustive_three_valued_consensus": true,
+    "absolute_inclusive": true,
+    "signed_inclusive": true,
+    "lower_inclusive": true,
+    "top_k_ties_included": true,
+    "mean_rule": true
+  },
+  "values": {
+    "ternary_cases": 324,
+    "top_1_including_ties": 2
+  },
+  "passed": 6,
+  "total": 6
+}

@@ -1,0 +1,77 @@
+---
+title: "Dynamic CCA and lagged association"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Dynamic CCA and lagged association}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Dynamic CCA and lagged association.](figures/infographics/19-dynamic-cca.svg)
+
+## Scientific question
+
+How does a delayed crop response change the pairing of two time series?
+
+## Statistical approach
+
+A positive lag here pairs X at time t with Y at time t plus lag. Compare contemporaneous and prespecified delayed association. Keep chronology intact and report the lost endpoints.
+
+The methodological background for this topic includes [@CruzCano2024SurveyCC]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("lagged",n=140,seed=19)
+a <- cca_dynamic(d$X,d$Y,lag=0,ncomp=2)
+b <- cca_dynamic(d$X,d$Y,lag=d$extra$lag,ncomp=2)
+rbind(zero=a$correlations,lagged=b$correlations)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Searching many lags inflates apparent association. Do not use iid bootstrap or ordinary permutations on serially dependent observations.
+
+## Exercise and review
+
+Compare lag zero with the known generator lag; explain why choosing lags by training roots is optimistic. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+A positive lag in the supplied generator associates an earlier X observation with a later Y observation. The lagged pair construction reduces the effective sample size and changes which timestamps enter each block. Autocorrelation, trend and seasonality can produce high association even without a causal mechanism. A lagged CCA fit is an association in aligned temporal coordinates, not a Granger-causality or causal-discovery test.
+
+## Decision framework and interpretation
+
+Verify timestamps, regularity, missing periods and the sign convention before selecting a lag. Compare prespecified lags with their aligned row counts. Fit transformations within training time windows; use suitable forward validation, leaving separation when required by dependence. A circular shift needs a stationary or cyclic invariance justification, and selecting the best lag from a scan creates a multiplicity problem.
+
+## Worked reasoning exercise
+
+With a monthly series of length 140 and lag +2, a complete aligned pair uses 138 rows. If X is a rainfall index and Y a vegetation index, the association describes rainfall earlier than vegetation in that pairing. Seasonality may drive both; detrending or seasonal adjustment must be scientifically justified and fitted without future leakage.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_dynamic-01` | One-step lag on ordered economic data | `advanced-methods.Rd:176` | NORMAL_TOPIC |
+| `cca_dynamic-02` | Zero-lag weather association | `advanced-methods.Rd:180` | NORMAL_TOPIC |
+| `cca_dynamic-03` | Two-step lag on simulated autoregressive data | `advanced-methods.Rd:194` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/05.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+Repeated-measures generalizations of CCA address more complex data structures than two ordinary paired vectors [@Gorecki2026Repeated]. This is an external methodological reference; the fixed-lag CCAflow workflow does not implement those generalizations.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

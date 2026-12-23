@@ -1,0 +1,13 @@
+[
+  "DESCRIPTION",
+  "MANIFEST.sha256",
+  "NEWS.md",
+  "R/000-utils.R",
+  "R/canonical-metrics.R",
+  "R/core.R",
+  "R/extended.R",
+  "R/kernel.R",
+  "man/advanced-methods.Rd",
+  "man/canonical-metrics.Rd",
+  "man/core-methods.Rd"
+]

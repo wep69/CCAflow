@@ -1,0 +1,51 @@
+source,requirement,original_target,roadmap_ids,status,acceptance
+01A/findings.csv,A01,01A: preserve original; new manifest; origin of changes unresolved,01A,OPEN_OR_PARTIAL,13/55 recorded hashes differ; no authenticated historical baseline
+01A/findings.csv,A02,01A/12: distinguish historical claims from current validation,01A;12A;12B;12C;12D;12E,OPEN_OR_PARTIAL,Historical documentation describes 0.1.0; README reports prior local checks without raw logs in ZIP
+01A/findings.csv,A03,06B: global assignment and subspace diagnostics,06B,OPEN_OR_PARTIAL,Greedy matching on abs Pearson similarity; sign selected by dot product; close or tied roots and undefined similarities need handling
+01A/findings.csv,A04,01C/06C: mathematically justified null and valid draw accounting,01C;06C,OPEN_OR_PARTIAL,Sequential residualization/permutation and max-statistic require validation for later roots; all failed draws can yield p=1
+01A/findings.csv,A05,06A/06D: common contract and failure ledger,06A;06D,OPEN_OR_PARTIAL,Grouped bootstrap lacks variable draws and redundancy; conf not explicitly constrained; refit errors discarded
+01A/findings.csv,A06,04B: separate classical identities from general projection measures,04B,OPEN_OR_PARTIAL,Sum of squared loadings may exceed 1 for nonorthogonal scores; own loading squared times rho squared need not equal cross-loading squared
+01A/findings.csv,A07,02D: reconcile public routing without changing existing methods now,02D,OPEN_OR_PARTIAL,zoo accepted in internal dispatcher but absent from cca_fit method choices
+01A/findings.csv,A08,02C: explicit objective and observed association,02C,OPEN_OR_PARTIAL,Regularized SVD objective differs from observed score correlation; store both and document ordering
+01A/findings.csv,A09,06A/06C: validate shift indices and null assumptions,06A;06C,OPEN_OR_PARTIAL,"Circular-shift bounds require explicit validation; sample(shifts,1) has R singleton numeric sampling semantics"
+01A/findings.csv,A10,02D/06A: define refit scope and resampling unit,02D;06A,OPEN_OR_PARTIAL,"Structured wrappers refit stored transformed representation, not necessarily full preprocessing pipeline"
+01A/findings.csv,A11,04/05/08: expand without replacing existing figures,04A;04B;04C;04D;04E;05A;05B;05C;05D;05E;08A;08B;08C;08D;08E,OPEN_OR_PARTIAL,"Participation diagnostics exist, but no unified multicriteria rank, ranking uncertainty or dedicated 3D API"
+01A/findings.csv,A12,12: local runtime gates mandatory,12A;12B;12C;12D;12E,OPEN_OR_PARTIAL,No R/Rscript available in this audit; runtime and optional engines unverified
+01A/findings.csv,A13,01C/06C: require full estimable roots for classical sequential inference or derive correct alternative,01C;06C,OPEN_OR_PARTIAL,Wilks product uses only retained correlations but degrees of freedom use full p and q; truncated fits require explicit policy and validation
+01B/literature_requirements.csv,L01,01C;02C,01C;02C,OPEN_OR_PARTIAL,Compare full-rank SVD/QR and cancor; rank-deficient policy
+01B/literature_requirements.csv,L02,04A;04B,04A;04B,OPEN_OR_PARTIAL,Compare directly calculated cross-loadings; use projection R-squared for correlated scores
+01B/literature_requirements.csv,L03,01C;06C,01C;06C,OPEN_OR_PARTIAL,"Complete roots, nuisance basis, closed testing; null simulation per root"
+01B/literature_requirements.csv,L04,06C,06C,OPEN_OR_PARTIAL,"No successful draws => unavailable; calibrated handling of partial failures, not automatic deletion"
+01B/literature_requirements.csv,L05,03E;06A,03E;06A,OPEN_OR_PARTIAL,Validate exchangeability and distinguish survey weights from experimental strata
+01B/literature_requirements.csv,L06,06;10,06A;06B;06C;06D;06E;10A;10B;10C;10D;10E,OPEN_OR_PARTIAL,Nested CV; compare held-out correlation and aligned loading stability
+01B/literature_requirements.csv,L07,06B;06E,06B;06E,OPEN_OR_PARTIAL,Sign and global assignment for isolated roots; principal angles for tied roots; simulate coverage
+01B/literature_requirements.csv,L08,05A;06D,05A;06D,OPEN_OR_PARTIAL,Separate bootstrap frequency and formal subsampling bounds; test false selections
+01B/literature_requirements.csv,L09,05D,05D,OPEN_OR_PARTIAL,"Tie-aware ranks, missingness policy, criterion families, no default RRA p-values"
+01B/literature_requirements.csv,L10,09A;09E,09A;09E,OPEN_OR_PARTIAL,Check objective against reference; distinguish PMD constraints from classical CCA
+01B/literature_requirements.csv,L11,09E,09E,OPEN_OR_PARTIAL,"Explicit graph, scheme, covariance objective, reference parity"
+01B/literature_requirements.csv,L12,09D,09D,OPEN_OR_PARTIAL,Supported variable types only; latent vs observed association and projection
+01B/literature_requirements.csv,L13,09C,09C,OPEN_OR_PARTIAL,Identification and convergence; leakage-free scoring; adapter version matrix
+01B/literature_requirements.csv,L14,03E;09D,03E;09D,OPEN_OR_PARTIAL,"Unit-level resampling, basis/tuning refit; distinguish functional target and repeated residual target"
+01B/literature_requirements.csv,L15,09A;10,09A;10A;10B;10C;10D;10E,OPEN_OR_PARTIAL,Candidate only; replicate published objective and compare accuracy/time
+01B/literature_requirements.csv,L16,08,08A;08B;08C;08D;08E,OPEN_OR_PARTIAL,No fabricated axes; common coordinate scaling; distinguish uncertainty from dispersion
+01B/literature_requirements.csv,L17,05;06D;10,05A;05B;05C;05D;05E;06D;10A;10B;10C;10D;10E,OPEN_OR_PARTIAL,"Joint resamples, rank quantiles, Top-k probability, sensitivity to redundant criteria"
+01B/literature_requirements.csv,L18,10,10A;10B;10C;10D;10E,OPEN_OR_PARTIAL,"Monte Carlo error reported; null size, power, coverage and external performance"
+01C/findings.csv,M01,02C;06C,02C;06C,OPEN_OR_PARTIAL,Full-rank centered classical identities supported; rank and noncentered objective need guards
+01C/findings.csv,M02,02C,02C,OPEN_OR_PARTIAL,Objective singular values differ from Pearson score association
+01C/findings.csv,M03,02C;09A,02C;09A,OPEN_OR_PARTIAL,Marginal-only shrinkage may yield objective above one; clipping masks it
+01C/findings.csv,M04,09A,09A,OPEN_OR_PARTIAL,Scalar L2 cancels under normalization except numerical cutoff
+01C/findings.csv,M05,09A,09A,OPEN_OR_PARTIAL,Residual deflation weights applied to original blocks for later components; projection contract unresolved
+01C/findings.csv,M06,09B,09B,OPEN_OR_PARTIAL,Resistant scaling alone does not bound raw cross-products
+01C/findings.csv,M07,04B,04B,OPEN_OR_PARTIAL,Nonorthogonal scores: squared-loading sums can exceed one and classical redundancy identity can fail
+01C/findings.csv,M08,06C,06C,OPEN_OR_PARTIAL,Truncated roots with full degrees of freedom; rank/centering eligibility missing
+01C/findings.csv,M09,06C,06C,OPEN_OR_PARTIAL,Later-root null and multiplicity need validated algorithm; all failed draws yield p=1
+01C/findings.csv,M10,06A;06C,06A;06C,OPEN_OR_PARTIAL,Invalid shift bounds and singleton numeric sample semantics
+01C/findings.csv,M11,06B,06B,OPEN_OR_PARTIAL,Greedy matching can be suboptimal; tied-root directions not identifiable
+01C/findings.csv,M12,06A;06D,06A;06D,OPEN_OR_PARTIAL,Missing-component and failure ledger absent; grouped outputs incomplete
+01C/findings.csv,M13,02D;09B,02D;09B,OPEN_OR_PARTIAL,Training and prediction rank map differ
+01C/findings.csv,M14,02D;04A,02D;04A,OPEN_OR_PARTIAL,Dimension equality alone does not identify original variable weights
+01C/findings.csv,M15,09C,09C,OPEN_OR_PARTIAL,Model versus observed roots; EM and posterior diagnostics need separate contract
+01C/findings.csv,M16,02D;03E;09D,02D;03E;09D,OPEN_OR_PARTIAL,Transformed representation refit is not complete pipeline refit; dependence restrictions
+01C/findings.csv,M17,02E;10D,02E;10D,OPEN_OR_PARTIAL,Skipped failed splits must be counted; assessment size and preprocessing eligibility
+01C/findings.csv,M18,01D;09C-09E,01D;09C;09E,OPEN_OR_PARTIAL,External objective/projection/version parity not verified; restrict capabilities until tests
+01C/findings.csv,M19,02B;09B,02B;09B,OPEN_OR_PARTIAL,Positive eigenvalue ratio can hide rank deficiency; distances require appropriate calibration

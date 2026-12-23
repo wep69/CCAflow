@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "boundary_2d": true,
+    "empirical_mass_2d": true,
+    "ellipse_closed": true,
+    "mesh_closed_manifold": true,
+    "mesh_euler": true,
+    "mesh_non_degenerate": true,
+    "boundary_3d": true,
+    "empirical_mass_3d": true,
+    "singular_detected": true
+  },
+  "metrics": {
+    "mesh_vertices": 614,
+    "mesh_triangles": 1224
+  },
+  "passed": 9,
+  "total": 9
+}

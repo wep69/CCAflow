@@ -1,0 +1,7 @@
+{
+  "paired_indices": true,
+  "whole_cluster": true,
+  "stratum_count": true,
+  "moving_block": true,
+  "stationary_wrap": true
+}

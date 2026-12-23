@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "parent_manifest": true,
+    "no_files_removed": true,
+    "authorized_changes_only": true,
+    "only_one_R_source_changed": true,
+    "guard_unchanged": true,
+    "fallback_removed": true,
+    "probe_version_dynamic": true,
+    "bootstrap_policy_unchanged": true,
+    "18_positive_example_changes": true,
+    "negative_example_preserved": true,
+    "positive_tests_check_plot_data": true,
+    "old_readme_preserved": true,
+    "new_readme_current": true,
+    "unchanged_namespace": true,
+    "release_blocked": true
+  },
+  "passed": 15,
+  "total": 15,
+  "runtime": "NOT_RUN",
+  "parent_manifest_entries": 1206
+}

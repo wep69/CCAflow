@@ -1,0 +1,8 @@
+{
+  "qr_lstsq": true,
+  "normal_equations": true,
+  "training_basis_identity": true,
+  "positive_lag": true,
+  "negative_lag": true,
+  "tensor_roundtrip": true
+}

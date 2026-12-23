@@ -1,0 +1,30 @@
+method,entrypoint,space,engine,optional_dependency,dispatcher,source,notes,object_kind,source_status,runtime
+classic,cca_classic,linear_input,internal whitened SVD,none,YES,R/core.R,Full centered ranks and complete spectrum required for classical inference.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+ridge,cca_ridge,linear_input,internal ridge SVD,none,YES,R/core.R,Observed score correlation differs from penalized objective (M02).,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+shrinkage,cca_shrinkage,linear_input,internal or corpcor,corpcor (optional engine),YES,R/core.R,Joint covariance coherence and adaptive penalty refit require audit (M03).,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+sparse,cca_sparse,linear_input,internal deflation or PMA,PMA (optional engine),YES,R/sparse-robust.R,Deflated support differs from effective coefficients; engine parity pending.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+elastic,cca_elastic,linear_input,alternating elastic-net regressions,none,YES,R/sparse-robust.R,"L2 affects direction; nonconvex alternating fit, no global optimum claim.",fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+group_sparse,cca_group_sparse,linear_input,internal group approximation,none,YES,R/sparse-robust.R,Group support and effective coefficients differ after deflation.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+robust,cca_robust,transformed_input,winsor or covariance engine,robustbase/MASS (optional engines),YES,R/sparse-robust.R,Training transform must match prediction; winsorized interpretation.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+mcd,cca_mcd,transformed_input,MCD wrapper,robustbase or MASS,YES,R/sparse-robust.R,MCD rank and sample requirements; engine must be recorded.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+robust_sparse,cca_robust_sparse,transformed_input,resistant scatter plus sparse,robustbase/MASS (optional engines),YES,R/sparse-robust.R,Scatter-based sparse directions; engine parity and selection calibration pending.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+rank,cca_rank,transformed_input,empirical rank + classical,none,YES,R/sparse-robust.R,Training empirical map revised; public associations use stored numeric input; original affine weights unavailable.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+copula,cca_copula,transformed_input,normal scores + classical,none,YES,R/sparse-robust.R,Training empirical map revised; public associations use stored numeric input; original affine weights unavailable.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+kernel,cca_kernel,kernel_features,kernel PCA + ridge,none,YES,R/kernel.R,Feature weights are not input-variable coefficients; validate projection.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+robust_kernel,cca_robust_kernel,kernel_features,robust preprocessing + kernel PCA + ridge,none,YES,R/kernel.R,Feature weights are not input-variable coefficients; validate projection.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+probabilistic,cca_probabilistic,linear_model,internal EM,none,YES,R/extended.R,EM convergence; latent vs observed quantities.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+bayes,cca_bayes,linear_model,Stan posterior model,rstan,YES,R/extended.R,"Identification, MCMC diagnostics and posterior alignment.",fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+deep,cca_deep,learned_features,user model / callbacks,reticulate (Python route),YES,R/extended.R,Both blocks required; fresh model per refit; no generic input weights.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+zoo,cca_zoo,engine_dependent,CCA-Zoo adapter,reticulate + Python cca-zoo,YES,R/extended.R,Dispatcher includes zoo; engine/version and projection parity pending.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+mixed,cca_mixed,latent_mixed,mixedCCA adapter,mixedCCA,YES,R/extended.R,Latent correlations differ from auxiliary observed scores; generic refit blocked.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+functional,cca_functional,basis_coefficients,base estimator,depends on base estimator,NO,R/extended.R,Spline recipe; raw projection limited to core bases on same training grid; generic refit blocked.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+dynamic,cca_dynamic,lag_aligned,base estimator,depends on base estimator,NO,R/extended.R,Lag-aligned rows; explicit projection with fixed lag; generic refit blocked.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+repeated,cca_repeated,subject_wide,base estimator,depends on base estimator,NO,R/extended.R,Complete subject-wide rows; original occasion grid required; generic refit blocked.,fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+multiway,cca_multiway,flattened_tensor,base estimator,depends on base estimator,NO,R/extended.R,"Matricization, not tensor-constrained estimation; raw projection restricted to core bases.",fit,IMPLEMENTED_IN_SOURCE,NOT_RUN
+gcca,cca_gcca,multiblock,RGCCA adapter,RGCCA,NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.,multiblock,IMPLEMENTED_IN_SOURCE,NOT_RUN
+rgcca,cca_rgcca,multiblock,RGCCA adapter,RGCCA,NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.,multiblock,IMPLEMENTED_IN_SOURCE,NOT_RUN
+sgcca,cca_sgcca,multiblock,RGCCA adapter,RGCCA,NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.,multiblock,IMPLEMENTED_IN_SOURCE,NOT_RUN
+tgcca,cca_tgcca,multiblock,RGCCA adapter,RGCCA (TGCCA-capable version),NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.,multiblock,IMPLEMENTED_IN_SOURCE,NOT_RUN
+kernel_mcca,cca_kernel_gcca,multiblock,multiCCA adapter,multiCCA,NO,R/extended.R,Separate cca_multiblock class; engine result not standardized; list of matrices per subject required.,multiblock,IMPLEMENTED_IN_SOURCE,NOT_RUN
+functional_mcca,cca_kernel_gcca,multiblock,multiCCA adapter,multiCCA,NO,R/extended.R,Separate cca_multiblock class; engine result not standardized; matrix shape per engine contract.,multiblock,IMPLEMENTED_IN_SOURCE,NOT_RUN
+maxvar,cca_maxvar,multiblock,internal MAXVAR SVD,none,NO,R/multiblock-09e.R,Unregularized descriptive common-score model; no native refit or inference.,multiblock,IMPLEMENTED_IN_SOURCE,NOT_RUN

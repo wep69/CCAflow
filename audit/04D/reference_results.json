@@ -1,0 +1,28 @@
+{
+  "phase": "04D",
+  "checks": {
+    "baseline_bounded": true,
+    "signal_more_important_permutation": true,
+    "signal_more_important_dropout": true,
+    "identity_permutation_zero": true,
+    "training_unchanged": true,
+    "stratified_permutation_preserves_groups": true,
+    "permutation_bijection": true,
+    "signed_loss_retained": true
+  },
+  "passed": 8,
+  "total": 8,
+  "values": {
+    "baseline": 0.925204970844055,
+    "permutation_loss": [
+      0.6289951303502589,
+      0.645626855071897,
+      5.3965368016779535e-05
+    ],
+    "dropout_loss": [
+      0.45999222060352224,
+      0.4609023751001857,
+      -4.632618317068626e-06
+    ]
+  }
+}

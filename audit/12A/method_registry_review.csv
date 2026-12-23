@@ -1,0 +1,30 @@
+method,entrypoint,space,registry_dispatcher,source_dispatcher,review,note,runtime
+classic,cca_classic,linear_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Full centered ranks and complete spectrum required for classical inference.,NOT_RUN
+ridge,cca_ridge,linear_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Observed score correlation differs from penalized objective (M02).,NOT_RUN
+shrinkage,cca_shrinkage,linear_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Joint covariance coherence and adaptive penalty refit require audit (M03).,NOT_RUN
+sparse,cca_sparse,linear_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Deflation and objective require audit (M05).,NOT_RUN
+elastic,cca_elastic,linear_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,L2 cancellation (M04).,NOT_RUN
+group_sparse,cca_group_sparse,linear_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Group metadata and objective must be preserved.,NOT_RUN
+robust,cca_robust,transformed_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Training transform must match prediction; winsorized interpretation.,NOT_RUN
+mcd,cca_mcd,transformed_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,MCD rank and sample requirements; engine must be recorded.,NOT_RUN
+robust_sparse,cca_robust_sparse,transformed_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Combined approximation (M06).,NOT_RUN
+rank,cca_rank,transformed_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Transformed-space weights; training vs projection mismatch (M13).,NOT_RUN
+copula,cca_copula,transformed_input,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Transformed-space weights; empirical-map parity (M13).,NOT_RUN
+kernel,cca_kernel,kernel_features,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Feature weights are not input-variable coefficients; validate projection.,NOT_RUN
+robust_kernel,cca_robust_kernel,kernel_features,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Feature weights are not input-variable coefficients; validate projection.,NOT_RUN
+probabilistic,cca_probabilistic,linear_model,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,EM convergence; latent vs observed quantities.,NOT_RUN
+bayes,cca_bayes,linear_model,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,"Identification, MCMC diagnostics and posterior alignment.",NOT_RUN
+deep,cca_deep,learned_features,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,Both blocks required; fresh model per refit; no generic input weights.,NOT_RUN
+zoo,cca_zoo,engine_dependent,NO,YES,STALE_DISPATCHER_FLAG,Direct fit and internal refit only; public dispatcher/validation excludes zoo; sign/projection parity.,NOT_RUN
+mixed,cca_mixed,latent_mixed,YES,YES,REVIEW_SOURCE_NOT_CERTIFIED,"One type per block, one pair; latent correlation differs from observed score correlation. Current generic refit guard rejects structured/mixed.",NOT_RUN
+functional,cca_functional,basis_coefficients,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,"Spline coefficients; current refit acts on coefficients, not raw curves. Current generic refit guard rejects structured/mixed.",NOT_RUN
+dynamic,cca_dynamic,lag_aligned,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Lag-aligned rows; refit bypasses lag selection and dependence. Current generic refit guard rejects structured/mixed.,NOT_RUN
+repeated,cca_repeated,subject_wide,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Complete subject rows; aggregated ID-time cells; not a mixed model. Current generic refit guard rejects structured/mixed.,NOT_RUN
+multiway,cca_multiway,flattened_tensor,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Matricization only; not a tensor-constrained estimator. Current generic refit guard rejects structured/mixed.,NOT_RUN
+gcca,cca_gcca,multiblock,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Separate cca_multiblock class; native objective depends on scheme and connection.,NOT_RUN
+rgcca,cca_rgcca,multiblock,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Separate cca_multiblock class; native objective depends on scheme and connection.,NOT_RUN
+sgcca,cca_sgcca,multiblock,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Separate cca_multiblock class; native objective depends on scheme and connection.,NOT_RUN
+tgcca,cca_tgcca,multiblock,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Separate cca_multiblock class; native objective depends on scheme and connection.,NOT_RUN
+kernel_mcca,cca_kernel_gcca,multiblock,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Separate cca_multiblock class; engine result not standardized; list of matrices per subject required.,NOT_RUN
+functional_mcca,cca_kernel_gcca,multiblock,NO,NO,REVIEW_SOURCE_NOT_CERTIFIED,Separate cca_multiblock class; engine result not standardized; matrix shape per engine contract.,NOT_RUN
+maxvar,cca_maxvar,multiblock,ABSENT,NO,MISSING_REGISTRY,Internal descriptive common-score model; capability registry must be reconciled.,NOT_RUN

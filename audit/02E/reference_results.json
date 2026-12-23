@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "incomplete_high_score_excluded": true,
+    "complete_candidate_eligible": true,
+    "partial_not_successful": true,
+    "unequal_dimension_counts_rejected": true,
+    "all_fail_counted": true,
+    "signed_generalization_retained": true
+  },
+  "passed": 6,
+  "total": 6,
+  "complete_candidate_score": 0.59,
+  "scope": "Independent acceptance-policy arithmetic, not R execution"
+}

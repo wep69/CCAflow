@@ -1,0 +1,18 @@
+{
+  "scope": "Independent Python reference logic and archived pilot cross-check; not execution of R",
+  "checks": {
+    "whole_clusters_preserved_200_draws": true,
+    "singleton_rejected_by_reference_rule": true,
+    "insufficient_fraction_suppression": true,
+    "failure_bounds_contain_conditional": true,
+    "minimum_count_suppression": true,
+    "archived_null_coverage_zero": true
+  },
+  "passed": 6,
+  "null_root_rows": 5,
+  "example_failure_bounds": [
+    0.6,
+    0.75,
+    0.8
+  ]
+}

@@ -1,0 +1,75 @@
+---
+title: "Tensor and multiway representations"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Tensor and multiway representations}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Tensor and multiway representations.](figures/infographics/22-tensor.svg)
+
+## Scientific question
+
+How do subject-by-variable-by-occasion arrays enter a canonical model?
+
+## Statistical approach
+
+Matricize the non-subject dimensions while preserving the subject index and array shape. The current two-block multiway wrapper fits an ordinary core CCA after flattening; TGCCA is a separate external adapter.
+
+The methodological background for this topic includes [@Girka2024TGCCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("tensor",n=100,seed=22)
+f <- cca_multiway(d$extra$tensor_x,d$extra$tensor_y,ncomp=2)
+f$multiway
+cca_canonical_metrics(f)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Matricization does not enforce low-rank tensor structure or preserve all mode-specific interpretations. Do not call it tensor-structured inference.
+
+## Exercise and review
+
+Check the original shape and compare the fitted associations with a two-dimensional baseline. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+A tensor can represent plant by wavelength by date or plot by trait by depth. Matricization preserves the observation axis and unfolds the other axes into a feature vector. It changes the representation but does not fit a separable tensor-factor model merely by calling the resulting analysis multiway. The ordering of flattened features is part of the projection contract.
+
+## Decision framework and interpretation
+
+Document array dimensions, observation axis, axis labels and the feature order. Inspect the number of flattened columns and centered rank, especially if wavelengths and dates are numerous. Match the training shape when projecting; do not silently transpose dates and wavelengths. Compare a domain-driven lower-dimensional representation with the matricized method only under identical validation units.
+
+## Worked reasoning exercise
+
+A tensor with 60 plots, 8 wavelengths and 5 dates yields 40 features per plot after flattening. There are 60 observations, not 2,400 independent units. A coefficient in the flattened space refers to a particular wavelength-date coordinate; a tensor-factor interpretation requires a different model.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_multiway-01` | Independent tensors with one ridge dimension | `advanced-methods.Rd:244` | NORMAL_TOPIC |
+| `cca_multiway-02` | Shared latent tensors with two ridge dimensions | `advanced-methods.Rd:251` | NORMAL_TOPIC |
+| `cca_multiway-03` | Small full-rank matricized classical fit | `advanced-methods.Rd:258` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/05.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

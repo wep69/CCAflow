@@ -1,0 +1,33 @@
+original_id,original_priority,finding,source_status,current_evidence,runtime
+A01,critical,13/55 recorded hashes differ; no authenticated historical baseline,MITIGATED_SOURCE,MANIFEST.sha256,NOT_RUN
+A02,high,Historical documentation describes 0.1.0; README reports prior local checks without raw logs in ZIP,OPEN,F10,NOT_RUN
+A03,critical,Greedy matching on abs Pearson similarity; sign selected by dot product; close or tied roots and undefined similarities need handling,MITIGATED_SOURCE,R/alignment-06b.R,NOT_RUN
+A04,critical,Sequential residualization/permutation and max-statistic require validation for later roots; all failed draws can yield p=1,PARTIAL,F02;F06,NOT_RUN
+A05,high,Grouped bootstrap lacks variable draws and redundancy; conf not explicitly constrained; refit errors discarded,PARTIAL,F03;F04,NOT_RUN
+A06,high,Sum of squared loadings may exceed 1 for nonorthogonal scores; own loading squared times rho squared need not equal cross-loading squared,MITIGATED_SOURCE,R/importance-04b.R,NOT_RUN
+A07,high,zoo accepted in internal dispatcher but absent from cca_fit method choices,MITIGATED_SOURCE,R/core.R;F07,NOT_RUN
+A08,high,Regularized SVD objective differs from observed score correlation; store both and document ordering,MITIGATED_SOURCE,R/canonical-metrics.R,NOT_RUN
+A09,high,"Circular-shift bounds require explicit validation; sample(shifts,1) has R singleton numeric sampling semantics",MITIGATED_SOURCE,R/inference-diagnostics.R:120-131,NOT_RUN
+A10,high,"Structured wrappers refit stored transformed representation, not necessarily full preprocessing pipeline",PARTIAL,F14;F17,NOT_RUN
+A11,high,"Participation diagnostics exist, but no unified multicriteria rank, ranking uncertainty or dedicated 3D API",MITIGATED_SOURCE,R/importance-05c.R; R/visualization-08b.R,NOT_RUN
+A12,high,No R/Rscript available in this audit; runtime and optional engines unverified,BLOCKED_RUNTIME,F01,NOT_RUN
+A13,critical,Wilks product uses only retained correlations but degrees of freedom use full p and q; truncated fits require explicit policy and validation,MITIGATED_SOURCE,R/inference-diagnostics.R:51-87,NOT_RUN
+M01,high,Full-rank centered classical identities supported; rank and noncentered objective need guards,MITIGATED_SOURCE,R/core.R; R/inference-06c.R,NOT_RUN
+M02,high,Objective singular values differ from Pearson score association,MITIGATED_SOURCE,R/canonical-metrics.R,NOT_RUN
+M03,critical,Marginal-only shrinkage may yield objective above one; clipping masks it,PARTIAL,R/core.R:73-139; joint option; marginal retained,NOT_RUN
+M04,critical,Scalar L2 cancels under normalization except numerical cutoff,MITIGATED_SOURCE,R/sparse-robust.R; F15,NOT_RUN
+M05,high,Residual deflation weights applied to original blocks for later components; projection contract unresolved,MITIGATED_SOURCE,R/sparse-support-09a.R; F15,NOT_RUN
+M06,high,Resistant scaling alone does not bound raw cross-products,MITIGATED_SOURCE,R/sparse-robust.R; F15,NOT_RUN
+M07,critical,Nonorthogonal scores: squared-loading sums can exceed one and classical redundancy identity can fail,MITIGATED_SOURCE,R/importance-04b.R,NOT_RUN
+M08,critical,Truncated roots with full degrees of freedom; rank/centering eligibility missing,MITIGATED_SOURCE,R/inference-diagnostics.R:51-87,NOT_RUN
+M09,critical,Later-root null and multiplicity need validated algorithm; all failed draws yield p=1,PARTIAL,F02;F06,NOT_RUN
+M10,high,Invalid shift bounds and singleton numeric sample semantics,MITIGATED_SOURCE,R/inference-diagnostics.R:120-131,NOT_RUN
+M11,critical,Greedy matching can be suboptimal; tied-root directions not identifiable,MITIGATED_SOURCE,R/alignment-06b.R,NOT_RUN
+M12,high,Missing-component and failure ledger absent; grouped outputs incomplete,PARTIAL,F03;F04,NOT_RUN
+M13,high,Training and prediction rank map differ,MITIGATED_SOURCE,R/000-utils.R; F15,NOT_RUN
+M14,high,Dimension equality alone does not identify original variable weights,PARTIAL,F05,NOT_RUN
+M15,high,Model versus observed roots; EM and posterior diagnostics need separate contract,PARTIAL,R/extended.R; F15,NOT_RUN
+M16,high,Transformed representation refit is not complete pipeline refit; dependence restrictions,PARTIAL,F14;F17,NOT_RUN
+M17,medium,Skipped failed splits must be counted; assessment size and preprocessing eligibility,MITIGATED_SOURCE,R/validation-ledger.R; R/learning-10d.R,NOT_RUN
+M18,high,External objective/projection/version parity not verified; restrict capabilities until tests,BLOCKED_RUNTIME,F15,NOT_RUN
+M19,high,Positive eigenvalue ratio can hide rank deficiency; distances require appropriate calibration,PARTIAL,R/design-preparation.R; R/inference-diagnostics.R; external calibration pending,NOT_RUN

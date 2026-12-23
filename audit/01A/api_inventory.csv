@@ -1,0 +1,104 @@
+symbol,kind,classification,definition,manual,status
+cca_prepare,export,support / inference / visualization workflow,R/core.R:8,diagnostics.Rd,FOUND
+cca_audit,export,support / inference / visualization workflow,R/inference-diagnostics.R:5,diagnostics.Rd,FOUND
+cca_recommend,export,support / inference / visualization workflow,R/validation.R:226,diagnostics.Rd,FOUND
+cca_set_metadata,export,support / inference / visualization workflow,R/core.R:120,diagnostics.Rd,FOUND
+cca_version_info,export,support / inference / visualization workflow,R/report-version.R:5,diagnostics.Rd,FOUND
+cca_fit,export,support / inference / visualization workflow,R/core.R:17,core-methods.Rd,FOUND
+cca_classic,export,internal estimator,R/core.R:29,core-methods.Rd,FOUND
+cca_ridge,export,internal estimator,R/core.R:51,core-methods.Rd,FOUND
+cca_shrinkage,export,internal and/or optional engine; engine-specific semantics,R/core.R:79,core-methods.Rd,FOUND
+cca_sparse,export,internal and/or optional engine; engine-specific semantics,R/sparse-robust.R:55,core-methods.Rd,FOUND
+cca_elastic,export,internal heuristic / structured threshold estimator,R/sparse-robust.R:101,core-methods.Rd,FOUND
+cca_group_sparse,export,internal heuristic / structured threshold estimator,R/sparse-robust.R:121,core-methods.Rd,FOUND
+cca_rank,export,internal estimator,R/sparse-robust.R:250,core-methods.Rd,FOUND
+cca_copula,export,internal estimator,R/sparse-robust.R:272,core-methods.Rd,FOUND
+cca_nonlinear,export,composite workflow / transformation,R/kernel.R:191,core-methods.Rd,FOUND
+cca_robust,export,internal and/or optional engine; engine-specific semantics,R/sparse-robust.R:190,core-methods.Rd,FOUND
+cca_mcd,export,external MCD engine via robust CCA wrapper,R/sparse-robust.R:216,core-methods.Rd,FOUND
+cca_robust_sparse,export,composite resistant + sparse workflow,R/sparse-robust.R:229,core-methods.Rd,FOUND
+cca_robust_kernel,export,composite workflow / transformation,R/kernel.R:148,core-methods.Rd,FOUND
+cca_robust_compare,export,support / inference / visualization workflow,R/sparse-robust.R:315,diagnostics.Rd,FOUND
+cca_diagnose,export,support / inference / visualization workflow,R/sparse-robust.R:338,diagnostics.Rd,FOUND
+cca_kernel,export,internal kernel-PCA + ridge workflow,R/kernel.R:45,core-methods.Rd,FOUND
+cca_probabilistic,export,internal estimator,R/extended.R:12,advanced-methods.Rd,FOUND
+cca_bayes,export,bundled Stan model + external engine,R/extended.R:84,advanced-methods.Rd,FOUND
+cca_deep,export,external engine adapter,R/extended.R:146,advanced-methods.Rd,FOUND
+cca_zoo,export,external engine adapter,R/extended.R:218,advanced-methods.Rd,FOUND
+cca_mixed,export,external engine adapter,R/extended.R:315,advanced-methods.Rd,FOUND
+cca_functional,export,composite workflow / transformation,R/extended.R:369,advanced-methods.Rd,FOUND
+cca_dynamic,export,composite workflow / transformation,R/extended.R:391,advanced-methods.Rd,FOUND
+cca_repeated,export,composite workflow / transformation,R/extended.R:408,advanced-methods.Rd,FOUND
+cca_multiway,export,composite workflow / transformation,R/extended.R:441,advanced-methods.Rd,FOUND
+cca_gcca,export,external engine adapter,R/extended.R:455,multiblock.Rd,FOUND
+cca_rgcca,export,external engine adapter,R/extended.R:462,multiblock.Rd,FOUND
+cca_sgcca,export,external engine adapter,R/extended.R:487,multiblock.Rd,FOUND
+cca_tgcca,export,external engine adapter,R/extended.R:495,multiblock.Rd,FOUND
+cca_kernel_gcca,export,external engine adapter,R/extended.R:511,multiblock.Rd,FOUND
+cca_multiblock_tune,export,external engine workflow,R/extended.R:543,multiblock.Rd,FOUND
+cca_multiblock_cv,export,external engine workflow,R/extended.R:570,multiblock.Rd,FOUND
+cca_multiblock_stability,export,external engine workflow,R/extended.R:594,multiblock.Rd,FOUND
+cca_infer,export,support / inference / visualization workflow,R/inference-diagnostics.R:51,inference-validation.Rd,FOUND
+cca_permutation,export,support / inference / visualization workflow,R/inference-diagnostics.R:101,inference-validation.Rd,FOUND
+cca_permutation_time,export,support / inference / visualization workflow,R/inference-diagnostics.R:158,inference-validation.Rd,FOUND
+cca_bootstrap,export,support / inference / visualization workflow,R/inference-diagnostics.R:210,inference-validation.Rd,FOUND
+cca_bootstrap_grouped,export,support / inference / visualization workflow,R/inference-diagnostics.R:265,inference-validation.Rd,FOUND
+cca_stability,export,support / inference / visualization workflow,R/inference-diagnostics.R:294,inference-validation.Rd,FOUND
+cca_weight_diagnostics,export,support / inference / visualization workflow,R/inference-diagnostics.R:359,diagnostics.Rd,FOUND
+cca_select_components,export,support / inference / visualization workflow,R/inference-diagnostics.R:313,inference-validation.Rd,FOUND
+cca_validate,export,support / inference / visualization workflow,R/validation.R:27,inference-validation.Rd,FOUND
+cca_validate_time,export,support / inference / visualization workflow,R/validation.R:63,inference-validation.Rd,FOUND
+cca_validate_grouped,export,support / inference / visualization workflow,R/validation.R:92,inference-validation.Rd,FOUND
+cca_nested_cv,export,support / inference / visualization workflow,R/validation.R:156,inference-validation.Rd,FOUND
+cca_tune,export,support / inference / visualization workflow,R/validation.R:125,inference-validation.Rd,FOUND
+cca_compare,export,support / inference / visualization workflow,R/validation.R:190,inference-validation.Rd,FOUND
+cca_simulate,export,support / inference / visualization workflow,R/teaching-tours.R:5,teaching-tours.Rd,FOUND
+cca_agri_data,export,support / inference / visualization workflow,R/teaching-tours.R:67,teaching-tours.Rd,FOUND
+cca_teach,export,support / inference / visualization workflow,R/teaching-tours.R:239,teaching-tours.Rd,FOUND
+cca_tour,export,support / inference / visualization workflow,R/teaching-tours.R:128,teaching-tours.Rd,FOUND
+cca_grand_tour,export,support / inference / visualization workflow,R/teaching-tours.R:156,teaching-tours.Rd,FOUND
+cca_guided_tour,export,support / inference / visualization workflow,R/teaching-tours.R:147,teaching-tours.Rd,FOUND
+cca_basis_tour,export,support / inference / visualization workflow,R/teaching-tours.R:111,teaching-tours.Rd,FOUND
+cca_compare_tour,export,support / inference / visualization workflow,R/teaching-tours.R:182,teaching-tours.Rd,FOUND
+cca_outlier_tour,export,support / inference / visualization workflow,R/teaching-tours.R:193,teaching-tours.Rd,FOUND
+cca_tour_keyframes,export,support / inference / visualization workflow,R/teaching-tours.R:201,teaching-tours.Rd,FOUND
+cca_tour_render,export,support / inference / visualization workflow,R/teaching-tours.R:286,teaching-tours.Rd,FOUND
+cca_explorer,export,support / inference / visualization workflow,R/teaching-tours.R:225,teaching-tours.Rd,FOUND
+cca_plot,export,support / inference / visualization workflow,R/plots-tables.R:780,publication.Rd,FOUND
+theme_cca_publication,export,support / inference / visualization workflow,R/plots-tables.R:17,publication.Rd,FOUND
+cca_palette,export,support / inference / visualization workflow,R/plots-tables.R:5,publication.Rd,FOUND
+cca_export,export,support / inference / visualization workflow,R/plots-tables.R:838,publication.Rd,FOUND
+cca_table,export,support / inference / visualization workflow,R/plots-tables.R:903,publication.Rd,FOUND
+cca_report,export,support / inference / visualization workflow,R/report-version.R:75,publication.Rd,FOUND
+print.cca_fit,S3,S3 method,R/core.R:131,S3-methods.Rd,FOUND
+summary.cca_fit,S3,S3 method,R/core.R:145,S3-methods.Rd,FOUND
+print.summary.cca_fit,S3,S3 method,R/core.R:163,S3-methods.Rd,FOUND
+predict.cca_fit,S3,S3 method,R/core.R:178,S3-methods.Rd,FOUND
+predict.cca_rank,S3,S3 method,R/sparse-robust.R:293,S3-methods.Rd,FOUND
+predict.cca_copula,S3,S3 method,R/sparse-robust.R:311,S3-methods.Rd,FOUND
+predict.cca_kernel,S3,S3 method,R/kernel.R:111,S3-methods.Rd,FOUND
+predict.cca_robust_kernel,S3,S3 method,R/kernel.R:170,S3-methods.Rd,FOUND
+predict.cca_deep,S3,S3 method,R/extended.R:199,S3-methods.Rd,FOUND
+predict.cca_zoo,S3,S3 method,R/extended.R:304,S3-methods.Rd,FOUND
+print.cca_multiblock,S3,S3 method,R/extended.R:610,S3-methods.Rd,FOUND
+print.cca_audit,S3,S3 method,R/inference-diagnostics.R:41,S3-methods.Rd,FOUND
+print.cca_inference,S3,S3 method,R/inference-diagnostics.R:85,S3-methods.Rd,FOUND
+print.cca_validation,S3,S3 method,R/validation.R:255,S3-methods.Rd,FOUND
+print.cca_tuning,S3,S3 method,R/validation.R:263,S3-methods.Rd,FOUND
+print.cca_nested_cv,S3,S3 method,R/validation.R:270,S3-methods.Rd,FOUND
+print.cca_comparison,S3,S3 method,R/validation.R:277,S3-methods.Rd,FOUND
+plot.cca_fit,S3,S3 method,R/plots-tables.R:820,S3-methods.Rd,FOUND
+plot.cca_bootstrap,S3,S3 method,R/plots-tables.R:822,S3-methods.Rd,FOUND
+plot.cca_validation,S3,S3 method,R/plots-tables.R:824,S3-methods.Rd,FOUND
+plot.cca_permutation,S3,S3 method,R/plots-tables.R:826,S3-methods.Rd,FOUND
+plot.cca_comparison,S3,S3 method,R/plots-tables.R:828,S3-methods.Rd,FOUND
+plot.cca_tuning,S3,S3 method,R/plots-tables.R:832,S3-methods.Rd,FOUND
+plot.cca_stability,S3,S3 method,R/plots-tables.R:834,S3-methods.Rd,FOUND
+print.cca_tour,S3,S3 method,R/teaching-tours.R:274,S3-methods.Rd,FOUND
+print.cca_grand_tour,S3,S3 method,R/teaching-tours.R:164,S3-methods.Rd,FOUND
+plot.cca_grand_tour,S3,S3 method,R/teaching-tours.R:174,S3-methods.Rd,FOUND
+plot.cca_tour,S3,S3 method,R/teaching-tours.R:329,S3-methods.Rd,FOUND
+print.cca_teaching_lab,S3,S3 method,R/teaching-tours.R:276,S3-methods.Rd,FOUND
+print.cca_weight_diagnostics,S3,S3 method,R/inference-diagnostics.R:458,S3-methods.Rd,FOUND
+plot.cca_weight_diagnostics,S3,S3 method,R/inference-diagnostics.R:466,S3-methods.Rd,FOUND
+plot.cca_robust_comparison,S3,S3 method,R/plots-tables.R:830,S3-methods.Rd,FOUND

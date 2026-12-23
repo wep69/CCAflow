@@ -1,0 +1,74 @@
+---
+title: "Group-structured sparse CCA"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Group-structured sparse CCA}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Group-structured sparse CCA.](figures/infographics/12-group-sparse.svg)
+
+## Scientific question
+
+Can scientific variable groups be incorporated in sparse fitting?
+
+## Statistical approach
+
+Define one group label per variable within each block and preserve order. Fit grouped sparse directions and examine effective coefficients. Distinguish penalty groups from descriptive post-fit importance groups.
+
+The methodological background for this topic includes [@Witten2009PMD; @Tenenhaus2014SGCCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("moderate",n=100,seed=12)
+f <- cca_group_sparse(d$X,d$Y,groups_x=c(1,1,2,2,3,3),groups_y=c(1,1,2,2,3),ncomp=1)
+cca_sparse_support(f)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Grouping requires prior justification and sensitivity analysis. Groups of variables do not represent independent experimental units.
+
+## Exercise and review
+
+Reassign one variable to another group and compare support. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Groups represent prior scientific structure, such as macro- versus micronutrients, or correlated spectral bands. Group penalties act on sets of coefficients, unlike independent coordinate penalties. Group size, overlap policy and the penalty definition matter: a larger group is not automatically stronger evidence of association. Assign groups independently of outcome-derived rankings and preserve the mapping of columns to groups.
+
+## Decision framework and interpretation
+
+Use the synthetic example to vary the group definitions and inspect native and effective supports. An apparent benefit of grouping is meaningful only relative to a prespecified comparator and comparable test performance. The internal engine and external solvers may use different objectives; numerical parity must be tested rather than presumed. Document the mapping, penalties and any convergence failure.
+
+## Worked reasoning exercise
+
+Suppose N, P and K form one group and Ca and Mg another. A selected group does not show that all of its individual members are indispensable. Report the selected group, individual effective coefficients and held-out performance. Compare with an ungrouped model as a sensitivity analysis, not as a post-hoc test of the group.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_group_sparse-01` | Grouped high-dimensional inputs | `core-methods.Rd:161` | NORMAL_TOPIC |
+| `cca_group_sparse-02` | Grouped sparse generator | `core-methods.Rd:168` | NORMAL_TOPIC |
+| `cca_group_sparse-03` | Grouped collinear variables | `core-methods.Rd:174` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/02.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

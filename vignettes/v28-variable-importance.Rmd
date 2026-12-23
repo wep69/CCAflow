@@ -1,0 +1,76 @@
+---
+title: "Variable importance across dimensions"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Variable importance across dimensions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Variable importance across dimensions.](figures/infographics/28-variable-importance.svg)
+
+## Scientific question
+
+Which variables consistently represent the association across retained axes?
+
+## Statistical approach
+
+Use direct own and cross correlations, relative shares and projection-based communalities. Combine dimensions with equal or observed squared-correlation weights; report the chosen weight rule. Different criteria measure different aspects of representation.
+
+The methodological background for this topic includes [@StewartLove1968; @SherryHenson2005]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(seed=28)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+cca_importance(f,weighting="equal")$table
+cca_importance(f,weighting="correlation_squared")$table
+if(requireNamespace("ggplot2",quietly=TRUE)) cca_importance_plot(f,metric="weighted_cross")
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Importance is not causal contribution, and weighted squared loadings are not a variance decomposition across nonorthogonal axes.
+
+## Exercise and review
+
+Compare weighted and equal importance and record the changes in ranking. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Importance is a family of descriptive metrics, not a unique property of a variable. Absolute loadings measure marginal association with a score; cross-loadings measure association with the opposite score; squared contributions and joint redundancy capture different aspects of representation. For a weighted average over retained dimensions, $I_j=\sum_k w_k m_{jk}$ with $w_k\geq0$ and $\sum_k w_k=1$. Changing weights changes the scientific emphasis.
+
+## Decision framework and interpretation
+
+Choose a metric matched to the question before ranking. Equal weights emphasize all retained dimensions; squared-correlation weights emphasize dimensions with stronger observed association. Dropout measures a change after refitting; marginal or within-stratum permutation is not a general conditional importance estimator under correlated predictors. Do not compare a weight-based metric across incompatible spaces. Report unavailable values explicitly.
+
+## Worked reasoning exercise
+
+If a variable loads strongly on the second dimension but weakly on the first, correlation-squared weighting may reduce its aggregate importance relative to equal weighting. This does not establish that the variable is irrelevant. Show both summaries when secondary biological processes matter, and explain why the ranking changes.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_importance-01` | Correlation-squared aggregation | `importance-04c.Rd:31` | NORMAL_TOPIC |
+| `cca_importance-02` | Equal axis weighting | `importance-04c.Rd:33` | NORMAL_TOPIC |
+| `cca_importance-03` | Custom weighting | `importance-04c.Rd:34` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/07.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

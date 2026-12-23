@@ -1,0 +1,33 @@
+{
+  "phase": "05B",
+  "scope": "Independent Python mathematical fixtures, not R execution",
+  "checks": {
+    "continuous_matches_dense_quadrature": true,
+    "lower_threshold_complement": true,
+    "monotone_counts": true,
+    "inclusive_equality": true,
+    "grid_distinct_from_continuous": true,
+    "unknown_preserved": true,
+    "absolute_sign_invariance": true
+  },
+  "values": {
+    "threshold_grid": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "grid_counts": [
+      4,
+      3,
+      2,
+      2,
+      2
+    ],
+    "example_0_45_grid": 0.4,
+    "example_0_45_continuous": 0.3750000000000001
+  },
+  "passed": 7,
+  "total": 7
+}

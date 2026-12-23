@@ -1,0 +1,77 @@
+---
+title: "Axis alignment and subspace stability"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Axis alignment and subspace stability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Axis alignment and subspace stability.](figures/infographics/32-alignment-subspace.svg)
+
+## Scientific question
+
+How can bootstrap solutions be compared when signs and axis order change?
+
+## Statistical approach
+
+Use global assignment on structural loading similarity and joint sign orientation. Diagnose near ties using a configurable gap and inspect principal angles between subspaces. Procrustes is a geometric alignment, not a rotation of ordered roots.
+
+The methodological background for this topic includes [@Helmer2024Stability; @Fisher2016BootstrapPCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("near_tied",n=120,seed=32)
+f <- cca_classic(d$X,d$Y,ncomp=3)
+b <- cca_bootstrap_design(f,cca_resampling_plan(f$n,B=50,seed=32))
+a <- cca_align_bootstrap(b,gap=.05)
+a$ledger
+cca_subspace_stability(a)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. An assignment algorithm cannot make unidentified axes identifiable. Weak axes are suppressed for coordinate-specific inference.
+
+## Exercise and review
+
+Compare near-tied and distinct-root scenarios, reporting subspace stability separately. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Canonical axis signs and labels may vary across resamples. Matching using absolute similarity and paired sign orientation removes arbitrary sign and order differences when directions are separated. For two orthonormal bases $Q_1,Q_2$, the singular values of $Q_1^TQ_2$ are cosines of principal angles. A rotation of a basis can preserve its span while changing its columns; repeated roots can therefore make individual axes unstable without destroying a stable subspace.
+
+## Decision framework and interpretation
+
+Inspect the matching ledger, similarity thresholds, near-root gaps and dimensionality. The sample near-tie flag is a diagnostic, not a population test. Report axis-specific summaries only for eligible matches; compare subspace geometry separately. Procrustes or assignment does not restore statistical identifiability and empirical principal-angle summaries are not population confidence regions.
+
+## Worked reasoning exercise
+
+Two bases span the same plane but one is rotated 45 degrees. Their first vectors differ, but both principal angles between the planes are zero. A stable plane can coexist with unstable axis labels. In a near-tied simulation, distinguish changes in ordered roots from changes in axis-specific variable interpretation.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_align_bootstrap-01` | Default paired alignment ledger | `alignment-06b.Rd:29` | NORMAL_TOPIC |
+| `cca_align_bootstrap-02` | Alternative weak-gap threshold | `alignment-06b.Rd:37` | NORMAL_TOPIC |
+| `cca_align_bootstrap-03` | Ridge alignment with similarity threshold | `alignment-06b.Rd:38` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/09.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

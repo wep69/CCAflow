@@ -1,0 +1,75 @@
+---
+title: "Classical canonical correlation"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Classical canonical correlation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Classical canonical correlation.](figures/infographics/05-classical-cca.svg)
+
+## Scientific question
+
+When is ordinary CCA numerically and statistically appropriate?
+
+## Statistical approach
+
+Use a full-rank example with paired rows and standardize when units differ. Compare retained components and inspect all estimated associations before considering inference. Canonical scores are optimized within the training sample.
+
+The methodological background for this topic includes [@Hotelling1936; @Helmer2024Stability]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+a <- cca_simulation_case("null",n=70,seed=5)
+b <- cca_simulation_case("strong",n=70,seed=5)
+cca_classic(a$X,a$Y)$correlations
+cca_classic(b$X,b$Y)$correlations
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. High-dimensional sample roots can approach one even without population association. Ordered sample roots are biased in small samples.
+
+## Exercise and review
+
+Contrast the null generator with the strong generator using the same sample size. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Classical CCA maximizes the sample association under variance constraints. The first pair consumes one direction in each block; subsequent pairs are orthogonal to previous pairs within their own block. A large first root may reflect the freedom to search across many directions. Even when the population cross-covariance is zero, random sample cross-covariances need not vanish. When the two centered column spaces intersect, some sample canonical correlations may be exactly one without implying a deterministic population relationship.
+
+## Decision framework and interpretation
+
+Use the full spectrum to describe the shape of association, but reserve the asymptotic test for its supported design. Compare the effective sample size with both block dimensions and inspect whether there is sufficient residual dimension. Classical, ridge and shrinkage scores can be compared externally, but do not interpret a classical significance test as a test of a selected regularized estimator. In real botanical data, separate species composition from a within-species association question.
+
+## Worked reasoning exercise
+
+A study has 20 paired rows, 12 X variables and 10 Y variables. Even with full individual block ranks, the centered ambient dimension is 19, so the two spans must intersect in at least 3 dimensions. A sample root of one is therefore not proof of biological coupling. Consider dimensional reduction or regularization and independently validate the chosen representation.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_classic-01` | Simulated linear association | `core-methods.Rd:106` | NORMAL_TOPIC |
+| `cca_classic-02` | Synthetic agronomic association | `core-methods.Rd:108` | NORMAL_TOPIC |
+| `cca_classic-03` | Observed botanical association | `core-methods.Rd:110` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/01.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

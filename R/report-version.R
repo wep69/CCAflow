@@ -3,25 +3,36 @@
 #' Report availability and versions of optional CCA engines
 #' @export
 cca_version_info <- function() {
-  pkgs <- c("CCA","CCP","PMA","RGCCA","mixedCCA","multiCCA","corpcor","robustbase","MASS",
-            "ggplot2","ggrepel","patchwork","plotly","tourr","spinifex","gganimate","rstan","posterior","reticulate","caret","flextable","officer","rmarkdown")
-  ver <- vapply(pkgs,function(p) if(requireNamespace(p,quietly=TRUE)) as.character(utils::packageVersion(p)) else NA_character_,character(1))
-  out <- data.frame(package=pkgs,available=!is.na(ver),version=ver,stringsAsFactors=FALSE)
-  py_available <- FALSE; py_version <- NA_character_
-  if (requireNamespace("reticulate", quietly = TRUE)) {
-    has_py <- tryCatch(isTRUE(reticulate::py_available(initialize = FALSE)), error = function(e) FALSE)
-    if (has_py) {
-      py_available <- tryCatch(reticulate::py_module_available("cca_zoo"), error = function(e) FALSE)
-      if (isTRUE(py_available)) {
-        py_version <- tryCatch({
-          md <- reticulate::import("importlib.metadata", convert = TRUE)
-          as.character(md$version("cca-zoo"))
-        }, error = function(e) NA_character_)
-      }
-    }
+  f <- system.file("extdata", "environment", "r_dependencies.csv", package="CCAflow")
+  if (!nzchar(f)) .cca_stop("Installed dependency inventory is missing; reinstall the complete source package.")
+  d <- utils::read.csv(f, stringsAsFactors=FALSE, na.strings=NULL)
+  ver <- vapply(d$package, function(p) {
+    if (p == "R") return(as.character(getRversion()))
+    tryCatch(as.character(utils::packageVersion(p)), error=function(e) NA_character_)
+  }, character(1))
+  ok <- !is.na(ver)
+  for (i in which(ok & nzchar(d$requirement))) {
+    req <- d$requirement[i]
+    if (!grepl("^>= ",req)) .cca_stop("Unsupported dependency constraint in inventory.")
+    ok[i] <- utils::compareVersion(ver[i],substring(req,4L)) >= 0L
   }
-  rbind(out, data.frame(package = "python:cca-zoo", available = py_available,
-                        version = py_version, stringsAsFactors = FALSE))
+  out <- data.frame(package=d$package, available=ok, version=unname(ver),
+    declaration=d$declaration, requirement=d$requirement, profile=d$profile,
+    status=ifelse(is.na(ver),"NOT_DETECTED",ifelse(ok,"INSTALLED_METADATA_ONLY","VERSION_BELOW_DECLARATION")),
+    namespace_loaded=d$package %in% loadedNamespaces(), runtime=rep("NOT_RUN",nrow(d)),
+    stringsAsFactors=FALSE)
+  # Python is not initialized or imported by a version report. Even an installed
+  # distribution does not establish adapter compatibility.
+  out <- rbind(out,data.frame(package="python:cca-zoo",available=NA,version=NA_character_,
+    declaration="External",requirement="2.5.0 candidate; 4.x API unsupported",profile="python",
+    status="NOT_PROBED",namespace_loaded=NA,runtime="NOT_RUN",stringsAsFactors=FALSE))
+  attr(out,"environment") <- list(R=R.version.string,platform=R.version$platform,
+    arch=R.version$arch,os=Sys.info()[["sysname"]],lib_paths=.libPaths(),
+    external_software=extSoftVersion(), tools=Sys.which(c("pandoc","make","g++","xelatex")),
+    python_initialized=if ("reticulate" %in% loadedNamespaces())
+      tryCatch(reticulate::py_available(initialize=FALSE),error=function(e) NA) else NA,
+    scope="Installed metadata only; run explicit environment probes for loadability and engine smoke tests.")
+  out
 }
 
 .cca_report_markdown <- function(object, bootstrap=NULL, validation=NULL, permutation=NULL, title="Canonical Correlation Analysis Report") {
@@ -40,7 +51,7 @@ cca_version_info <- function() {
     paste0("- Inferential scope: ",scope),"",
     "## Canonical association","",cor_tab,"",
     "The canonical correlations quantify association between fitted canonical variates. They should be interpreted together with redundancy, stability and out-of-sample performance rather than as stand-alone evidence of scientific relevance.","",
-    "## Variance extracted and redundancy","",red_tab,"",
+    "## Variance extracted and redundancy","",paste("Association space:",.cca_association_space(object)),"",red_tab,"",
     "## Leading structure coefficients","",load_md,"",
     "## Interpretation safeguards","",
     "- Canonical weights are not interpreted in isolation when predictors are collinear.",
@@ -48,7 +59,7 @@ cca_version_info <- function() {
     "- Outliers are flagged for investigation; they are not removed automatically.",
     "- Training correlation is separated from generalization performance."
   )
-  if(!is.null(bootstrap)) txt <- c(txt,"","## Bootstrap uncertainty","",.cca_markdown_table(bootstrap$correlation_ci))
+  if(!is.null(bootstrap)) txt <- c(txt,"","## Exploratory bootstrap uncertainty","",.cca_bootstrap_coverage_note(),"",.cca_markdown_table(bootstrap$correlation_ci))
   if(!is.null(validation) && nrow(validation$results)) {
     sm_signed <- aggregate(correlation ~ component, validation$results,
                            function(z) c(mean = mean(z, na.rm = TRUE), sd = stats::sd(z, na.rm = TRUE), n = sum(is.finite(z))))

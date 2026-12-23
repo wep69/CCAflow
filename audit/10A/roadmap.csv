@@ -1,0 +1,61 @@
+id,phase,title,depends_on,acceptance,state
+01A,1,Inventory and integrity,,Auditable source and explicit restrictions; no runtime certification,DELIVERED_STATIC_RUNTIME_PENDING
+01B,1,Literature and gaps,01A,Auditable source and explicit restrictions; no runtime certification,DELIVERED_STATIC_RUNTIME_PENDING
+01C,1,Mathematical audit,01B,Auditable source and explicit restrictions; no runtime certification,DELIVERED_STATIC_RUNTIME_PENDING
+01D,1,Compatibility matrix,01C,Auditable source and explicit restrictions; no runtime certification,DELIVERED_STATIC_RUNTIME_PENDING
+01E,1,Architecture and roadmap,01D,Auditable source and explicit restrictions; no runtime certification,DELIVERED_STATIC_RUNTIME_PENDING
+02A,2,S3 object contracts,01E,"Backward API, shape contracts, unit tests and negative cases",DELIVERED_STATIC_RUNTIME_PENDING
+02B,2,Paired data and unit metadata,02A,"Backward API, shape contracts, unit tests and negative cases",DELIVERED_STATIC_RUNTIME_PENDING
+02C,2,Covariance metrics and objectives,02B,"Backward API, shape contracts, unit tests and negative cases",DELIVERED_STATIC_RUNTIME_PENDING
+02D,2,Capability and refit contracts,02C,"Backward API, shape contracts, unit tests and negative cases",DELIVERED_STATIC_RUNTIME_PENDING
+02E,2,Testing and reproducibility,02D,"Backward API, shape contracts, unit tests and negative cases",DELIVERED_STATIC_RUNTIME_PENDING
+03A,3,Individual observations and means,02E,"Explicit estimand and unit/stratum, no leakage; design-specific simulations",DELIVERED_STATIC_RUNTIME_PENDING
+03B,3,Weighted and adjusted means,03A,"Explicit estimand and unit/stratum, no leakage; design-specific simulations",DELIVERED_STATIC_RUNTIME_PENDING
+03C,3,Partial CCA,03B,"Explicit estimand and unit/stratum, no leakage; design-specific simulations",DELIVERED_STATIC_RUNTIME_PENDING
+03D,3,Multilevel decomposition,03C,"Explicit estimand and unit/stratum, no leakage; design-specific simulations",DELIVERED_STATIC_RUNTIME_PENDING
+03E,3,Complex designs and mixed models,02B;02D;03D,"Explicit estimand and unit/stratum, no leakage; design-specific simulations",PARTIAL_SOURCE_RUNTIME_PENDING
+04A,4,Weights and loadings,03E,Direct formula oracle; coordinate scope and no double counting,DELIVERED_STATIC_RUNTIME_PENDING
+04B,4,Communality and redundancy,02C;04A,Direct formula oracle; coordinate scope and no double counting,DELIVERED_STATIC_RUNTIME_PENDING
+04C,4,Accumulated importance,04B,Direct formula oracle; coordinate scope and no double counting,DELIVERED_STATIC_RUNTIME_PENDING
+04D,4,Dropout and perturbation,02D;04C,Direct formula oracle; coordinate scope and no double counting,PARTIAL_SOURCE_RUNTIME_PENDING
+04E,4,Group and block importance,04D,Direct formula oracle; coordinate scope and no double counting,DELIVERED_STATIC_RUNTIME_PENDING
+05A,5,Selection criteria,04E,"Tie/missingness policy, scale/direction, criterion sensitivity",DELIVERED_STATIC_RUNTIME_PENDING
+05B,5,Threshold sensitivity,05A,"Tie/missingness policy, scale/direction, criterion sensitivity",DELIVERED_STATIC_RUNTIME_PENDING
+05C,5,Individual ranks,05B,"Tie/missingness policy, scale/direction, criterion sensitivity",DELIVERED_STATIC_RUNTIME_PENDING
+05D,5,Consensus and agreement,04E;05C,"Tie/missingness policy, scale/direction, criterion sensitivity",DELIVERED_STATIC_RUNTIME_PENDING
+05E,5,Ranking tables and plots,05D,"Tie/missingness policy, scale/direction, criterion sensitivity",DELIVERED_STATIC_RUNTIME_PENDING
+06A,6,Design resampling,02D;03E;05E,"Paired draws, failure ledger, coverage and type-I simulation",PARTIAL_SOURCE_RUNTIME_PENDING
+06B,6,Global alignment and subspaces,06A,"Paired draws, failure ledger, coverage and type-I simulation",DELIVERED_STATIC_RUNTIME_PENDING
+06C,6,Intervals and permutation,02C;06A;06B,"Paired draws, failure ledger, coverage and type-I simulation",PARTIAL_SOURCE_RUNTIME_PENDING
+06D,6,Bootstrap importance and ranks,05D;06B;06C,"Paired draws, failure ledger, coverage and type-I simulation",DELIVERED_STATIC_RUNTIME_PENDING
+06E,6,Geometric uncertainty,06D,"Paired draws, failure ledger, coverage and type-I simulation",DELIVERED_STATIC_RUNTIME_PENDING
+07A,7,Individual clustering,06E,"Known partitions, stability and distance/space diagnostics",DELIVERED_STATIC_RUNTIME_PENDING
+07B,7,Mean clustering,07A,"Known partitions, stability and distance/space diagnostics",PARTIAL_SOURCE_RUNTIME_PENDING
+07C,7,Method comparisons,07B,"Known partitions, stability and distance/space diagnostics",DELIVERED_STATIC_RUNTIME_PENDING
+07D,7,Probabilistic and consensus clustering,06A;07C,"Known partitions, stability and distance/space diagnostics",DELIVERED_STATIC_RUNTIME_PENDING
+07E,7,Validation and visualization,07D,"Known partitions, stability and distance/space diagnostics",DELIVERED_STATIC_RUNTIME_PENDING
+08A,8,2D figures,07E,"Correct axes, dimensional eligibility and export tests",DELIVERED_STATIC_RUNTIME_PENDING
+08B,8,3D scores and vectors,08A,"Correct axes, dimensional eligibility and export tests",DELIVERED_STATIC_RUNTIME_PENDING
+08C,8,Ellipsoids and bootstrap clouds,06E;08B,"Correct axes, dimensional eligibility and export tests",DELIVERED_STATIC_RUNTIME_PENDING
+08D,8,Importance and ranking plots,08C,"Correct axes, dimensional eligibility and export tests",DELIVERED_STATIC_RUNTIME_PENDING
+08E,8,Tours and editorial export,08D,"Correct axes, dimensional eligibility and export tests",DELIVERED_STATIC_RUNTIME_PENDING
+09A,9,Regularized and sparse audit,02C;08E,Method-specific objective and independent engine parity,PARTIAL_SOURCE_RUNTIME_PENDING
+09B,9,Resistant rank and copula,09A,Method-specific objective and independent engine parity,PARTIAL_SOURCE_RUNTIME_PENDING
+09C,9,Kernel probabilistic Bayesian deep,09B,Method-specific objective and independent engine parity,PARTIAL_SOURCE_RUNTIME_PENDING
+09D,9,Functional dynamic and mixed,09C,Method-specific objective and independent engine parity,PARTIAL_SOURCE_RUNTIME_PENDING
+09E,9,Multiblock and tensor,09D,Method-specific objective and independent engine parity,PARTIAL_SOURCE_RUNTIME_PENDING
+10A,10,Simulation generators,09E,"Monte Carlo uncertainty, reproducible seeds and external validation",DELIVERED_STATIC_RUNTIME_PENDING
+10B,10,Mathematical and computational benchmarks,10A,"Monte Carlo uncertainty, reproducible seeds and external validation",PLANNED
+10C,10,Inferential calibration,06C;09E;10B,"Monte Carlo uncertainty, reproducible seeds and external validation",PLANNED
+10D,10,Sample size and external validation,10C,"Monte Carlo uncertainty, reproducible seeds and external validation",PLANNED
+10E,10,Case studies and interactive apps,10D,"Monte Carlo uncertainty, reproducible seeds and external validation",PLANNED
+11A,11,Reference manual and three examples,10E,"Three contrasting examples, rendered outputs and reference audit",PLANNED
+11B,11,Integrated and thematic vignettes,11A,"Three contrasting examples, rendered outputs and reference audit",PLANNED
+11C,11,Atlas and cheatsheets,11B,"Three contrasting examples, rendered outputs and reference audit",PLANNED
+11D,11,40 infographics,11C,"Three contrasting examples, rendered outputs and reference audit",PLANNED
+11E,11,HTML PDF and reports,11D,"Three contrasting examples, rendered outputs and reference audit",PLANNED
+12A,12,Final method and API audit,11E,"Actual runtime logs, zero unresolved critical release blockers",PLANNED
+12B,12,Dependency and environment validation,12A,"Actual runtime logs, zero unresolved critical release blockers",PLANNED
+12C,12,Windows 11 protocol,12B,"Actual runtime logs, zero unresolved critical release blockers",PLANNED
+12D,12,Release candidate and manuscripts,12C,"Actual runtime logs, zero unresolved critical release blockers",PLANNED
+12E,12,Local validation and release,10C;12B;12C;12D,"Actual runtime logs, zero unresolved critical release blockers",PLANNED

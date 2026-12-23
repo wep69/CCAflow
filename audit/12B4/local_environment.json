@@ -1,0 +1,16 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runtime_R": "NOT_RUN",
+  "tools": {
+    "R": null,
+    "Rscript": null,
+    "pandoc": "/usr/bin/pandoc",
+    "make": "/usr/bin/make",
+    "g++": "/usr/bin/g++",
+    "xelatex": "/usr/bin/xelatex",
+    "python": "/opt/pyvenv/bin/python"
+  },
+  "python_metadata_probe": "PASS",
+  "zoo_smoke": "NOT_RUN",
+  "stan_compile": "NOT_RUN"
+}

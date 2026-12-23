@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"Backlog distinguishes scope, blockers and future features.",12B.1,2026-12-06
+G02,Literature and gap analysis,PARTIAL,"28 bibliography keys, 24 cited in new vignettes; external metadata and novelty review pending.",12B.1,2026-12-06
+G03,Mathematics and statistics,PARTIAL,F02-F04 source corrections; F05/F06/F17 remain partial.,12B.1,2026-12-06
+G04,Architecture/API compatibility,PARTIAL,166 exports and 34 S3 definitions; registry stale; runtime not established.,12B.1,2026-12-06
+G05,Implementation,PARTIAL,"Shared ledger, alignment and suppression implemented; runtime unverified.",12B.1,2026-12-06
+G06,Independent mathematical validation,PARTIAL,"Independent Python checks of sampling and thresholds, archived coverage verification.",12B.1,2026-12-06
+G07,Unit and regression tests,BLOCKED,New regression tests authored; R not present.,12B.1,2026-12-06
+G08,Simulation and benchmarks,PARTIAL,Pilot results preserved; package-wide calibration absent.,12B.1,2026-12-06
+G09,Scientific visualization,PARTIAL,Plot/report code respects validity thresholds; rendering pending.,12B.1,2026-12-06
+G10,Contrasting examples and applications,PARTIAL,166 exports with >=3 call occurrences; contrast not certified.,12B.1,2026-12-06
+G11,Manual and vignettes,PARTIAL,Rd usage updated; previous rendered portal remains historical.,12B.1,2026-12-06
+G12,References/dependencies/compatibility,PARTIAL,29 namespace-qualified packages declared; inventory and citation require reconciliation.,12B.1,2026-12-06
+G13,Reproducibility/runtime,BLOCKED,R and Rscript unavailable; no R CMD build/check.,12B.1,2026-12-06
+G14,Scientific audit and release,BLOCKED,"Release blocked: runtime, calibration, scope and other findings remain open.",12B.1,2026-12-06

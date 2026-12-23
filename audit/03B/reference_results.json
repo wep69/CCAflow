@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "weighted_means": true,
+    "weights_normalized_per_group": true,
+    "weighted_projection_identity": true,
+    "balanced_adjusted_equals_observed": true,
+    "unbalanced_standardization": true,
+    "alias_detectable": true,
+    "positive_residual_df": true
+  },
+  "balanced_residual_df": 32,
+  "unbalanced_adjusted_means_x": [
+    [
+      4.672354775448312,
+      -1.0846098798289172
+    ],
+    [
+      6.6226767399429765,
+      0.44852833984819407
+    ],
+    [
+      8.410105609734387,
+      -0.011978732340977214
+    ],
+    [
+      10.883909401855826,
+      1.0154208625015744
+    ],
+    [
+      12.877554361373798,
+      2.889631686016614
+    ]
+  ],
+  "scope": "independent NumPy reference, not R execution"
+}

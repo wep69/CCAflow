@@ -1,0 +1,41 @@
+number,title,file,source,bytes,embedded_svg,warnings,R_execution
+1,CCAflow: From foundations to advanced scientific workflows,01-foundations-to-advanced-tutorial.html,01-foundations-to-advanced-tutorial.Rmd,80688,True,,NOT_RUN
+2,Getting started with paired data,02-getting-started.html,02-getting-started.Rmd,16771,True,,NOT_RUN
+3,Mathematical foundations of CCA,03-mathematical-foundations.html,03-mathematical-foundations.Rmd,22480,True,,NOT_RUN
+4,"Data diagnostics, pairing and preprocessing",04-data-diagnostics.html,04-data-diagnostics.Rmd,17709,True,,NOT_RUN
+5,Classical canonical correlation,05-classical-cca.html,05-classical-cca.Rmd,16937,True,,NOT_RUN
+6,Weights and structural coefficients,06-weights-structure.html,06-weights-structure.Rmd,18412,True,,NOT_RUN
+7,"Cross-loadings, communalities and redundancy",07-cross-redundancy.html,07-cross-redundancy.Rmd,18491,True,,NOT_RUN
+8,Dimension selection and classical inference,08-dimension-inference.html,08-dimension-inference.Rmd,18217,True,,NOT_RUN
+9,Sequential permutation inference,09-permutation.html,09-permutation.Rmd,18444,True,,NOT_RUN
+10,Ridge and shrinkage CCA,10-ridge-shrinkage.html,10-ridge-shrinkage.Rmd,18018,True,,NOT_RUN
+11,Sparse canonical directions,11-sparse-cca.html,11-sparse-cca.Rmd,17239,True,,NOT_RUN
+12,Group-structured sparse CCA,12-group-sparse.html,12-group-sparse.Rmd,16745,True,,NOT_RUN
+13,Resistant canonical association,13-resistant-cca.html,13-resistant-cca.Rmd,16664,True,,NOT_RUN
+14,Rank and copula transformations,14-rank-copula.html,14-rank-copula.Rmd,16975,True,,NOT_RUN
+15,Kernel and nonlinear canonical association,15-kernel-cca.html,15-kernel-cca.Rmd,17938,True,,NOT_RUN
+16,Probabilistic and Bayesian CCA,16-probabilistic-bayesian.html,16-probabilistic-bayesian.Rmd,17748,True,,NOT_RUN
+17,Deep CCA and external encoders,17-deep-cca.html,17-deep-cca.Rmd,17888,True,,NOT_RUN
+18,Functional CCA for seasonal curves,18-functional-cca.html,18-functional-cca.Rmd,16599,True,,NOT_RUN
+19,Dynamic CCA and lagged association,19-dynamic-cca.html,19-dynamic-cca.Rmd,17183,True,,NOT_RUN
+20,Mixed and ordinal blocks,20-mixed-data.html,20-mixed-data.Rmd,16681,True,,NOT_RUN
+21,Multiblock canonical association,21-multiblock.html,21-multiblock.Rmd,18158,True,,NOT_RUN
+22,Tensor and multiway representations,22-tensor.html,22-tensor.Rmd,16091,True,,NOT_RUN
+23,Partial canonical correlation,23-partial-cca.html,23-partial-cca.Rmd,17991,True,,NOT_RUN
+24,CCA and experimental designs,24-experimental-design.html,24-experimental-design.Rmd,17621,True,,NOT_RUN
+25,Treatment means and supplementary replicates,25-means-replicates.html,25-means-replicates.Rmd,17421,True,,NOT_RUN
+26,Adjusted means and mixed models,26-adjusted-means.html,26-adjusted-means.Rmd,17420,True,,NOT_RUN
+27,Multilevel and experimental-effect CCA,27-multilevel.html,27-multilevel.Rmd,17463,True,,NOT_RUN
+28,Variable importance across dimensions,28-variable-importance.html,28-variable-importance.Rmd,17780,True,,NOT_RUN
+29,Selection criteria and threshold sensitivity,29-threshold-selection.html,29-threshold-selection.Rmd,17304,True,,NOT_RUN
+30,Individual and consensus ranking,30-ranking-consensus.html,30-ranking-consensus.Rmd,16637,True,,NOT_RUN
+31,Design-aware bootstrap plans,31-bootstrap.html,31-bootstrap.Rmd,17455,True,,NOT_RUN
+32,Axis alignment and subspace stability,32-alignment-subspace.html,32-alignment-subspace.Rmd,17621,True,,NOT_RUN
+33,Bootstrap importance and rank stability,33-bootstrap-selection.html,33-bootstrap-selection.Rmd,18957,True,,NOT_RUN
+34,Clustering and partition stability,34-clustering.html,34-clustering.Rmd,16745,True,,NOT_RUN
+35,Scientific two-dimensional displays,35-visualization-2d.html,35-visualization-2d.Rmd,17004,True,,NOT_RUN
+36,Interactive three-dimensional displays and uncertainty,36-visualization-3d.html,36-visualization-3d.Rmd,18523,True,,NOT_RUN
+37,Cross-validation and tuning,37-cross-validation.html,37-cross-validation.Rmd,16425,True,,NOT_RUN
+38,Agricultural and environmental applications,38-agriculture-environment.html,38-agriculture-environment.Rmd,16678,True,,NOT_RUN
+39,"Simulation, calibration and sample size",39-simulation-sample-size.html,39-simulation-sample-size.Rmd,18828,True,,NOT_RUN
+40,Reproducible reporting and publication,40-publication-reporting.html,40-publication-reporting.Rmd,17486,True,,NOT_RUN

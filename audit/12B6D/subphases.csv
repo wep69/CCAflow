@@ -1,0 +1,12 @@
+subphase,state,scope
+12B.1,SOURCE_CORRECTED_RUNTIME_PENDING,Inference and resampling
+12B.2,SOURCE_CORRECTED_RUNTIME_PENDING,Weights and coordinate spaces
+12B.3,SOURCE_CORRECTED_RUNTIME_PENDING,Capability registry reconciliation
+12B.4,SOURCE_CORRECTED_RUNTIME_PENDING,"R, Python, Stan and external engines"
+12B.5,SOURCE_CORRECTED_RUNTIME_PENDING,"Metadata, documentation and reproducibility"
+12B.6A,SOURCE_CORRECTED_RUNTIME_PENDING,"Integration and stale version, bootstrap examples/tests, unreachable refit, README"
+12B.6B,PARTIAL_SOURCE_POLICY_RUNTIME_PENDING,Exploratory interval policy and independent Gaussian sensitivity experiment; nominal population-root coverage not established
+12B.6C,PARTIAL_CURATED_SOURCE_RUNTIME_PENDING,"498 selected contexts, targeted source corrections and topic-isolated runner; runtime and remaining semantic certification pending"
+12B.6D,PARTIAL_SOURCE_EXPANDED_RUNTIME_PENDING,40 expanded English sources and source-only HTML reading edition; R validation and consolidated PDF pending
+12B.6E,PLANNED,Bibliography and documentation alignment
+12B.6F,PLANNED,Consolidated audit and freeze

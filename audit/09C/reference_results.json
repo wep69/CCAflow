@@ -1,0 +1,20 @@
+{
+  "phase": "09C",
+  "scope": "Independent numerical reference; R implementation not executed",
+  "checks": {
+    "kernel_training_projection": true,
+    "kernel_centered": true,
+    "kernel_psd": true,
+    "encoder_orientation": true,
+    "negative_signed_correlation": true,
+    "latent_rotation_covariance": true,
+    "latent_rotation_marginal": true,
+    "posterior_root_not_mean_root": true
+  },
+  "passed": 8,
+  "total": 8,
+  "details": {
+    "root_of_mean_covariance": 0.3794733192202055,
+    "mean_of_roots": 0.35
+  }
+}

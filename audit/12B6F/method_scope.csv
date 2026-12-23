@@ -1,0 +1,30 @@
+method,entrypoint,engine,dependency,descriptive,exploratory,external,inference,blocked,not_applicable,runtime,release_status
+classic,cca_classic,internal whitened SVD,none,12,6,4,4,0,4,NOT_RUN,NOT_CERTIFIED
+ridge,cca_ridge,internal ridge SVD,none,12,6,4,2,1,5,NOT_RUN,NOT_CERTIFIED
+shrinkage,cca_shrinkage,internal or corpcor,corpcor (optional engine),12,6,4,2,1,5,NOT_RUN,NOT_CERTIFIED
+sparse,cca_sparse,internal deflation or PMA,PMA (optional engine),10,0,0,0,8,12,NOT_RUN,NOT_CERTIFIED
+elastic,cca_elastic,alternating elastic-net regressions,none,10,0,0,0,8,12,NOT_RUN,NOT_CERTIFIED
+group_sparse,cca_group_sparse,internal group approximation,none,10,0,0,0,8,12,NOT_RUN,NOT_CERTIFIED
+robust,cca_robust,winsor or covariance engine,robustbase/MASS (optional engines),10,0,0,0,7,13,NOT_RUN,NOT_CERTIFIED
+mcd,cca_mcd,MCD wrapper,robustbase or MASS,10,0,0,0,7,13,NOT_RUN,NOT_CERTIFIED
+robust_sparse,cca_robust_sparse,resistant scatter plus sparse,robustbase/MASS (optional engines),10,0,0,0,8,12,NOT_RUN,NOT_CERTIFIED
+rank,cca_rank,empirical rank + classical,none,8,0,0,0,9,13,NOT_RUN,NOT_CERTIFIED
+copula,cca_copula,normal scores + classical,none,8,0,0,0,9,13,NOT_RUN,NOT_CERTIFIED
+kernel,cca_kernel,kernel PCA + ridge,none,8,0,0,0,9,13,NOT_RUN,NOT_CERTIFIED
+robust_kernel,cca_robust_kernel,robust preprocessing + kernel PCA + ridge,none,8,0,0,0,9,13,NOT_RUN,NOT_CERTIFIED
+probabilistic,cca_probabilistic,internal EM,none,10,0,0,0,7,13,NOT_RUN,NOT_CERTIFIED
+bayes,cca_bayes,Stan posterior model,rstan,10,0,0,0,8,12,NOT_RUN,NOT_CERTIFIED
+deep,cca_deep,user model / callbacks,reticulate (Python route),8,0,0,0,9,13,NOT_RUN,NOT_CERTIFIED
+zoo,cca_zoo,CCA-Zoo adapter,reticulate + Python cca-zoo,8,0,0,0,9,13,NOT_RUN,NOT_CERTIFIED
+mixed,cca_mixed,mixedCCA adapter,mixedCCA,7,0,0,0,14,9,NOT_RUN,NOT_CERTIFIED
+functional,cca_functional,base estimator,depends on base estimator,9,0,0,0,12,9,NOT_RUN,NOT_CERTIFIED
+dynamic,cca_dynamic,base estimator,depends on base estimator,9,0,0,0,12,9,NOT_RUN,NOT_CERTIFIED
+repeated,cca_repeated,base estimator,depends on base estimator,9,0,0,0,12,9,NOT_RUN,NOT_CERTIFIED
+multiway,cca_multiway,base estimator,depends on base estimator,9,0,0,0,12,9,NOT_RUN,NOT_CERTIFIED
+gcca,cca_gcca,RGCCA adapter,RGCCA,1,0,0,0,1,28,NOT_RUN,NOT_CERTIFIED
+rgcca,cca_rgcca,RGCCA adapter,RGCCA,1,0,0,0,1,28,NOT_RUN,NOT_CERTIFIED
+sgcca,cca_sgcca,RGCCA adapter,RGCCA,1,0,0,0,2,27,NOT_RUN,NOT_CERTIFIED
+tgcca,cca_tgcca,RGCCA adapter,RGCCA (TGCCA-capable version),1,0,0,0,1,28,NOT_RUN,NOT_CERTIFIED
+kernel_mcca,cca_kernel_gcca,multiCCA adapter,multiCCA,0,0,0,0,2,28,NOT_RUN,NOT_CERTIFIED
+functional_mcca,cca_kernel_gcca,multiCCA adapter,multiCCA,0,0,0,0,2,28,NOT_RUN,NOT_CERTIFIED
+maxvar,cca_maxvar,internal MAXVAR SVD,none,1,0,0,0,0,29,NOT_RUN,NOT_CERTIFIED

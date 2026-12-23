@@ -1,31 +1,5 @@
-## Test environments
+# Validation candidate 0.9.3.9018: not submitted to CRAN
 
-- local: Windows 11 x64, R 4.6.0 (ucrt), Rtools45
-- win-builder: R-release (R 4.6.1, Windows Server 2022)
-- win-builder: R-devel (r90407 ucrt, Windows Server 2022)
-- mac-builder: r-release-macosx-arm64 (Apple M1, macOS Tahoe 26.6, R 4.6.1 Patched, clang 17)
+Local validation was executed on Windows 11 x64 with R 4.6.2 (2026-10-29 ucrt), Rtools45 and an isolated library. The evidence is archived in the external 12E validation report: testthat, numerical parity, optional-engine and Python/Stan probes, curated examples and case studies, vignette parsing, `R CMD build`/`R CMD check` (core and full `--as-cran` protocol) and win-builder submission.
 
-## R CMD check results
-
-- local `R CMD check --as-cran`: 0 ERRORs | 0 WARNINGs | 2 NOTEs
-- win-builder R-release: 0 ERRORs | 0 WARNINGs | 2 NOTEs
-- win-builder R-devel: 0 ERRORs | 0 WARNINGs | 2 NOTEs
-- mac-builder macOS arm64: Status OK (0 errors, 0 warnings, 0 notes)
-
-## Notes
-
-1. New submission. The incoming-feasibility check also flags "multiview",
-   "multiblock" and "multiway" as possibly misspelled words; these are
-   deliberate, standard terms of the multivariate-analysis literature and are
-   used consistently throughout the package documentation.
-2. Example timings: the `advanced-methods` help page exceeds the 5 s example
-   budget because its Bayesian examples compile the bundled Stan model on
-   first use (subsequent calls reuse the compiled model), and the
-   `S3-methods` page exercises several multiblock adapters with small
-   resampling counts. All heavy examples are wrapped in
-   `requireNamespace()` guards and are skipped cleanly when the
-   corresponding optional engines are unavailable.
-
-## Downstream dependencies
-
-None. This is a new submission.
+The core `R CMD check --no-manual --ignore-vignettes` on the candidate returned `Status: OK` (0 ERRORs, 0 WARNINGs, 0 NOTEs). Full `--as-cran` and win-builder results are recorded in that external report; this file does not claim CRAN acceptance. No CRAN submission has been made. Scientific release remains blocked pending F06 (coverage), F15 (per-engine certification) and explicit scope approval. Historical reports are preserved in `audit/12B5/historical-cran-comments.md` and `audit/12B6F/`.

@@ -1,0 +1,9 @@
+{
+  "eigenvalue_parity": true,
+  "orthonormal_consensus": true,
+  "loss_identity": true,
+  "normal_equations": true,
+  "objective_bound": true,
+  "block_permutation_invariance": true,
+  "cross_correlations_shape": true
+}

@@ -1,0 +1,23 @@
+{
+  "phase": "04E",
+  "scope": "Independent Python mathematical fixtures, not R execution",
+  "checks": {
+    "normalized_block_share": true,
+    "group_partition_additivity": true,
+    "group_sum_commutes_with_weighting": true,
+    "partial_mapping_coverage": true,
+    "group_mean_distinct_from_share_sum": true,
+    "reordering_members_preserves_summary": true
+  },
+  "values": {
+    "shares": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "group_1_share": 0.8,
+    "group_2_share": 0.2
+  },
+  "passed": 6,
+  "total": 6
+}

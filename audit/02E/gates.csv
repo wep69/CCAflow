@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"60-node roadmap, scoped estimands and release criteria; validation not complete",02E,2026-12-05
+G02,Literature and gap analysis,PARTIAL,Targeted literature review and 18 requirements complete; systematic novelty and specialist reviews pending,02E,2026-12-05
+G03,Mathematics and statistics,PARTIAL,Core metric/rank and shrinkage distinction; advanced estimators and inference pending,02E,2026-12-05
+G04,Architecture/API compatibility,PARTIAL,Additive compatibility and refit architecture; runtime validation pending,02E,2026-12-05
+G05,Implementation,PARTIAL,Core infrastructure implemented in source; downstream methods pending,02E,2026-12-05
+G06,Independent mathematical validation,PARTIAL,"Independent NumPy metric references, not R parity",02E,2026-12-05
+G07,Unit and regression tests,PARTIAL,Failure ledger and strict tuning policy; R regression suite pending,02E,2026-12-05
+G08,Simulation and benchmarks,PENDING,10,02E,2026-12-05
+G09,Scientific visualization,PARTIAL,2D/3D and uncertainty geometry contracts; implementation pending,02E,2026-12-05
+G10,Contrasting examples and applications,PENDING,10/11,02E,2026-12-05
+G11,Manual and vignettes,PARTIAL,New English Rd documentation and contrasting examples; full vignettes pending,02E,2026-12-05
+G12,References/dependencies/compatibility,PARTIAL,Method-level dependencies recorded from code; external engine compatibility and installed versions pending,02E,2026-12-05
+G13,Reproducibility/runtime,BLOCKED_RUNTIME,R and Rscript unavailable; source manifest verified separately,02E,2026-12-05
+G14,Scientific audit and release,PENDING,12; not release certified,02E,2026-12-05

@@ -1,0 +1,20 @@
+id,priority,source,finding,evidence,target_phase
+M01,high,R/core.R:cca_classic; R/000-utils.R:.cca_cov_solution,Full-rank centered classical identities supported; rank and noncentered objective need guards,N01-N08;N18,02C;06C
+M02,high,R/core.R:cca_ridge; R/000-utils.R:.cca_make_fit,Objective singular values differ from Pearson score association,N09-N12,02C
+M03,critical,R/core.R:cca_shrinkage; R/000-utils.R:.cca_cov_solution,Marginal-only shrinkage may yield objective above one; clipping masks it,N15,02C;09A
+M04,critical,R/sparse-robust.R:.cca_sparse_internal; cca_elastic,Scalar L2 cancels under normalization except numerical cutoff,N16,09A
+M05,high,R/sparse-robust.R:.cca_sparse_internal; R/000-utils.R:.cca_make_fit,Residual deflation weights applied to original blocks for later components; projection contract unresolved,N23-N24,09A
+M06,high,R/sparse-robust.R:cca_robust_sparse,Resistant scaling alone does not bound raw cross-products,static,09B
+M07,critical,R/000-utils.R:.cca_interpretation; R/kernel.R:cca_kernel,Nonorthogonal scores: squared-loading sums can exceed one and classical redundancy identity can fail,N12-N14,04B
+M08,critical,R/inference-diagnostics.R:cca_infer,Truncated roots with full degrees of freedom; rank/centering eligibility missing,N17-N18,06C
+M09,critical,R/inference-diagnostics.R:cca_permutation,Later-root null and multiplicity need validated algorithm; all failed draws yield p=1,N22;Winkler2020PermCCA,06C
+M10,high,R/inference-diagnostics.R:cca_permutation_time,Invalid shift bounds and singleton numeric sample semantics,static,06A;06C
+M11,critical,R/inference-diagnostics.R:.cca_match_components,Greedy matching can be suboptimal; tied-root directions not identifiable,N19-N20,06B
+M12,high,R/inference-diagnostics.R:cca_bootstrap; cca_bootstrap_grouped,Missing-component and failure ledger absent; grouped outputs incomplete,static,06A;06D
+M13,high,R/000-utils.R:.cca_empirical_map_fit; .cca_empirical_map_apply,Training and prediction rank map differ,N21,02D;09B
+M14,high,R/000-utils.R:.cca_has_orig_weights; R/kernel.R:cca_kernel,Dimension equality alone does not identify original variable weights,static,02D;04A
+M15,high,R/extended.R:cca_probabilistic; cca_bayes,Model versus observed roots; EM and posterior diagnostics need separate contract,static,09C
+M16,high,R/extended.R:cca_functional; cca_dynamic; cca_repeated; cca_multiway; R/000-utils.R:.cca_refit_like,Transformed representation refit is not complete pipeline refit; dependence restrictions,static,02D;03E;09D
+M17,medium,R/validation.R:cca_validate; cca_validate_grouped; cca_validate_time,Skipped failed splits must be counted; assessment size and preprocessing eligibility,static,02E;10D
+M18,high,R/extended.R:cca_gcca; cca_rgcca; cca_sgcca; cca_tgcca; cca_kernel_gcca; cca_mixed; cca_deep; cca_zoo,External objective/projection/version parity not verified; restrict capabilities until tests,static limited,01D;09C-09E
+M19,high,R/inference-diagnostics.R:cca_audit; cca_diagnose,Positive eigenvalue ratio can hide rank deficiency; distances require appropriate calibration,static,02B;09B

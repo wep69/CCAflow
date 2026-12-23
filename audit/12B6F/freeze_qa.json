@@ -1,0 +1,106 @@
+{
+  "checks": {
+    "parent_manifest_valid": true,
+    "no_parent_files_removed": true,
+    "only_authorized_existing_changes": true,
+    "R_Rd_tests_and_Rmd_byte_identical": true,
+    "namespace_identical": true,
+    "registry_checks_14": true,
+    "scope_preserves_all_fields": true,
+    "29_methods_no_certification": true,
+    "498_cases_three_per_export": true,
+    "498_exact_manual_locators": true,
+    "498_single_instrumentation": true,
+    "49_topic_hashes_match": true,
+    "117_vignette_case_crosswalk": true,
+    "all_examples_not_run": true,
+    "40_rendered_chapters_unchanged": true,
+    "46_vignette_sources": true,
+    "4_PDFs_unchanged": true,
+    "bibliographies_identical": true,
+    "21_findings_retained": true,
+    "19_partial_backlog_retained": true,
+    "14_gates_unchanged_status": true,
+    "60_roadmap_no_promotion": true,
+    "12_validation_tasks_not_run": true,
+    "current_version_consistent": true,
+    "release_blockers_retained": true
+  },
+  "passed": 25,
+  "total": 25,
+  "registry": {
+    "checks": {
+      "rectangular_unique_registry": true,
+      "old_pairs_preserved": true,
+      "dispatcher_matches_source": true,
+      "all_method_entrypoints_exported_and_defined": true,
+      "all_procedure_entrypoints_exported": true,
+      "runtime_never_promoted": true,
+      "maxvar_scoped": true,
+      "conditional_inference_restricted": true,
+      "bootstrap_exploratory": true,
+      "nonlinear_original_weights_blocked": true,
+      "structured_refits_blocked": true,
+      "no_stale_planned_rows": true,
+      "policy_context_consistent": true,
+      "gates_and_roadmap": true
+    },
+    "passed": 14,
+    "total": 14,
+    "methods": 29,
+    "procedures": 30,
+    "rows": 870,
+    "policy_counts": {
+      "CONDITIONAL": 250,
+      "NOT_APPLICABLE": 432,
+      "BLOCKED": 188
+    },
+    "source_counts": {
+      "EXPOSED": 224,
+      "LIMITED": 159,
+      "NOT_APPLICABLE": 432,
+      "REJECTED": 55
+    },
+    "old_pairs_retained": 672,
+    "runtime": "NOT_RUN"
+  },
+  "changed_existing_files": [
+    "DESCRIPTION",
+    "LOCAL_VALIDATION.md",
+    "NEWS.md",
+    "README.md",
+    "cran-comments.md",
+    "inst/documentation/RELEASE_STATUS.md",
+    "inst/documentation/portal/index.html",
+    "inst/environment/README.md"
+  ],
+  "parent_manifest_entries": 1404,
+  "findings_by_state": {
+    "OPEN": 3,
+    "SOURCE_CORRECTED_RUNTIME_PENDING": 11,
+    "PARTIAL": 6,
+    "SOURCE_CORRECTED_STATIC_VERIFIED": 1
+  },
+  "scope_by_class": {
+    "SOURCE_CONDITIONAL_DESCRIPTIVE": 212,
+    "SOURCE_CONDITIONAL_INFERENCE": 8,
+    "EXPERIMENTAL_EXPLORATORY": 18,
+    "NOT_APPLICABLE": 432,
+    "SOURCE_CONDITIONAL_EXTERNAL": 12,
+    "BLOCKED": 188
+  },
+  "gates_by_status": {
+    "PARTIAL": 11,
+    "BLOCKED": 3
+  },
+  "roadmap_by_state": {
+    "DELIVERED_STATIC_RUNTIME_PENDING": 36,
+    "PARTIAL_SOURCE_RUNTIME_PENDING": 18,
+    "PARTIAL": 3,
+    "PLANNED": 3
+  },
+  "R_available": false,
+  "Rscript_available": false,
+  "runtime": "NOT_RUN",
+  "scope": "source and provenance audit; not statistical or R certification"
+}

@@ -1,0 +1,41 @@
+number,title,svg,vignette,kind,guardrail
+1,CCAflow: From foundations to advanced scientific workflows,01-foundations-to-advanced-tutorial.svg,01-foundations-to-advanced-tutorial.Rmd,conceptual,Keep descriptive association separate from inference and prediction.
+2,Getting started with paired data,02-getting-started.svg,02-getting-started.Rmd,conceptual,Matching row counts alone do not establish pairing.
+3,Mathematical foundations of CCA,03-mathematical-foundations.svg,03-mathematical-foundations.Rmd,conceptual,Rank-deficient covariance requires estimable directions.
+4,"Data diagnostics, pairing and preprocessing",04-data-diagnostics.svg,04-data-diagnostics.Rmd,conceptual,Never estimate preprocessing on validation observations.
+5,Classical canonical correlation,05-classical-cca.svg,05-classical-cca.Rmd,conceptual,Wilks inference needs full roots and appropriate assumptions.
+6,Weights and structural coefficients,06-weights-structure.svg,06-weights-structure.Rmd,conceptual,A coefficient and a loading are different quantities.
+7,"Cross-loadings, communalities and redundancy",07-cross-redundancy.svg,07-cross-redundancy.Rmd,conceptual,Nonorthogonal scores invalidate naive sums of squared loadings.
+8,Dimension selection and classical inference,08-dimension-inference.svg,08-dimension-inference.Rmd,conceptual,Truncated roots do not justify the full Wilks statistic.
+9,Sequential permutation inference,09-permutation.svg,09-permutation.Rmd,conceptual,Do not reuse iid permutations for dependent or residualized data.
+10,Ridge and shrinkage CCA,10-ridge-shrinkage.svg,10-ridge-shrinkage.Rmd,conceptual,The regularized objective is not the observed score correlation.
+11,Sparse canonical directions,11-sparse-cca.svg,11-sparse-cca.Rmd,conceptual,Support of a deflated direction may differ from effective support.
+12,Group-structured sparse CCA,12-group-sparse.svg,12-group-sparse.Rmd,conceptual,A selected group is not proof of causal relevance.
+13,Resistant canonical association,13-resistant-cca.svg,13-resistant-cca.Rmd,conceptual,Resistance does not eliminate all influence from contamination.
+14,Rank and copula transformations,14-rank-copula.svg,14-rank-copula.Rmd,conceptual,Original-scale linear coefficients may not be meaningful.
+15,Kernel and nonlinear canonical association,15-kernel-cca.svg,15-kernel-cca.Rmd,conceptual,Feature-space weights are not original-variable coefficients.
+16,Probabilistic and Bayesian CCA,16-probabilistic-bayesian.svg,16-probabilistic-bayesian.Rmd,conceptual,Posterior axes can be rotationally unidentified.
+17,Deep CCA and external encoders,17-deep-cca.svg,17-deep-cca.Rmd,conceptual,Encoder validation requires external data and engine checks.
+18,Functional CCA for seasonal curves,18-functional-cca.svg,18-functional-cca.Rmd,conceptual,Irregular grids require a separate supported transformation.
+19,Dynamic CCA and lagged association,19-dynamic-cca.svg,19-dynamic-cca.Rmd,conceptual,Lagged association does not establish causality.
+20,Mixed and ordinal blocks,20-mixed-data.svg,20-mixed-data.Rmd,conceptual,Latent roots need not equal observed score correlations.
+21,Multiblock canonical association,21-multiblock.svg,21-multiblock.Rmd,conceptual,MAXVAR objective differs from pairwise canonical roots.
+22,Tensor and multiway representations,22-tensor.svg,22-tensor.Rmd,conceptual,Flattening is not equivalent to a tensor-constrained estimator.
+23,Partial canonical correlation,23-partial-cca.svg,23-partial-cca.Rmd,conceptual,Linear residual association is not causal identification.
+24,CCA and experimental designs,24-experimental-design.svg,24-experimental-design.Rmd,conceptual,Rows are not automatically independent experimental units.
+25,Treatment means and supplementary replicates,25-means-replicates.svg,25-means-replicates.Rmd,conceptual,Replicates do not independently define clusters of means.
+26,Adjusted means and mixed models,26-adjusted-means.svg,26-adjusted-means.Rmd,conceptual,Joint uncertainty and complex covariance remain pending.
+27,Multilevel and experimental-effect CCA,27-multilevel.svg,27-multilevel.Rmd,conceptual,Sequential effects depend on order in unbalanced designs.
+28,Variable importance across dimensions,28-variable-importance.svg,28-variable-importance.Rmd,conceptual,Weighted squared loads are not a variance decomposition.
+29,Selection criteria and threshold sensitivity,29-threshold-selection.svg,29-threshold-selection.Rmd,conceptual,Threshold persistence is not bootstrap selection probability.
+30,Individual and consensus ranking,30-ranking-consensus.svg,30-ranking-consensus.Rmd,conceptual,Ties and missing criteria must remain explicit.
+31,Design-aware bootstrap plans,31-bootstrap.svg,31-bootstrap.Rmd,conceptual,Transformed rows cannot replace the original design bootstrap.
+32,Axis alignment and subspace stability,32-alignment-subspace.svg,32-alignment-subspace.Rmd,conceptual,Close roots can make individual axes unstable.
+33,Bootstrap importance and rank stability,33-bootstrap-selection.svg,33-bootstrap-selection.Rmd,conceptual,Failure bounds are not confidence intervals.
+34,Clustering and partition stability,34-clustering.svg,34-clustering.Rmd,conceptual,Noise exclusion can inflate internal indices.
+35,Scientific two-dimensional displays,35-visualization-2d.svg,35-visualization-2d.Rmd,conceptual,Unit circle requires orthogonal score axes.
+36,Interactive three-dimensional displays and uncertainty,36-visualization-3d.svg,36-visualization-3d.Rmd,conceptual,Do not fabricate a missing axis or claim nominal coverage.
+37,Cross-validation and tuning,37-cross-validation.svg,37-cross-validation.Rmd,conceptual,Incomplete fold sets must not win tuning comparisons.
+38,Agricultural and environmental applications,38-agriculture-environment.svg,38-agriculture-environment.Rmd,conceptual,Synthetic examples do not establish field effectiveness.
+39,"Simulation, calibration and sample size",39-simulation-sample-size.svg,39-simulation-sample-size.Rmd,conceptual,Percentile intervals can fail at null or repeated roots.
+40,Reproducible reporting and publication,40-publication-reporting.svg,40-publication-reporting.Rmd,conceptual,Unexecuted code is not an empirical result.

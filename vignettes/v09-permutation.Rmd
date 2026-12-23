@@ -1,0 +1,75 @@
+---
+title: "Sequential permutation inference"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Sequential permutation inference}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Sequential permutation inference.](figures/infographics/09-permutation.svg)
+
+## Scientific question
+
+How can a rank null be tested while accounting for preceding dimensions?
+
+## Statistical approach
+
+In the implemented iid classical case, retain the complementary directions, permute under the exchangeability assumption, and recompute sequential Roy or Wilks statistics. Use closed adjusted p-values and retain failed permutations in the ledger.
+
+The methodological background for this topic includes [@Winkler2020PermCCA; @Winkler2015Blocks; @PhipsonSmyth2010]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("sparse",n=100,seed=9)
+f <- cca_classic(d$X,d$Y)
+p <- cca_permutation_sequential(f,B=99,seed=9,statistic="wilks",exchangeable=TRUE)
+p$p_closed
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Do not apply iid permutations to autocorrelated, clustered, covariate-adjusted or mixed-model residual data without a valid scheme. A small B illustrates mechanics only.
+
+## Exercise and review
+
+Increase B and inspect the smallest possible Monte Carlo p-value. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+A permutation test constructs a reference distribution under an invariance assumption, not merely under a desire for distribution-free analysis. In the supported full-rank centered classical case, the sequential routine uses complete score bases and tests remaining dimensions with a chosen statistic. A Monte Carlo upper-tail p-value with $B$ valid random permutations is $(1+\#\{T_b\geq T_{obs}\})/(B+1)$. The cumulative maximum of the raw sequential p-values implements the recorded closure; the historical `p_maxT` field is an alias, not a maxT adjustment.
+
+## Decision framework and interpretation
+
+Under the independent Gaussian generator, rows are iid and the teaching example is appropriate for inspecting the sequential reference. A cluster, station, repeated plant or residualized design does not automatically satisfy the same invariance. Declare exchangeability only after identifying the unit and null hypothesis. A time-shift test needs its own cyclic-invariance argument. Inspect the ledger; do not convert invalid permutations to zeros or use diagnostic distributions as p-values.
+
+## Worked reasoning exercise
+
+With 99 valid permutations and no exceedance the minimum p-value is 0.01, not zero. If raw sequential p-values are 0.02, 0.12 and 0.03, the closed values are 0.02, 0.12 and 0.12. This arithmetic demonstrates closure; it is not a guarantee of error control in a design whose invariance assumption is false.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_permutation_sequential-01` | Roy sequential test on strong iid signal | `inference-06c.Rd:35` | NORMAL_TOPIC |
+| `cca_permutation_sequential-02` | Wilks sequential joint test | `inference-06c.Rd:37` | NORMAL_TOPIC |
+| `cca_permutation_sequential-03` | Roy test under iid global null | `inference-06c.Rd:44` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/09.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

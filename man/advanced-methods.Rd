@@ -2,7 +2,7 @@
 \alias{cca_probabilistic}\alias{cca_bayes}\alias{cca_deep}\alias{cca_zoo}\alias{cca_mixed}
 \alias{cca_functional}\alias{cca_dynamic}\alias{cca_repeated}\alias{cca_multiway}
 \title{Latent, mixed, functional, temporal and deep canonical association methods}
-\description{Advanced canonical association methods and adapters for data structures beyond ordinary two-block Gaussian CCA.}
+\description{Model-covariance roots and observed score correlations are distinct. Bayesian draws summarize ordered covariance roots, not identified latent axes. Encoder adapters require finite paired scores of requested dimensionality and preserve fitted signs during projection. Advanced canonical association methods and adapters for data structures beyond ordinary two-block Gaussian CCA.}
 \usage{
 cca_probabilistic(X, Y, ncomp = 2, center = TRUE, scale = TRUE,
   na_action = c("fail", "complete"), max_iter = 500, tol = 1e-6,
@@ -21,8 +21,8 @@ cca_zoo(X, Y, model = "CCA",
 cca_mixed(X, Y, type_x = "continuous", type_y = "continuous",
   BICtype = 1, nlamseq = 20, lam.eps = 0.01, ...)
 cca_functional(X, Y,
-  time_x = seq_len(ncol(as.matrix(if (is.list(X)) X[[1]] else X))),
-  time_y = seq_len(ncol(as.matrix(if (is.list(Y)) Y[[1]] else Y))),
+  time_x = seq_len(ncol(as.matrix(if (is.list(X) && !is.data.frame(X)) X[[1]] else X))),
+  time_y = seq_len(ncol(as.matrix(if (is.list(Y) && !is.data.frame(Y)) Y[[1]] else Y))),
   basis_df_x = 6, basis_df_y = 6, degree = 3,
   method = c("ridge", "classic"), ncomp = 2,
   lambda_x = 0.1, lambda_y = 0.1)
@@ -36,7 +36,7 @@ cca_multiway(X, Y, method = "ridge", ncomp = 2, ...)
 \item{ncomp}{Number of latent/canonical dimensions.}
 \item{center,scale,na_action}{Preprocessing controls shared with the core estimators.}
 \item{model}{For \code{cca_deep()}, a configured deep CCA model; for \code{cca_zoo()}, the CCA-Zoo estimator class name.}
-\item{module,model_args,python}{CCA-Zoo Python namespace, estimator-constructor arguments, and optional Python executable path.}
+\item{module,model_args,python}{CCA-Zoo Python namespace, estimator-constructor arguments, and optional Python executable path. In a fresh session configure an existing executable with python or RETICULATE_PYTHON; the adapter does not install Python packages. The candidate CCA-Zoo version is 2.5.0, not validated. API 4.x is rejected because it uses n_components instead of latent_dimensions.}
 \item{model_factory}{Function that constructs a fresh deep model. This is the preferred interface for cross-validation.}
 \item{fit_fun,transform_fun}{Custom R callbacks for fitting and out-of-sample transformation. If \code{fit_fun} declares a \code{model} argument, the object created by \code{model_factory} is passed explicitly; the callback must return \code{scores_x} and \code{scores_y} and may return the fitted \code{model}.}
 \item{max_iter,tol,psi_floor,seed}{EM controls and seed for \code{cca_probabilistic()}.}
@@ -54,6 +54,8 @@ cca_multiway(X, Y, method = "ridge", ncomp = 2, ...)
 \value{A \code{cca_fit} object or a compatible advanced wrapper.}
 \details{Bayesian fitting requires \pkg{rstan}. Mixed-data fitting requires \pkg{mixedCCA}. The CCA-Zoo bridge requires an already configured Python \code{cca-zoo} environment through \pkg{reticulate} and never installs Python packages automatically. Deep models are user-configured; use \code{model_factory} rather than a reused mutable model when resampling. Functional CCA uses spline-basis coefficients and must be validated at the experimental-unit level.}
 \examples{
+# Reproducible topic setup; numerical output requires local R validation.
+set.seed(1262026)
 ## Probabilistic CCA via EM (internal engine, no optional packages needed)
 d <- cca_agri_data(n = 80, seed = 1)
 fit <- cca_probabilistic(d$X, d$Y, ncomp = 2)
@@ -66,28 +68,24 @@ fit
 fit <- cca_probabilistic(as.matrix(mtcars[, 1:4]), as.matrix(mtcars[, 5:7]), ncomp = 2)
 fit
 
-## Bayesian probabilistic CCA (requires rstan; tiny subsets keep the demo fast).
-## Compiling a Stan model needs a working C++ toolchain and a StanHeaders version
-## matching rstan; when the local installation cannot build one, the example stays
-## quiet instead of failing the check.
-if (requireNamespace("rstan", quietly = TRUE)) {
-  d <- cca_agri_data(n = 40, seed = 1)
-  bf <- try(cca_bayes(as.matrix(d$X[1:40, c("soil_N", "soil_P")]),
-                      as.matrix(d$Y[1:40, c("photosynthesis", "biomass")]),
-                      ncomp = 2, iter = 120, chains = 1, refresh = 0, seed = 1),
-                silent = TRUE)
-  if (!inherits(bf, "try-error")) {
-    print(bf)
-    print(bf$stanfit, pars = c("Wx", "Wy", "sigma_x", "sigma_y"))
-    print(cca_bayes(as.matrix(iris[1:40, 1:2]), as.matrix(iris[1:40, 3:4]),
-                    ncomp = 2, iter = 120, chains = 1, refresh = 0, seed = 1))
-    print(cca_bayes(as.matrix(mtcars[, c("mpg", "cyl")]),
-                    as.matrix(mtcars[, c("disp", "hp")]),
-                    ncomp = 2, iter = 120, chains = 1, refresh = 0, seed = 1))
-  }
+## Bayesian adapter smoke cases; opt in after Stan/toolchain validation.
+## Short single chains cannot establish convergence or posterior accuracy.
+\dontrun{
+if (requireNamespace("rstan", quietly=TRUE)) {
+  d <- cca_agri_data(n=40,seed=1)
+  bf <- cca_bayes(as.matrix(d$X[,c("soil_N","soil_P")]),
+    as.matrix(d$Y[,c("photosynthesis","biomass")]),ncomp=1,
+    iter=120,chains=1,refresh=0,seed=1)
+  print(bf)
+  print(cca_bayes(as.matrix(iris[1:40,1:2]),as.matrix(iris[1:40,3:4]),
+    ncomp=2,iter=120,chains=1,refresh=0,seed=2))
+  print(cca_bayes(as.matrix(mtcars[,c("mpg","cyl")]),
+    as.matrix(mtcars[,c("disp","hp")]),ncomp=2,iter=120,chains=1,refresh=0,seed=3))
+}
 }
 
-## Deep CCA through pure-R callbacks (no Python required)
+## Callback adapter contract using linear CCA (not a trained deep neural network).
+## The examples illustrate callback plumbing, not evidence of deep model accuracy.
 deep_fit <- function(X, Y, ncomp, ...) {
   Sxx <- crossprod(X); Syy <- crossprod(Y); Sxy <- crossprod(X, Y)
   isqrt <- function(M) {
@@ -117,23 +115,21 @@ fit <- cca_deep(as.matrix(mtcars[, 1:4]), as.matrix(mtcars[, 5:7]),
                 fit_fun = deep_fit, ncomp = 2)
 fit
 
-## CCA-Zoo bridge (requires reticulate and a configured 'cca-zoo' environment)
-pyok <- requireNamespace("reticulate", quietly = TRUE) &&
-        reticulate::py_available(initialize = FALSE) &&
-        reticulate::py_module_available("cca_zoo")
-if (pyok) {
-  d <- cca_agri_data(n = 60, seed = 1)
-  zfit <- cca_zoo(d$X, d$Y, model = "CCA", module = "linear", ncomp = 2)
+## CCA-Zoo: opt in only after selecting and probing a compatible interpreter.
+\dontrun{
+py <- Sys.getenv("RETICULATE_PYTHON")
+if (requireNamespace("reticulate", quietly=TRUE) && nzchar(py)) {
+  d <- cca_agri_data(n=60,seed=1)
+  zfit <- cca_zoo(d$X,d$Y,model="CCA",module="linear",ncomp=2,python=py)
   print(zfit)
-  print(predict(zfit, newdata_x = d$X[1:5, ], newdata_y = d$Y[1:5, ]))
-
-  zfit <- cca_zoo(as.matrix(iris[, 1:2]), as.matrix(iris[, 3:4]),
-                  model = "CCA", module = "linear", ncomp = 2)
+  print(predict(zfit,newdata_x=d$X[1:5,],newdata_y=d$Y[1:5,]))
+  zfit <- cca_zoo(as.matrix(iris[,1:2]),as.matrix(iris[,3:4]),
+    model="CCA",module="linear",ncomp=1,python=py)
   print(zfit)
-
-  zfit <- cca_zoo(as.matrix(mtcars[, 1:4]), as.matrix(mtcars[, 5:7]),
-                  model = "CCA", module = "linear", ncomp = 2)
+  zfit <- cca_zoo(as.matrix(mtcars[,1:4]),as.matrix(mtcars[,5:7]),
+    model="CCA",module="linear",ncomp=2,python=py)
   print(zfit)
+}
 }
 
 ## Semiparametric sparse CCA for mixed data types (requires mixedCCA)
@@ -195,7 +191,7 @@ ar1 <- function(n, phi, sd) {
 z <- rnorm(n)
 X <- cbind(x1 = ar1(n, 0.6, 0.5) + z, x2 = ar1(n, 0.4, 0.5) - z, x3 = ar1(n, 0.2, 0.5))
 Y <- cbind(y1 = ar1(n, 0.6, 0.5) + 0.8 * z, y2 = ar1(n, 0.4, 0.5))
-fit <- cca_dynamic(X, Y, lag = 1, method = "ridge", ncomp = 2)
+fit <- cca_dynamic(X, Y, lag = 2, method = "ridge", ncomp = 2)
 fit
 
 ## Repeated-measures long-to-wide CCA
@@ -245,20 +241,20 @@ fit
 set.seed(1)
 X <- array(rnorm(20 * 4 * 3), c(20, 4, 3))
 Y <- array(rnorm(20 * 3 * 2), c(20, 3, 2))
-fit <- cca_multiway(X, Y, ncomp = 2)
+fit <- cca_multiway(X, Y, method="ridge",ncomp=1)
 fit
 
 set.seed(2); n <- 30
 lat <- rnorm(n)
 X <- array(outer(lat, 1:8) + rnorm(n * 8, sd = 0.5), c(n, 4, 2))
 Y <- array(outer(0.8 * lat, 1:6) + rnorm(n * 6, sd = 0.5), c(n, 3, 2))
-fit <- cca_multiway(X, Y, ncomp = 2)
+fit <- cca_multiway(X, Y, method="ridge",ncomp=2)
 fit
 
 set.seed(3); n <- 40
 u <- rnorm(n); v <- 0.7 * u + sqrt(1 - 0.7^2) * rnorm(n)
 X <- array(outer(u, sin(seq(0, pi, length.out = 6))) + rnorm(n * 6, sd = 0.4), c(n, 3, 2))
 Y <- array(outer(v, cos(seq(0, pi, length.out = 4))) + rnorm(n * 4, sd = 0.4), c(n, 2, 2))
-fit <- cca_multiway(X, Y, ncomp = 2)
+fit <- cca_multiway(X, Y, method="classic",ncomp=2)
 fit
 }

@@ -95,10 +95,10 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     p <- p + ggplot2::facet_grid(block ~ component_label, scales = "free_y", space = "free_y")
   }
   x_lab <- switch(type, loadings = "Structure coefficient",
-                  cross_loadings = "Cross-loading", coefficients = "Canonical coefficient")
+                  cross_loadings = "Cross-loading", coefficients = "Native fitted coefficient")
   ttl <- paste(gsub("_", " ", type), if (block == "both") "X and Y" else toupper(block),
                paste(paste0("CV", comps), collapse = ", "))
-  p + ggplot2::labs(x = x_lab, y = NULL, title = ttl) + theme_cca_publication()
+  p + ggplot2::labs(x = x_lab, y = NULL, title = ttl, subtitle=paste(unique(d$association_space),collapse="; ")) + theme_cca_publication()
 }
 
 .cca_plot_suppressor <- function(object, components, block, top, variable_labels,
@@ -113,7 +113,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
   quad_fill <- if (grayscale) "#999999" else "#dc2626"
 
   p <- ggplot2::ggplot(d, ggplot2::aes(
-    x = .data[["loading"]], y = .data[["weight"]],
+    x = .data[["loading"]], y = .data[["standardized_weight"]],
     color = .data[["block"]], shape = .data[["inv_fac"]]
   )) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", color = "#64748b", linewidth = 0.4) +
@@ -157,7 +157,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
   if (metric == "coefficients") .cca_assert_orig_weights(object, block, "metric = 'coefficients'")
   comps <- .cca_resolve_components(object, components, max_default = 3L)
   dg <- cca_weight_diagnostics(object, components = comps, labels = variable_labels)
-  col_nm <- switch(metric, loadings = "loading", cross_loadings = "cross_loading", coefficients = "weight")
+  col_nm <- switch(metric, loadings = "loading", cross_loadings = "cross_loading", coefficients = "standardized_weight")
   d <- .cca_filter_diag_data(dg, block = block, top = top,
                              order_by_component = order_by_component, rank_by = col_nm)
   d$val <- d[[col_nm]]
@@ -216,7 +216,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     data.frame(label_ord = d$label_ord, block = d$block, component_label = d$component_label,
                value = d$loading, metric = "Structure loading (r_s)", stringsAsFactors = FALSE),
     data.frame(label_ord = d$label_ord, block = d$block, component_label = d$component_label,
-               value = d$weight, metric = "Standardized weight (w)", stringsAsFactors = FALSE)
+               value = d$standardized_weight, metric = "Standardized weight (w)", stringsAsFactors = FALSE)
   )
   d_long$metric <- factor(d_long$metric, levels = c("Standardized weight (w)", "Structure loading (r_s)"))
   d_long$fill_group <- factor(
@@ -232,7 +232,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
 
   lim <- max(1.05, max(abs(d_long$value), na.rm = TRUE))
   pad <- 0.08 * lim
-  d_inv <- d[d$suppressor, , drop = FALSE]
+  d_inv <- d[which(d$suppressor), , drop = FALSE]
   p <- ggplot2::ggplot() +
     ggplot2::geom_vline(xintercept = 0, color = "#0f172a", linewidth = 0.6) +
     ggplot2::geom_col(
@@ -242,12 +242,12 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
       position = ggplot2::position_dodge(width = 0.72), width = 0.66, alpha = 0.92
     )
   if (nrow(d_inv)) {
-    dom <- ifelse(abs(d_inv$weight) > abs(d_inv$loading), d_inv$weight, d_inv$loading)
+    dom <- ifelse(abs(d_inv$standardized_weight) > abs(d_inv$loading), d_inv$standardized_weight, d_inv$loading)
     sgn <- ifelse(dom >= 0, 1, -1)
     d_inv$mark_x <- dom + sgn * pad
     d_inv$txt_x <- dom + sgn * (pad * 1.75)
     d_inv$txt_hjust <- ifelse(sgn > 0, 0, 1)
-    d_inv$sup_lbl <- sprintf("sup: w=%+.2f / rs=%+.2f", d_inv$weight, d_inv$loading)
+    d_inv$sup_lbl <- sprintf("sup: w=%+.2f / rs=%+.2f", d_inv$standardized_weight, d_inv$loading)
     pt_col <- if (grayscale) "#000000" else "#dc2626"
     p <- p +
       ggplot2::geom_point(
@@ -289,7 +289,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     data.frame(label_rev = d$label_rev, block = d$block, component = d$component,
                metric = "2. Cross-loading (r_c)", value = d$cross_loading, highlight = FALSE, stringsAsFactors = FALSE),
     data.frame(label_rev = d$label_rev, block = d$block, component = d$component,
-               metric = "3. Standardized weight (w)", value = d$weight,
+               metric = "3. Standardized weight (w)", value = d$standardized_weight,
                highlight = d$suppressor | d$collinear_inflation, stringsAsFactors = FALSE)
   )
   dh$metric <- factor(dh$metric, levels = c("1. Structure loading (r_s)",
@@ -453,6 +453,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
                             "communality", "suppressor", "bipolar_lollipop",
                             "weight_vs_loading", "tornado", "synoptic_heatmap",
                             "heliograph", "bipolar_balance", "heliograph_panel"))
+  if (!type %in% c("scree","scores","influence")) object <- .cca_association_view(object)
   if (block_missing && type %in% c("suppressor", "bipolar_lollipop",
                                    "weight_vs_loading", "tornado",
                                    "synoptic_heatmap", "heliograph",
@@ -506,12 +507,14 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
       ## The CI table carries 'estimate'; the base plot maps 'correlation'.
       ## Declare the aesthetics without inheriting, so the layer draws.
       if (!"correlation" %in% names(ci) && "estimate" %in% names(ci)) ci$correlation <- ci$estimate
+      ci <- ci[is.finite(ci$lower) & is.finite(ci$upper),,drop=FALSE]
       p <- p + ggplot2::geom_errorbar(data = ci, inherit.aes = FALSE,
                                       ggplot2::aes(x = component, ymin = lower, ymax = upper),
-                                      width = 0.12)
+                                      width = 0.12) + ggplot2::labs(caption="Bars: exploratory aligned bootstrap bounds; nominal coverage not established.")
     }
     if (!is.null(permutation) && inherits(permutation, "cca_permutation")) {
-      env <- apply(permutation$null, 2, stats::quantile, probs = 0.95, na.rm = TRUE)
+      if (identical(permutation$statistic,"wilks")) .cca_stop("Wilks permutation statistics cannot overlay correlation scree plots.")
+      env <- apply(permutation$null[,seq_len(min(ncol(permutation$null),length(object$correlations))),drop=FALSE], 2, stats::quantile, probs = 0.95, na.rm = TRUE)
       e <- data.frame(component = seq_along(env), null95 = env)
       p <- p + ggplot2::geom_line(data = e, ggplot2::aes(component, null95), linetype = 2)
     }
@@ -536,19 +539,17 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     return(p + theme_cca_publication())
   }
   if (type %in% c("circle", "dual_circle")) {
-    kx <- min(component, ncol(object$loadings_x)); ky <- min(component_y, ncol(object$loadings_x))
-    make <- function(M, b) data.frame(variable = rownames(M), x = M[, kx], y = if (ncol(M) >= ky && ky != kx) M[, ky] else 0, block = b)
-    d <- if (type == "dual_circle") rbind(make(object$loadings_x, "X"), make(object$loadings_y, "Y"))
-         else make(if (block == "x") object$loadings_x else object$loadings_y, toupper(block))
-    theta <- seq(0, 2*pi, length.out = 300); circle <- data.frame(x = cos(theta), y = sin(theta))
-    p <- ggplot2::ggplot(d, ggplot2::aes(0, 0)) +
-      ggplot2::geom_path(data = circle, ggplot2::aes(x, y), inherit.aes = FALSE, linewidth = 0.35) +
-      ggplot2::geom_segment(ggplot2::aes(xend = x, yend = y, linetype = block), arrow = ggplot2::arrow(length = grid::unit(0.12, "cm")), linewidth = 0.45) +
-      ggplot2::geom_text(ggplot2::aes(x = x, y = y, label = variable), size = 3, check_overlap = TRUE, vjust = -0.4) +
-      ggplot2::coord_equal(xlim = c(-1.08, 1.08), ylim = c(-1.08, 1.08)) +
-      ggplot2::labs(x = .cca_component_name(kx), y = if (ky != kx) .cca_component_name(ky) else "0",
-                    title = if (type == "dual_circle") "Dual canonical correlation circle" else paste("Canonical correlation circle:", toupper(block)))
-    return(p + theme_cca_publication())
+    kx<-min(component,ncol(object$scores_x));ky<-min(component_y,ncol(object$scores_x))
+    bs<-if(type=="dual_circle")c("x","y") else block
+    if(kx==ky) {
+      d<-cca_structure(object,block=if(type=="dual_circle")"both" else block,components=kx)
+      return(ggplot2::ggplot(d,ggplot2::aes(x=loading,y=variable,colour=block))+ggplot2::geom_point()+ggplot2::facet_wrap(~block,scales="free_y")+ggplot2::labs(x=paste0("CV",kx," own-score correlation"),y=NULL,subtitle="One displayed axis; no correlation circle")+theme_cca_publication())
+    }
+    d<-do.call(rbind,lapply(bs,function(b){M<-object[[paste0("loadings_",b)]];data.frame(variable=rownames(M),x=M[,kx],y=M[,ky],block=toupper(b))}))
+    orth<-bs[vapply(bs,function(b){r<-stats::cor(object[[paste0("scores_",b)]][,c(kx,ky),drop=FALSE]);isTRUE(abs(r[1,2])<=1e-8)},logical(1))]
+    p<-ggplot2::ggplot(d,ggplot2::aes(colour=block))+ggplot2::geom_hline(yintercept=0,colour="grey80")+ggplot2::geom_vline(xintercept=0,colour="grey80")
+    if(length(orth)){t<-seq(0,2*pi,length.out=361);cd<-do.call(rbind,lapply(orth,function(b)data.frame(x=cos(t),y=sin(t),block=toupper(b))));p<-p+ggplot2::geom_path(data=cd,ggplot2::aes(x=x,y=y),inherit.aes=FALSE,colour="grey60")}
+    return(p+ggplot2::geom_segment(ggplot2::aes(x=0,y=0,xend=x,yend=y),arrow=grid::arrow(length=grid::unit(2,"mm")))+ggplot2::geom_text(ggplot2::aes(x=x,y=y,label=variable),vjust=-.5,check_overlap=TRUE)+ggplot2::facet_wrap(~block)+ggplot2::coord_equal()+ggplot2::labs(x=paste0("Own CV",kx," correlation"),y=paste0("Own CV",ky," correlation"),subtitle=paste(object$association_space,"; separate own-score panels; unit circle only for orthogonal axes"))+theme_cca_publication())
   }
   if (type %in% c("loadings", "cross_loadings", "coefficients")) {
     if (block == "both" || !is.null(components) || style != "dot" ||
@@ -560,14 +561,14 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     if (type == "cross_loadings") M <- if (block == "x") object$cross_loadings_x else object$cross_loadings_y
     if (type == "coefficients") {
       M <- if (block == "x") object$weights_x else object$weights_y
-      if (is.null(M) || nrow(M) != if (block == "x") object$p else object$q) .cca_stop("Original-variable canonical coefficients are unavailable for this estimator.")
+      .cca_assert_orig_weights(object,block,"type = 'coefficients'")
     }
     k <- min(component, ncol(M)); idx <- .cca_top(M[, k], top)
     d <- data.frame(variable = factor(rownames(M)[idx], levels = rownames(M)[idx][order(M[idx,k])]), value = M[idx, k])
     p <- ggplot2::ggplot(d, ggplot2::aes(value, variable)) +
       ggplot2::geom_vline(xintercept = 0, linewidth = 0.3) + ggplot2::geom_point(size = 2) +
       ggplot2::labs(x = switch(type, loadings = "Structure coefficient", cross_loadings = "Cross-loading", coefficients = "Canonical coefficient"),
-                    y = NULL, title = paste(gsub("_", " ", type), toupper(block), .cca_component_name(k)))
+                    y = NULL, title = paste(gsub("_", " ", type), toupper(block), .cca_component_name(k)),subtitle=object$association_space)
     return(p + theme_cca_publication())
   }
   if (type == "redundancy") {
@@ -576,18 +577,18 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     return(ggplot2::ggplot(d, ggplot2::aes(component, redundancy, linetype = block, shape = block)) +
       ggplot2::geom_line(linewidth = 0.5) + ggplot2::geom_point(size = 2) +
       ggplot2::scale_x_continuous(breaks = unique(d$component)) +
-      ggplot2::labs(x = "Canonical dimension", y = "Redundancy index", title = "Canonical redundancy") + theme_cca_publication())
+      ggplot2::labs(x = "Canonical dimension", y = "Redundancy index", title = "Canonical redundancy",subtitle=paste(object$association_space,"; marginal per dimension")) + theme_cca_publication())
   }
   if (type == "heatmap") {
-    C <- stats::cor(object$Xs, object$Ys, use = "pairwise.complete.obs")
+    C <- stats::cor(object$X, object$Y, use = "pairwise.complete.obs")
     d <- as.data.frame(as.table(C), stringsAsFactors = FALSE); names(d) <- c("X", "Y", "correlation")
     return(ggplot2::ggplot(d, ggplot2::aes(Y, X, fill = correlation)) +
       ggplot2::geom_tile() + ggplot2::scale_fill_gradient2(low = pal[2], mid = "white", high = pal[1], midpoint = 0, limits = c(-1,1)) +
-      ggplot2::labs(x = "Y variables", y = "X variables", fill = "r", title = "Cross-block correlation heatmap") +
+      ggplot2::labs(x = "Y variables", y = "X variables", fill = "r", title = "Cross-block correlation heatmap",subtitle=object$association_space) +
       theme_cca_publication() + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)))
   }
   if (type == "network") {
-    C <- stats::cor(object$Xs, object$Ys, use = "pairwise.complete.obs")
+    C <- stats::cor(object$X, object$Y, use = "pairwise.complete.obs")
     ij <- which(abs(C) >= threshold, arr.ind = TRUE)
     if (!nrow(ij)) .cca_stop("No cross-block associations exceed the requested threshold.")
     dx <- data.frame(name = rownames(C), x = 0, y = seq(1, 0, length.out = nrow(C)), block = "X")
@@ -599,7 +600,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
       ggplot2::geom_text(data=dy, ggplot2::aes(x,y,label=name), hjust=-.1, size=3) +
       ggplot2::scale_x_continuous(limits=c(-.35,1.35), breaks=c(0,1), labels=c("X","Y")) +
       ggplot2::guides(linewidth = "none", linetype = "none") +
-      ggplot2::labs(x=NULL,y=NULL,title=paste0("Cross-block association network |r| >= ",threshold)) + theme_cca_publication()
+      ggplot2::labs(x=NULL,y=NULL,title=paste0("Cross-block association network |r| >= ",threshold),subtitle=object$association_space) + theme_cca_publication()
     return(p)
   }
   if (type == "communality") {
@@ -610,12 +611,12 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
                          communality = as.numeric(object$communality_y), row.names = NULL))
     d <- d[is.finite(d$communality), , drop = FALSE]
     if (!nrow(d)) .cca_stop("Communalities are unavailable for this fit.")
-    d$variable <- factor(d$variable, levels = d$variable[order(d$communality)])
+    d$variable <- factor(d$variable, levels = unique(d$variable[order(d$communality)]))
     return(ggplot2::ggplot(d, ggplot2::aes(communality, variable, fill = block)) +
       ggplot2::geom_col(width = 0.7) + ggplot2::facet_grid(block ~ ., scales = "free_y", space = "free_y") +
       ggplot2::scale_fill_manual(values = c("X" = pal[1], "Y" = pal[2]), guide = "none") +
-      ggplot2::labs(x = "Communality (sum of squared loadings)", y = NULL,
-                    title = "Variable communalities") + theme_cca_publication())
+      ggplot2::labs(x = "Communality (joint projection R-squared; refit legacy objects)", y = NULL,
+                    title = "Variable communalities",subtitle=object$association_space) + theme_cca_publication())
   }
   if (type == "sparsity") {
     .cca_assert_orig_weights(object, "both", "type = 'sparsity'")
@@ -626,7 +627,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
       return(ggplot2::ggplot(d, ggplot2::aes(component, variable, fill = selected)) + ggplot2::geom_tile() +
         ggplot2::facet_grid(block ~ ., scales = "free_y", space = "free_y") +
         ggplot2::scale_fill_manual(values = c("FALSE" = "white", "TRUE" = pal[1])) +
-        ggplot2::labs(x = "Component", y = NULL, fill = "Selected", title = "Canonical sparsity map") + theme_cca_publication())
+        ggplot2::labs(x = "Component", y = NULL, fill = "Nonzero", title = "Effective coefficient sparsity (not deflated support)") + theme_cca_publication())
     }
     if (sparsity_mode == "signed") {
       lim <- max(abs(d$value), 1e-6, na.rm = TRUE)
@@ -649,16 +650,16 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
       ggplot2::labs(x="Classical multivariate distance", y="Canonical score energy", title="CCA influence diagnostic") + theme_cca_publication())
   }
   if (type == "biplot") {
-    kx <- min(component, ncol(object$scores_x)); ky <- min(component_y, ncol(object$scores_x))
-    sc <- data.frame(x=object$scores_x[,kx], y=if(ky==kx) object$scores_y[,kx] else object$scores_x[,ky])
-    L <- object$loadings_x[, c(kx, if(ky==kx) kx else ky), drop=FALSE]
-    ld <- data.frame(variable=rownames(L), x=L[,1], y=if(ky==kx) 0 else L[,2])
-    mult <- 0.7 * min(diff(range(sc$x))/2, diff(range(sc$y))/2)
-    return(ggplot2::ggplot(sc, ggplot2::aes(x,y)) + ggplot2::geom_point(alpha=.65) +
-      ggplot2::geom_segment(data=ld, ggplot2::aes(x=0,y=0,xend=x*mult,yend=y*mult), inherit.aes=FALSE,
-                            arrow=ggplot2::arrow(length=grid::unit(.1,"cm"))) +
-      ggplot2::geom_text(data=ld, ggplot2::aes(x=x*mult,y=y*mult,label=variable), inherit.aes=FALSE, size=3, check_overlap=TRUE) +
-      ggplot2::labs(x=.cca_component_name(kx), y=.cca_component_name(ky), title="Canonical biplot") + theme_cca_publication())
+    kx<-min(component,ncol(object$scores_x));ky<-min(component_y,ncol(object$scores_x))
+    if(kx==ky) {
+      sc<-data.frame(x=object$scores_x[,kx],y=object$scores_y[,kx])
+      return(ggplot2::ggplot(sc,ggplot2::aes(x,y))+ggplot2::geom_point()+ggplot2::labs(x=paste0("X CV",kx),y=paste0("Y CV",kx),subtitle="Paired scores only; no vector overlay on mixed axes")+theme_cca_publication())
+    }
+    b<-if(block=="both")"x" else block
+    s<-.cca_display_scores(object,b,c(kx,ky),2L,TRUE)
+    sc<-data.frame(x=s$Z[,1],y=s$Z[,2]);ld<-.cca_display_vectors(object,b,c(kx,ky),2L,NULL)
+    mult<-.7*min(diff(range(sc$x)),diff(range(sc$y)))/2
+    ggplot2::ggplot(sc,ggplot2::aes(x,y))+ggplot2::geom_point(alpha=.65)+ggplot2::geom_segment(data=ld,ggplot2::aes(x=0,y=0,xend=v1*mult,yend=v2*mult,colour=block),inherit.aes=FALSE,arrow=grid::arrow(length=grid::unit(2,"mm")))+ggplot2::geom_text(data=ld,ggplot2::aes(x=v1*mult,y=v2*mult,label=label,colour=block),inherit.aes=FALSE,check_overlap=TRUE,vjust=-.5)+ggplot2::coord_equal()+ggplot2::labs(x=paste0(toupper(b)," CV",kx," (standardized)"),y=paste0(toupper(b)," CV",ky," (standardized)"),title="Score and association overlay",subtitle=paste0(object$association_space,"; correlation arrows multiplied by ",signif(mult,3),"; not a factorization biplot"))+theme_cca_publication()
   }
 }
 
@@ -674,24 +675,29 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     if (type %in% c("bootstrap", "scree")) {
       d <- object$correlation_ci
       return(ggplot2::ggplot(d, ggplot2::aes(component, estimate)) + ggplot2::geom_point(size=2) +
-        ggplot2::geom_errorbar(ggplot2::aes(ymin=lower,ymax=upper), width=.12) +
+        ggplot2::geom_errorbar(data=d[is.finite(d$lower)&is.finite(d$upper),,drop=FALSE],ggplot2::aes(ymin=lower,ymax=upper), width=.12) +
         ggplot2::scale_x_continuous(breaks=d$component) + ggplot2::coord_cartesian(ylim=c(0,1)) +
-        ggplot2::labs(x="Canonical dimension",y="Canonical correlation",title="Bootstrap uncertainty") + theme_cca_publication())
+        ggplot2::labs(x="Canonical dimension",y="Canonical correlation",title="Exploratory bootstrap uncertainty",caption="Conditional on eligible aligned draws; nominal coverage not established.") + theme_cca_publication())
     }
     quantity <- if (type %in% c("loading","cross_loading","weight")) type else "loading"
     d <- object$variable_draws
     blk_sel <- if (block == "both") c("x", "y") else tolower(block)
     d <- d[d$quantity == quantity & tolower(d$block) %in% blk_sel & d$component == paste0("CV",component),,drop=FALSE]
     if (!nrow(d)) .cca_stop("Requested bootstrap quantity is unavailable.")
+    alpha <- (1-(object$conf %||% .95))/2
     summarize_block <- function(db, blk_lbl) {
       sp <- split(db$value, db$variable)
       sm <- do.call(rbind, lapply(sp, function(z) {
-        q <- unname(stats::quantile(z, c(.025, .975), na.rm = TRUE))
-        c(median = stats::median(z, na.rm = TRUE), lower = q[1], upper = q[2])
+        z <- z[is.finite(z)]
+        if (!.cca_boot_valid(length(z),object$B,object$min_valid_fraction %||% .9,object$min_valid %||% 20L))
+          return(c(median=NA_real_,lower=NA_real_,upper=NA_real_))
+        q <- unname(stats::quantile(z, c(alpha, 1-alpha)))
+        c(median = stats::median(z), lower = q[1], upper = q[2])
       }))
       dd <- data.frame(block = blk_lbl, variable = rownames(sm), median = sm[, "median"],
                        lower = sm[, "lower"], upper = sm[, "upper"], row.names = NULL,
                        stringsAsFactors = FALSE)
+      dd <- dd[is.finite(dd$median),,drop=FALSE]
       idx <- .cca_top(dd$median, top)
       dd[idx, , drop = FALSE]
     }
@@ -700,11 +706,12 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
         db <- d[tolower(d$block) == b, , drop = FALSE]
         if (nrow(db)) summarize_block(db, toupper(b)) else NULL
       }))
-      if (!nrow(dd)) .cca_stop("Requested bootstrap quantity is unavailable.")
+      if (!nrow(dd)) return(ggplot2::ggplot()+ggplot2::labs(title="Bootstrap summary suppressed",subtitle="Insufficient valid aligned draws")+theme_cca_publication())
       dd$block <- factor(dd$block, levels = unique(dd$block))
     } else {
       dd <- summarize_block(d, toupper(block))
     }
+    if (!nrow(dd)) return(ggplot2::ggplot()+ggplot2::labs(title="Bootstrap summary suppressed",subtitle="Insufficient valid aligned draws")+theme_cca_publication())
     dd$variable <- factor(dd$variable, levels = unique(dd$variable[order(dd$median)]))
     dd$crosses_zero <- factor(ifelse(dd$lower <= 0 & dd$upper >= 0, "Crosses 0", "Consistent sign"),
                               levels = c("Consistent sign", "Crosses 0"))
@@ -717,7 +724,7 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
     p <- p + ggplot2::geom_vline(xintercept=0,linewidth=.3) +
       ggplot2::geom_errorbar(ggplot2::aes(xmin=lower,xmax=upper), orientation="y", width=.15) + ggplot2::geom_point(size=2) +
       ggplot2::labs(x=paste("Bootstrap",gsub("_"," ",quantity)),y=NULL,
-                    title=paste("Bootstrap", if (block == "both") "X and Y" else toupper(block), paste0("CV",component)))
+                    title=paste("Exploratory bootstrap", if (block == "both") "X and Y" else toupper(block), paste0("CV",component)))
     if (block == "both") p <- p + ggplot2::facet_grid(block ~ ., scales = "free_y", space = "free_y")
     return(p + theme_cca_publication())
   }
@@ -729,10 +736,10 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
       ggplot2::labs(x="Canonical dimension",y="Signed out-of-sample correlation",title="Canonical generalization") + theme_cca_publication())
   }
   if (inherits(object, "cca_permutation")) {
-    k <- component; d <- data.frame(value=object$null[,k]); obs <- object$observed[k]
+    k <- component; d <- data.frame(value=object$null[,k]); obs <- (object$observed_statistic %||% object$observed)[k]
     return(ggplot2::ggplot(d, ggplot2::aes(value)) + ggplot2::geom_histogram(bins=35,boundary=0) +
       ggplot2::geom_vline(xintercept=obs,linetype=2,linewidth=.7) +
-      ggplot2::labs(x=paste0("Null correlation, CV",k),y="Frequency",title=sprintf("Permutation null (observed = %.3f)",obs)) + theme_cca_publication())
+      ggplot2::labs(x=paste0(if (identical(object$statistic,"wilks")) "Null negative log Wilks, CV" else "Null correlation, CV",k),y="Frequency",title=sprintf("Permutation null (observed = %.3f)",obs)) + theme_cca_publication())
   }
   if (inherits(object, "cca_robust_comparison")) {
     d <- object$comparison
@@ -764,10 +771,12 @@ theme_cca_publication <- function(base_size = 10, base_family = "", grid = FALSE
       ggplot2::labs(x=xvar,y="Mean validation association",title="CCA tuning") + theme_cca_publication())
   }
   if (inherits(object, "cca_stability")) {
-    d <- object$table; d <- d[order(d$selection_frequency,decreasing=TRUE),]; d <- head(d, top)
+    d <- object$table; d <- d[is.finite(d$selection_frequency),,drop=FALSE]
+    if (!nrow(d)) return(ggplot2::ggplot()+ggplot2::labs(title="Stability summary suppressed",subtitle="Insufficient valid aligned draws")+theme_cca_publication())
+    d <- d[order(d$selection_frequency,decreasing=TRUE),]; d <- head(d, top)
     d$variable <- factor(d$variable, levels=rev(unique(d$variable)))
     return(ggplot2::ggplot(d, ggplot2::aes(selection_frequency,variable,shape=block)) + ggplot2::geom_point(size=2) +
-      ggplot2::coord_cartesian(xlim=c(0,1)) + ggplot2::labs(x="Selection frequency",y=NULL,title="Sparse CCA stability") + theme_cca_publication())
+      ggplot2::coord_cartesian(xlim=c(0,1)) + ggplot2::labs(x="Selection frequency",y=NULL,title="Effective coefficient threshold stability") + theme_cca_publication())
   }
   .cca_stop("Unsupported object/type combination for cca_plot().")
 }
@@ -866,12 +875,13 @@ cca_export <- function(plot, file, preset = c("single", "double", "custom"),
     if (!is.null(inf$table)) d <- merge(d, inf$table[,c("component","wilks_lambda","bartlett_chisq","df","p_value")], by="component", all.x=TRUE)
     return(d)
   }
+  object <- .cca_association_view(object)
   if (type == "coefficients") {
-    if (is.null(object$weights_x) || nrow(object$weights_x) != object$p) .cca_stop("Original-variable coefficients unavailable for this estimator.")
-    return(rbind(.cca_long_matrix(object$weights_x,"X","coefficient"), .cca_long_matrix(object$weights_y,"Y","coefficient")))
+    .cca_assert_orig_weights(object,"both","type = 'coefficients'")
+    d<-rbind(.cca_long_matrix(object$weights_x,"X","coefficient"), .cca_long_matrix(object$weights_y,"Y","coefficient")); d$weight_space<-"verified_affine_original_input"; d$coefficient_scale<-"native_preprocessed"; return(d)
   }
-  if (type == "loadings") return(rbind(.cca_long_matrix(object$loadings_x,"X","loading"), .cca_long_matrix(object$loadings_y,"Y","loading")))
-  if (type == "cross_loadings") return(rbind(.cca_long_matrix(object$cross_loadings_x,"X","cross_loading"), .cca_long_matrix(object$cross_loadings_y,"Y","cross_loading")))
+  if (type == "loadings") { d<-rbind(.cca_long_matrix(object$loadings_x,"X","loading"), .cca_long_matrix(object$loadings_y,"Y","loading")); d$association_space<-object$association_space; return(d) }
+  if (type == "cross_loadings") { d<-rbind(.cca_long_matrix(object$cross_loadings_x,"X","cross_loading"), .cca_long_matrix(object$cross_loadings_y,"Y","cross_loading")); d$association_space<-object$association_space; return(d) }
   if (type == "redundancy") return(rbind(
     data.frame(component=seq_along(object$redundancy_x),block="X",variance_extracted=object$variance_extracted_x,redundancy=object$redundancy_x),
     data.frame(component=seq_along(object$redundancy_y),block="Y",variance_extracted=object$variance_extracted_y,redundancy=object$redundancy_y)))

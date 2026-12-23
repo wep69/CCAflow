@@ -26,14 +26,17 @@ test_that("extended coefficients, sparsity and bootstrap weight plots work clean
                           style = "lollipop", polarity_color = TRUE)
   expect_s3_class(p_coef_both, "ggplot")
 
-  sp <- cca_sparse(d$X, d$Y, ncomp = 3, penalty_x = 0.05, penalty_y = 0.05)
+  # penalty 0.02 retains three estimable sparse components for this fixture;
+  # 0.05 is a separate, legitimately warned retained-prefix case.
+  sp <- cca_sparse(d$X, d$Y, ncomp = 3, penalty_x = 0.02, penalty_y = 0.02)
   expect_s3_class(cca_plot(sp, "sparsity", sparsity_mode = "binary"), "ggplot")
   expect_s3_class(cca_plot(sp, "sparsity", sparsity_mode = "signed"), "ggplot")
   expect_s3_class(cca_plot(sp, "sparsity", sparsity_mode = "magnitude"), "ggplot")
 
-  bt <- cca_bootstrap(fit, B = 15, seed = 2)
+  bt <- cca_test_boot_expected(cca_test_boot_fit(), B = 49L, seed = 2)
+  expect_true(bt$correlation_ci$interval_available[1])
   p_bt_both <- plot(bt, quantity = "weight", block = "both", component = 1, highlight_zero = TRUE)
-  expect_s3_class(p_bt_both, "ggplot")
+  cca_test_boot_plot_data(p_bt_both)
 })
 
 test_that("suppressor and all four bipolar participation plot styles render and export", {

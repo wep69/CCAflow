@@ -1,0 +1,22 @@
+{
+  "numbered_sources": 40,
+  "legacy_sources_preserved": 6,
+  "words_before": 16437,
+  "words_after": 29522,
+  "words_added": 13085,
+  "integrative_words_before": 4260,
+  "integrative_words_after": 5745,
+  "themes_expanded": 39,
+  "curated_case_references": 117,
+  "rendered_html": 40,
+  "html_warnings": 0,
+  "bibliographic_keys_unresolved": [],
+  "conceptual_figures_checked": 40,
+  "prior_atlas_preserved": 255,
+  "cheatsheets_preserved": 12,
+  "R_available": false,
+  "Rscript_available": false,
+  "R_execution": "NOT_RUN",
+  "unchanged_R_sources": 56,
+  "unchanged_manual_topics": 51
+}

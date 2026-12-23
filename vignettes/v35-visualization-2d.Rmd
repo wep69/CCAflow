@@ -1,0 +1,78 @@
+---
+title: "Scientific two-dimensional displays"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Scientific two-dimensional displays}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Scientific two-dimensional displays.](figures/infographics/35-visualization-2d.svg)
+
+## Scientific question
+
+How can scores and associations be displayed without mixing coordinate scales?
+
+## Statistical approach
+
+Select two fitted components in one score block. Show correlations to those axes for variables of both blocks; draw the unit circle only for orthogonal scores. Keep score and loading panels in separate scales.
+
+The methodological background for this topic includes [@SherryHenson2005]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(seed=35)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+if(requireNamespace("ggplot2",quietly=TRUE)) {
+ cca_scores_2d(f,block="x")
+ cca_vectors_2d(f,score_block="x")
+ if(requireNamespace("patchwork",quietly=TRUE)) cca_biplot_panels(f)
+}
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Regularized scores may be nonorthogonal; a unit circle can be misleading. A paired score-loading panel is not automatically a factorization biplot.
+
+## Exercise and review
+
+Compare the two panels under classical and ridge fits; interpret the disappearance of the circle. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+A score plot displays observation coordinates $(u_1,u_2)$; a vector plot displays correlations or verified coefficients associated with axes. These are not in the same units. For two orthogonal standardized scores, squared correlations of a standardized variable sum to at most one, giving a valid correlation circle. Nonorthogonal scores do not satisfy that simple geometric argument.
+
+## Decision framework and interpretation
+
+Choose one score block and label cross-block correlations explicitly. Distinguish a correlation panel from an algebraic biplot factorization, and use a fixed scale when comparing methods. Labels, point sizes and grouping should reflect measured metadata. Show all observations or disclose omitted cases. A group ellipse is descriptive unless a valid uncertainty construction is specified.
+
+## Worked reasoning exercise
+
+If a variable correlates 0.9 with each of two nearly identical scores, the squared coordinates sum to 1.62. A unit circle would suggest an impossible relationship, but the explanation is nonorthogonality. Inspect the score correlation matrix and omit the circle. Do not shorten vectors artificially to force them inside it.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_vectors_2d-01` | Y-side associations | `visualization-08a.Rd:33` | CONDITIONAL_GUARD |
+| `cca_vectors_2d-02` | X-side associations | `visualization-08a.Rd:41` | CONDITIONAL_GUARD |
+| `cca_vectors_2d-03` | Selected X variable | `visualization-08a.Rd:42` | CONDITIONAL_GUARD |
+
+Quick reference: `documentation/cheatsheets/10.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

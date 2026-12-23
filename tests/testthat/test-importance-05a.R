@@ -1,0 +1,21 @@
+test_that("inclusive magnitude and signed criteria are distinguished", {
+ d<-data.frame(block="X",component=1,loading=c(.8,-.8,.5,NA))
+ expect_equal(CCAflow:::.cca_evaluate_rule(d,"loading","abs_ge",.5),c(TRUE,TRUE,TRUE,NA))
+ expect_equal(CCAflow:::.cca_evaluate_rule(d,"loading","ge",.5),c(TRUE,FALSE,TRUE,NA))
+ expect_true(all(is.na(CCAflow:::.cca_evaluate_rule(d,"loading","abs_top_k",1))))
+ d<-d[1:3,];expect_equal(CCAflow:::.cca_evaluate_rule(d,"loading","abs_top_k",1),c(TRUE,TRUE,FALSE))
+})
+test_that("selection keeps block/component denominators and validates rules", {
+ f<-cca_classic(iris[,1:2],iris[,3:4],ncomp=2)
+ r<-data.frame(metric="loading",operator="abs_ge",threshold=.5)
+ a<-cca_select_variables(f,r);expect_equal(a$table$selected,abs(a$table$loading)>=.5)
+ r2<-rbind(r,data.frame(metric="cross_loading",operator="abs_ge",threshold=.4))
+ b<-cca_select_variables(f,r2,combine="all");expect_equal(b$table$selected,abs(b$table$loading)>=.5 & abs(b$table$cross_loading)>=.4)
+ expect_error(cca_select_variables(f,transform(r,threshold=-.5)),"Invalid")
+ expect_error(cca_select_variables(f,r,combine="at_least",min_rules=2),"min_rules")
+ expect_equal(nrow(cca_selection_criteria()),10L);expect_equal(nrow(cca_selection_criteria("aggregate")),8L)
+})
+test_that("aggregate mean criterion and top ties", {
+ f<-cca_classic(iris[,1:2],iris[,3:4]);r<-data.frame(metric="weighted_structure_share",operator="mean_ge",threshold=1)
+ a<-cca_select_variables(f,r,level="aggregate");expect_equal(a$table$selected,a$table$weighted_structure_share>=.5)
+})

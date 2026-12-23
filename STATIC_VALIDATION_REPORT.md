@@ -1,3 +1,5 @@
+> **Historical inventory.** For 0.9.3.9012, consult `inst/extdata/compatibility/`, `NAMESPACE`, `man/` and `audit/12B6A/`. This is not a current validation certificate.
+
 # CCAflow 0.1.0 static validation report
 
 **Validation date:** 2026-08-14  

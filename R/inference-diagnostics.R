@@ -49,13 +49,20 @@ print.cca_audit <- function(x, ...) {
 #' Sequential classical CCA inference
 #' @export
 cca_infer <- function(object, rao = FALSE) {
+  .cca_independent_permutation(object)
   if (!inherits(object, "cca_fit")) .cca_stop("object must inherit from 'cca_fit'.")
   if (!identical(object$inference_scope, "classical") || object$method != "classic") {
     .cca_warn("Wilks/Bartlett asymptotic inference is returned only for classical CCA. Use cca_permutation() and/or cca_bootstrap() for this fitted method.")
     return(structure(list(method = object$method, scope = object$inference_scope,
                           message = "Classical asymptotic inference not applied."), class = "cca_inference"))
   }
-  r <- pmin(pmax(object$correlations, 0), 1 - 1e-12)
+  cm <- object$canonical_metrics
+  if (is.null(cm) || !identical(cm$moment_type,"centered_covariance") ||
+      !isTRUE(all(cm$centered_rank==c(object$p,object$q))) || length(object$correlations)!=min(object$p,object$q) || object$n<=object$p+object$q ||
+      any(!is.finite(object$correlations) | object$correlations<0 | object$correlations>=1-1e-12)) {
+    return(structure(list(method=object$method,message="Wilks/Bartlett requires complete nondegenerate roots and full centered ranks; refit without truncation."),class="cca_inference"))
+  }
+  r <- object$correlations
   m <- length(r); p <- object$p; q <- object$q; n <- object$n
   cfac <- n - 1 - (p + q + 1) / 2
   if (!is.finite(cfac) || cfac <= 0) {
@@ -93,111 +100,52 @@ print.cca_inference <- function(x, ...) {
 
 #' Permutation inference for canonical association
 #'
-#' For advanced estimators this is a resampling assessment of fitted canonical
-#' association. For classical CCA, `stepwise = TRUE` sequentially deflates
-#' earlier observed canonical score directions before testing later dimensions.
+#' Classical stepwise inference uses full score bases and closed testing.
+#' Advanced estimators return only a global association assessment.
 #' Exchangeability remains a scientific assumption of the design.
 #' @export
 cca_permutation <- function(object, B = 999, seed = NULL, stepwise = TRUE,
-                            max_stat = TRUE) {
-  if (!inherits(object, "cca_fit")) .cca_stop("object must inherit from 'cca_fit'.")
-  B <- as.integer(B); if (!is.finite(B) || B < 1L) .cca_stop("B must be a positive integer.")
-  if (B < 99L) .cca_warn("Small B: permutation p-values will have coarse resolution.")
-  m <- length(object$correlations)
-  null <- matrix(NA_real_, B, m)
-  .cca_with_seed(seed, {
-    for (b in seq_len(B)) {
-      perm <- sample.int(object$n)
-      ff <- .cca_perm_fit(object, object$X, object$Y[perm, , drop = FALSE])
-      if (!is.null(ff)) null[b, seq_len(min(m, length(ff$correlations)))] <- ff$correlations[seq_len(min(m, length(ff$correlations)))]
-    }
-  })
-  p_raw <- vapply(seq_len(m), function(k) (1 + sum(null[, k] >= object$correlations[k], na.rm = TRUE)) /
-                    (1 + sum(is.finite(null[, k]))), numeric(1))
-  if (isTRUE(max_stat)) {
-    p_adj <- vapply(seq_len(m), function(k) {
-      mx <- apply(null[, k:m, drop = FALSE], 1, function(z) {
-        z <- z[is.finite(z)]
-        if (length(z)) max(z) else NA_real_
-      })
-      (1 + sum(mx >= object$correlations[k], na.rm = TRUE)) / (1 + sum(is.finite(mx)))
-    }, numeric(1))
-  } else p_adj <- p_raw
-  step <- NULL
-  if (isTRUE(stepwise) && object$method == "classic" && m > 1) {
-    step <- matrix(NA_real_, B, m)
-    Xd <- object$Xs; Yd <- object$Ys
-    for (k in seq_len(m)) {
-      if (k > 1) {
-        u <- object$scores_x[, k - 1]; v <- object$scores_y[, k - 1]
-        Xd <- Xd - (u %*% crossprod(u, Xd)) / sum(u^2)
-        Yd <- Yd - (v %*% crossprod(v, Yd)) / sum(v^2)
-      }
-      .cca_with_seed(if (is.null(seed)) NULL else seed + k, {
-        for (b in seq_len(B)) {
-          perm <- sample.int(nrow(Yd))
-          f <- tryCatch(cca_classic(Xd, Yd[perm, , drop = FALSE], ncomp = 1,
-                                    center = FALSE, scale = FALSE), error = function(e) NULL)
-          if (!is.null(f)) step[b, k] <- f$correlations[1]
-        }
-      })
-    }
+                            max_stat = TRUE, exchangeable = FALSE) {
+  .cca_independent_permutation(object)
+  .cca_logical_flag(exchangeable,"exchangeable")
+  .cca_logical_flag(stepwise,"stepwise")
+  .cca_logical_flag(max_stat,"max_stat")
+  if (exchangeable && stepwise && identical(object$method,"classic")) {
+    ans <- cca_permutation_sequential(object,B,seed,statistic="roy",exchangeable=TRUE)
+    ans$exchangeable_declared <- TRUE
+    ans$note <- paste(ans$note,"Caller declared exchangeability; closure is mandatory regardless of max_stat.")
+    return(ans)
   }
-  p_step <- if (is.null(step)) rep(NA_real_, m) else vapply(seq_len(m), function(k)
-    (1 + sum(step[, k] >= object$correlations[k], na.rm = TRUE)) / (1 + sum(is.finite(step[, k]))), numeric(1))
-  out <- list(observed = object$correlations, null = null, p_value = p_raw,
-              p_maxT = p_adj, stepwise_null = step, p_stepwise = p_step,
-              B = B, seed = seed, fit = object,
-              note = "Permutation validity requires exchangeability. With nuisance residualization or complex dependence, use a design-specific permutation scheme.")
-  class(out) <- "cca_permutation"
-  out
+  ans <- .cca_global_permutation(object,B,seed,report_p=exchangeable && object$method %in% c("classic","ridge","shrinkage"))
+  ans$exchangeable_declared <- exchangeable
+  if (!exchangeable) ans$note <- paste(ans$note,"Exchangeability not declared: diagnostic distribution only, all p-values suppressed.")
+  ans
 }
 
 #' Circular-shift permutation for time-ordered paired blocks
 #' @export
-cca_permutation_time <- function(object, B = 999, min_shift = 1, seed = NULL) {
-  if (!inherits(object, "cca_fit")) .cca_stop("object must inherit from 'cca_fit'.")
-  B <- as.integer(B); if (!is.finite(B) || B < 1L) .cca_stop("B must be a positive integer.")
-  if (B < 99L) .cca_warn("Small B: permutation p-values will have coarse resolution.")
-  n <- object$n; m <- length(object$correlations)
-  if (n < 6) .cca_stop("Too few observations for circular-shift inference.")
-  shifts <- seq.int(min_shift, n - min_shift)
-  if (!length(shifts)) .cca_stop("No admissible circular shifts.")
-  null <- matrix(NA_real_, B, m)
-  used <- integer(B)
-  .cca_with_seed(seed, {
-    for (b in seq_len(B)) {
-      s <- sample(shifts, 1); used[b] <- s
-      idx <- c((s + 1):n, seq_len(s))
-      ff <- .cca_perm_fit(object, object$X, object$Y[idx, , drop = FALSE])
-      if (!is.null(ff)) null[b, seq_len(min(m, length(ff$correlations)))] <- ff$correlations[seq_len(min(m, length(ff$correlations)))]
-    }
-  })
-  pv <- vapply(seq_len(m), function(k) (1 + sum(null[, k] >= object$correlations[k], na.rm = TRUE)) /
-                 (1 + sum(is.finite(null[, k]))), numeric(1))
-  out <- list(observed = object$correlations, null = null, p_value = pv, shifts = used,
-              B = B, seed = seed, fit = object,
-              note = "Circular shifts preserve within-series ordering but are appropriate only when this null matches the scientific design.")
-  class(out) <- c("cca_permutation_time", "cca_permutation")
-  out
+cca_permutation_time <- function(object, B = 999, min_shift = 1, seed = NULL, cyclic_invariant = FALSE) {
+  .cca_require_design_inference(object)
+  if (!inherits(object,"cca_fit")) .cca_stop("Expected cca_fit.")
+  .cca_logical_flag(cyclic_invariant,"cyclic_invariant")
+  n<-object$n
+  if(n<6) .cca_stop("Too few observations for circular-shift assessment.")
+  min_shift<-.cca_resample_integer(min_shift,"min_shift",1L,floor(n/2))
+  shifts<-seq.int(min_shift,n-min_shift)
+  # The full cyclic group includes identity; restricted shifts are diagnostic only.
+  if(min_shift==1L) shifts<-0:(n-1L)
+  out<-.cca_global_permutation(object,B,seed,shifts,report_p=cyclic_invariant && min_shift==1L && object$method %in% c("classic","ridge","shrinkage"))
+  out$cyclic_invariant_declared <- cyclic_invariant
+  out$note<-paste(out$note,"Cyclic invariance under the null must be declared; ordinary stationarity alone does not guarantee it. Without declaration all p-values are suppressed.")
+  class(out)<-c("cca_permutation_time",class(out));out
 }
 
 .cca_match_components <- function(reference, candidate) {
-  R <- rbind(reference$loadings_x, reference$loadings_y)
-  C <- rbind(candidate$loadings_x, candidate$loadings_y)
+  R <- .cca_alignment_matrix(reference); C <- .cca_alignment_matrix(candidate)
   m <- min(ncol(R), ncol(C))
-  R <- R[, seq_len(m), drop = FALSE]; C <- C[, seq_len(m), drop = FALSE]
-  sim <- abs(stats::cor(R, C, use = "pairwise.complete.obs"))
-  ord <- integer(m); available <- seq_len(m)
-  for (k in seq_len(m)) {
-    j <- available[which.max(sim[k, available])]
-    ord[k] <- j; available <- setdiff(available, j)
-  }
-  signs <- vapply(seq_len(m), function(k) {
-    z <- sum(R[, k] * C[, ord[k]], na.rm = TRUE)
-    if (z < 0) -1 else 1
-  }, numeric(1))
-  list(order = ord, sign = signs)
+  sim <- .cca_cosine(R[,seq_len(m),drop=FALSE],C[,seq_len(m),drop=FALSE])
+  ord <- .cca_assignment(abs(sim)); signs <- ifelse(sim[cbind(seq_len(m),ord)]<0,-1,1)
+  list(order=ord,sign=signs)
 }
 
 .cca_boot_long <- function(M, replicate, quantity, block) {
@@ -207,105 +155,48 @@ cca_permutation_time <- function(object, B = 999, min_shift = 1, seed = NULL) {
 
 #' Bootstrap CCA uncertainty with component alignment
 #' @export
-cca_bootstrap <- function(object, B = 999, conf = 0.95, seed = NULL) {
-  if (!inherits(object, "cca_fit")) .cca_stop("object must inherit from 'cca_fit'.")
-  B <- as.integer(B); if (!is.finite(B) || B < 2L) .cca_stop("B must be at least 2 for bootstrap intervals.")
-  m <- length(object$correlations)
-  cors <- matrix(NA_real_, B, m)
-  longs <- vector("list", B * 6); pos <- 1L
-  redx <- matrix(NA_real_, B, m); redy <- matrix(NA_real_, B, m)
-  .cca_with_seed(seed, {
-    for (b in seq_len(B)) {
-      idx <- sample.int(object$n, object$n, replace = TRUE)
-      ff <- tryCatch(.cca_refit_like(object, object$X[idx, , drop = FALSE], object$Y[idx, , drop = FALSE]), error = function(e) NULL)
-      if (is.null(ff)) next
-      mm <- min(m, length(ff$correlations))
-      al <- .cca_match_components(object, ff)
-      ord <- al$order[seq_len(mm)]; sg <- al$sign[seq_len(mm)]
-      cors[b, seq_len(mm)] <- ff$correlations[ord]
-      for (k in seq_len(mm)) {
-        ff$loadings_x[, ord[k]] <- ff$loadings_x[, ord[k]] * sg[k]
-        ff$loadings_y[, ord[k]] <- ff$loadings_y[, ord[k]] * sg[k]
-        ff$cross_loadings_x[, ord[k]] <- ff$cross_loadings_x[, ord[k]] * sg[k]
-        ff$cross_loadings_y[, ord[k]] <- ff$cross_loadings_y[, ord[k]] * sg[k]
-        if (!is.null(ff$weights_x) && nrow(ff$weights_x) == object$p) ff$weights_x[, ord[k]] <- ff$weights_x[, ord[k]] * sg[k]
-        if (!is.null(ff$weights_y) && nrow(ff$weights_y) == object$q) ff$weights_y[, ord[k]] <- ff$weights_y[, ord[k]] * sg[k]
-      }
-      redx[b, seq_len(mm)] <- ff$redundancy_x[ord]
-      redy[b, seq_len(mm)] <- ff$redundancy_y[ord]
-      ref_names <- paste0("CV", seq_len(mm))
-      Lx <- ff$loadings_x[, ord, drop = FALSE]; colnames(Lx) <- ref_names
-      Ly <- ff$loadings_y[, ord, drop = FALSE]; colnames(Ly) <- ref_names
-      Cx <- ff$cross_loadings_x[, ord, drop = FALSE]; colnames(Cx) <- ref_names
-      Cy <- ff$cross_loadings_y[, ord, drop = FALSE]; colnames(Cy) <- ref_names
-      longs[[pos]] <- .cca_boot_long(Lx, b, "loading", "x"); pos <- pos + 1L
-      longs[[pos]] <- .cca_boot_long(Ly, b, "loading", "y"); pos <- pos + 1L
-      longs[[pos]] <- .cca_boot_long(Cx, b, "cross_loading", "x"); pos <- pos + 1L
-      longs[[pos]] <- .cca_boot_long(Cy, b, "cross_loading", "y"); pos <- pos + 1L
-      if (!is.null(ff$weights_x) && nrow(ff$weights_x) == object$p) { Wx <- ff$weights_x[, ord, drop = FALSE]; colnames(Wx) <- ref_names; longs[[pos]] <- .cca_boot_long(Wx, b, "weight", "x"); pos <- pos + 1L }
-      if (!is.null(ff$weights_y) && nrow(ff$weights_y) == object$q) { Wy <- ff$weights_y[, ord, drop = FALSE]; colnames(Wy) <- ref_names; longs[[pos]] <- .cca_boot_long(Wy, b, "weight", "y"); pos <- pos + 1L }
-    }
-  })
-  alpha <- (1 - conf) / 2
-  ci <- t(apply(cors, 2, stats::quantile, probs = c(alpha, 0.5, 1 - alpha), na.rm = TRUE))
-  colnames(ci) <- c("lower", "median", "upper")
-  correlation_ci <- data.frame(component = seq_len(m), estimate = object$correlations,
-                               lower = ci[, 1], median = ci[, 2], upper = ci[, 3])
-  used_longs <- if (pos > 1L) Filter(function(z) !is.null(z) && nrow(z), longs[seq_len(pos - 1L)]) else list()
-  variable_draws <- if (length(used_longs)) do.call(rbind, used_longs) else data.frame()
-  out <- list(fit = object, B = B, conf = conf, correlations = cors,
-              correlation_ci = correlation_ci, variable_draws = variable_draws,
-              redundancy_x = redx, redundancy_y = redy, seed = seed)
-  class(out) <- "cca_bootstrap"
-  out
+cca_bootstrap <- function(object, B = 999, conf = 0.95, seed = NULL,
+                          min_valid_fraction=0.9, min_valid=20L) {
+  .cca_independent_permutation(object)
+  .cca_warn("Pairs bootstrap assumes independent identically distributed sampling units; use a design-compatible plan for dependent data.")
+  plan <- cca_resampling_plan(object$n,B,scheme="pairs",seed=seed)
+  .cca_legacy_bootstrap(object,plan,conf,seed,min_valid_fraction,min_valid)
 }
 
 #' Cluster bootstrap preserving independent experimental units
 #' @export
-cca_bootstrap_grouped <- function(object, groups, B = 999, conf = 0.95, seed = NULL) {
-  if (!inherits(object, "cca_fit")) .cca_stop("object must inherit from 'cca_fit'.")
-  if (length(groups) != object$n) .cca_stop("groups must have one value per observation.")
-  B <- as.integer(B); if (!is.finite(B) || B < 2L) .cca_stop("B must be at least 2 for grouped bootstrap intervals.")
-  ug <- unique(groups); m <- length(object$correlations); cors <- matrix(NA_real_, B, m)
-  .cca_with_seed(seed, {
-    for (b in seq_len(B)) {
-      gs <- sample(ug, length(ug), replace = TRUE)
-      idx <- unlist(lapply(gs, function(g) which(groups == g)), use.names = FALSE)
-      ff <- tryCatch(.cca_refit_like(object, object$X[idx, , drop = FALSE], object$Y[idx, , drop = FALSE]), error = function(e) NULL)
-      if (!is.null(ff)) {
-        mm <- min(m, length(ff$correlations))
-        al <- tryCatch(.cca_match_components(object, ff), error = function(e) NULL)
-        ord <- if (is.null(al)) seq_len(mm) else al$order[seq_len(mm)]
-        cors[b, seq_len(mm)] <- ff$correlations[ord]
-      }
-    }
-  })
-  alpha <- (1-conf)/2
-  ci <- t(apply(cors, 2, stats::quantile, probs = c(alpha, 0.5, 1-alpha), na.rm = TRUE))
-  out <- list(fit = object, groups = groups, B = B, conf = conf, correlations = cors,
-              correlation_ci = data.frame(component = seq_len(m), estimate = object$correlations,
-                                           lower = ci[,1], median = ci[,2], upper = ci[,3]), seed = seed)
-  class(out) <- c("cca_bootstrap_grouped", "cca_bootstrap")
-  out
+cca_bootstrap_grouped <- function(object, groups, B = 999, conf = 0.95, seed = NULL,
+                                  min_valid_fraction=0.9, min_valid=20L) {
+  .cca_require_design_inference(object)
+  if (!inherits(object,"cca_fit")) .cca_stop("Expected cca_fit.")
+  plan <- cca_resampling_plan(object$n,B,scheme="cluster",groups=groups,seed=seed)
+  .cca_check_cluster_metadata(object,plan$groups)
+  out <- .cca_legacy_bootstrap(object,plan,conf,seed,min_valid_fraction,min_valid)
+  out$groups <- groups
+  class(out) <- c("cca_bootstrap_grouped",class(out));out
 }
 
 #' Bootstrap variable-selection stability
 #' @export
-cca_stability <- function(object, B = 500, threshold = 1e-8, seed = NULL) {
-  bt <- cca_bootstrap(object, B = B, seed = seed)
+cca_stability <- function(object, B = 500, threshold = 1e-8, seed = NULL,
+                          min_valid_fraction=0.9, min_valid=20L) {
+  .cca_scalar_number(threshold,"threshold",0,Inf)
+  bt <- cca_bootstrap(object,B=B,seed=seed,min_valid_fraction=min_valid_fraction,min_valid=min_valid)
   d <- bt$variable_draws
-  d <- d[d$quantity == "weight", , drop = FALSE]
-  if (!nrow(d)) .cca_stop("Weight-space stability is unavailable for this method. Use loading bootstrap intervals instead.")
-  key <- interaction(d$block, d$variable, d$component, drop = TRUE)
-  sp <- split(d, key)
-  tab <- do.call(rbind, lapply(sp, function(z) data.frame(
-    block = z$block[1], variable = z$variable[1], component = z$component[1],
-    selection_frequency = mean(abs(z$value) > threshold, na.rm = TRUE),
-    median_weight = stats::median(z$value, na.rm = TRUE))))
-  rownames(tab) <- NULL
-  out <- list(table = tab, bootstrap = bt, threshold = threshold)
-  class(out) <- "cca_stability"
-  out
+  d <- d[d$quantity == "weight", , drop=FALSE]
+  if (!nrow(d)) .cca_stop("Weight-space stability is unavailable for this method. Use loading bootstrap summaries instead.")
+  sp <- split(d,interaction(d$block,d$variable,d$component,drop=TRUE))
+  tab <- do.call(rbind,lapply(sp,function(z) {
+    v <- z$value[is.finite(z$value)]; n <- length(v); selected <- sum(abs(v)>threshold)
+    ok <- .cca_boot_valid(n,bt$B,min_valid_fraction,min_valid)
+    data.frame(block=z$block[1],variable=z$variable[1],component=z$component[1],
+      selection_frequency=if(ok)selected/n else NA_real_,median_weight=if(ok)stats::median(v) else NA_real_,
+      valid=n,attempted=bt$B,valid_fraction=n/bt$B,available=ok,
+      failure_lower=selected/bt$B,failure_upper=(selected+bt$B-n)/bt$B)
+  }))
+  rownames(tab)<-NULL
+  structure(list(table=tab,bootstrap=bt,threshold=threshold,
+    scope="threshold on effective fitted-representation coefficients; not support recovery or calibrated probability"),class="cca_stability")
 }
 
 #' Select the number of canonical components
@@ -313,7 +204,8 @@ cca_stability <- function(object, B = 500, threshold = 1e-8, seed = NULL) {
 cca_select_components <- function(object, method = c("wilks", "permutation", "cv"),
                                   alpha = 0.05, B = 499, X = NULL, Y = NULL,
                                   folds = 5, repeats = 3, seed = NULL,
-                                  cv_conf = 0.95) {
+                                  cv_conf = 0.95, exchangeable = FALSE) {
+  .cca_require_design_inference(object)
   method <- match.arg(method)
   if (method == "wilks") {
     inf <- cca_infer(object)
@@ -323,8 +215,11 @@ cca_select_components <- function(object, method = c("wilks", "permutation", "cv
     return(list(method = method, ncomp = ncomp, evidence = inf$table))
   }
   if (method == "permutation") {
-    pm <- cca_permutation(object, B = B, seed = seed)
-    keep <- which(pm$p_maxT <= alpha)
+    if (!identical(object$method,"classic")) .cca_stop("Sequential component selection by permutation requires classical CCA.")
+    if (!isTRUE(exchangeable)) .cca_stop("Declare exchangeability for inferential component selection.")
+    pm <- cca_permutation(object, B = B, seed = seed, exchangeable=exchangeable)
+    if (!length(pm$p_maxT) || any(!is.finite(pm$p_maxT))) .cca_stop("Permutation component selection unavailable: invalid or suppressed p-values.")
+    keep <- which(!is.na(pm$p_maxT) & pm$p_maxT <= alpha)
     ncomp <- if (length(keep)) max(keep) else 0L
     return(list(method = method, ncomp = ncomp, evidence = data.frame(component = seq_along(pm$p_maxT), p = pm$p_maxT)))
   }
@@ -361,10 +256,12 @@ cca_weight_diagnostics <- function(object, components = NULL, min_abs = 0.05,
                                    ridge_eps = 1e-4) {
   if (!inherits(object, "cca_fit")) .cca_stop("object must inherit from 'cca_fit'.")
   comps <- .cca_resolve_components(object, components, max_default = 4L)
-  has_w <- .cca_has_orig_weights(object, "both")
-
-  vif_x <- .cca_block_vif(object$Xs, ridge_eps = ridge_eps)
-  vif_y <- .cca_block_vif(object$Ys, ridge_eps = ridge_eps)
+  object <- .cca_association_view(object)
+  contracts <- list(X=.cca_weight_contract(object,"x"),Y=.cca_weight_contract(object,"y"))
+  has_w <- all(vapply(contracts,function(z)z$original,logical(1)))
+  vif_x <- .cca_block_vif(object$X, ridge_eps = ridge_eps)
+  vif_y <- .cca_block_vif(object$Y, ridge_eps = ridge_eps)
+  vif_x[apply(object$X,2,stats::sd)<=0]<-NA_real_;vif_y[apply(object$Y,2,stats::sd)<=0]<-NA_real_
 
   map_label <- function(vnames) {
     if (is.null(labels)) return(vnames)
@@ -373,7 +270,7 @@ cca_weight_diagnostics <- function(object, components = NULL, min_abs = 0.05,
   }
 
   axis_lvls <- vapply(comps, function(k) {
-    sprintf("CV%d (rho = %.4f)", k, object$correlations[k])
+    sprintf("CV%d (observed r = %.4f)", k, stats::cor(object$scores_x[,k],object$scores_y[,k]))
   }, character(1))
 
   rows <- vector("list", length(comps) * 2L)
@@ -385,18 +282,12 @@ cca_weight_diagnostics <- function(object, components = NULL, min_abs = 0.05,
       C <- if (blk == "X") object$cross_loadings_x[, k] else object$cross_loadings_y[, k]
       M_ref <- if (blk == "X") object$loadings_x else object$loadings_y
       vnames <- names(L) %||% rownames(M_ref) %||% paste0(tolower(blk), seq_along(L))
-      W <- if (has_w) {
-        as.numeric(if (blk == "X") object$weights_x[, k] else object$weights_y[, k])
-      } else {
-        rep(NA_real_, length(L))
-      }
+      contract <- contracts[[blk]]; available <- contract$original
+      W <- if (available) as.numeric(contract$weight[,k]) else rep(NA_real_,length(L))
+      SW <- if (available) as.numeric(contract$standardized_weight[,k]) else rep(NA_real_,length(L))
       vif_blk <- if (blk == "X") as.numeric(vif_x[vnames]) else as.numeric(vif_y[vnames])
-      inv_flag <- if (has_w) {
-        (sign(W) != sign(L)) & (abs(W) >= min_abs | abs(L) >= min_abs)
-      } else {
-        rep(FALSE, length(L))
-      }
-      inf_flag <- if (has_w) abs(W) > weight_inflation else rep(FALSE, length(L))
+      inv_flag <- ifelse(is.finite(SW)&is.finite(L),(sign(SW) != sign(L)) & (abs(SW) >= min_abs | abs(L) >= min_abs),NA)
+      inf_flag <- abs(SW) > weight_inflation
 
       rows[[pos]] <- data.frame(
         variable = vnames,
@@ -408,9 +299,12 @@ cca_weight_diagnostics <- function(object, components = NULL, min_abs = 0.05,
         loading = as.numeric(L),
         cross_loading = as.numeric(C),
         weight = W,
+        standardized_weight = SW,
+        association_space = object$association_space,
+        weight_space = if(available) contract$space else "unavailable_for_original_weights",
         vif = vif_blk,
         polarity_loading = ifelse(L >= 0, "Positive (+)", "Negative (-)"),
-        polarity_weight = if (has_w) ifelse(W >= 0, "Positive (+)", "Negative (-)") else NA_character_,
+        polarity_weight = ifelse(SW >= 0, "Positive (+)", "Negative (-)"),
         suppressor = inv_flag,
         collinear_inflation = inf_flag,
         stringsAsFactors = FALSE
@@ -435,8 +329,9 @@ cca_weight_diagnostics <- function(object, components = NULL, min_abs = 0.05,
       n_negative = sum(neg_idx, na.rm = TRUE),
       energy_positive = sum(sub$loading[pos_idx]^2, na.rm = TRUE),
       energy_negative = sum(sub$loading[neg_idx]^2, na.rm = TRUE),
-      max_abs_weight = if (has_w) max(abs(sub$weight), na.rm = TRUE) else NA_real_,
-      suppressors = paste(sub$variable[sub$suppressor], collapse = ", "),
+      max_abs_weight = if (any(is.finite(sub$weight))) max(abs(sub$weight), na.rm = TRUE) else NA_real_,
+      max_abs_standardized_weight = if (any(is.finite(sub$standardized_weight))) max(abs(sub$standardized_weight), na.rm = TRUE) else NA_real_,
+      suppressors = paste(sub$variable[which(sub$suppressor)], collapse = ", "),
       stringsAsFactors = FALSE
     )
   }))

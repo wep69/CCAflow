@@ -1,0 +1,78 @@
+---
+title: "Weights and structural coefficients"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Weights and structural coefficients}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Weights and structural coefficients.](figures/infographics/06-weights-structure.svg)
+
+## Scientific question
+
+Why can a variable have a large canonical coefficient but a small structural loading?
+
+## Statistical approach
+
+Weights form the score conditional on the other input variables; loadings are marginal correlations with that score. Standardized weights use observed input and score variation. Compare both in the same fitted representation and inspect redundancy or suppressor patterns.
+
+The methodological background for this topic includes [@SherryHenson2005]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(seed=6)
+f <- cca_ridge(d$X,d$Y,ncomp=2)
+cca_structure(f)
+if(requireNamespace("ggplot2",quietly=TRUE)) {
+ print(cca_structure_plot(f,metric="loading",type="lollipop"))
+ print(cca_structure_plot(f,metric="standardized_weight",type="heatmap"))
+}
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Coefficient signs depend on arbitrary paired axis orientation. Feature-space and latent coefficients cannot be relabeled as original-variable coefficients.
+
+## Exercise and review
+
+Compare structural and standardized-weight ranks under different ridge penalties. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Let $u=Xa$. The loading of $x_j$ is $\operatorname{cor}(x_j,u)$, whereas the coefficient $a_j$ participates in the joint score construction. An observed standardized coefficient is $a_j s_{x_j}/s_u$ when the affine score representation is verified. These quantities answer different questions: association of a variable with a score versus the effect of changing that variable while holding the other coordinates fixed in the score formula. Neither quantity is a causal treatment effect.
+
+## Decision framework and interpretation
+
+For a nonlinear, rank-transformed or derived-space fit, correlations between stored numeric inputs and scores can be descriptive even when original-space affine coefficients do not exist. Keep the feature-space coefficients for projection rather than relabeling them. In a partial fit the inputs are residualized; in an experimental fit they may be means or effects. A positive loading may change sign under a paired orientation change, so compare absolute magnitude or a scientifically fixed orientation.
+
+## Worked reasoning exercise
+
+If two standardized predictors are nearly identical, their coefficients can be large and opposite while their resulting score remains stable. Do not rank variables exclusively by raw absolute coefficients. Contrast the weight and loading tables and report a disagreement as a diagnostic of dependence, scaling or suppression; not as evidence that one variable is biologically harmful.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_structure-01` | First classical axis | `importance-structure.Rd:30` | NORMAL_TOPIC |
+| `cca_structure-02` | X-side unscaled ridge coefficients | `importance-structure.Rd:32` | NORMAL_TOPIC |
+| `cca_structure-03` | Y-side second ridge axis | `importance-structure.Rd:33` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/07.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

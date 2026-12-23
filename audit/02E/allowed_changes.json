@@ -1,0 +1,9 @@
+[
+  "DESCRIPTION",
+  "LOCAL_VALIDATION.md",
+  "MANIFEST.sha256",
+  "NAMESPACE",
+  "NEWS.md",
+  "R/validation.R",
+  "man/inference-validation.Rd"
+]

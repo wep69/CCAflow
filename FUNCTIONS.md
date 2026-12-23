@@ -1,3 +1,5 @@
+> **Historical inventory.** For 0.9.3.9012, consult `inst/extdata/compatibility/`, `NAMESPACE`, `man/` and `audit/12B6A/`. This is not a current validation certificate.
+
 # CCAflow public API inventory
 
 Version 0.1.0 development source. The API is grouped by scientific purpose rather than alphabetically.

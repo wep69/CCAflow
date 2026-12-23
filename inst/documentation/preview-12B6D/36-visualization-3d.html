@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Interactive three-dimensional displays and uncertainty</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+} </style>
+  <style type="text/css">body{max-width:900px;margin:auto;padding:2rem;color:#203448;background:#fff;font:17px/1.6 system-ui,sans-serif}h1,h2,h3{color:#173c56;line-height:1.25}h1{border-bottom:3px solid #207d73;padding-bottom:.5em}a{color:#145b86}table{border-collapse:collapse;width:100%}td,th{padding:.55em;border-bottom:1px solid #cddbe3;text-align:left;vertical-align:top}pre{padding:1em;background:#eef3f5;overflow:auto}img,svg{max-width:100%;height:auto}figure{margin:1.4em 0}figcaption{font-size:.9em;color:#4e6373}nav{background:#f1f5f7;padding:1rem}math[display=block]{overflow:auto} @media(max-width:650px){body{padding:.8rem;font-size:15px}}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Interactive three-dimensional displays and
+uncertainty</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#scientific-question" id="toc-scientific-question">Scientific question</a></li>
+<li><a href="#statistical-approach" id="toc-statistical-approach">Statistical approach</a></li>
+<li><a href="#reproducible-r-workflow" id="toc-reproducible-r-workflow">Reproducible R workflow</a></li>
+<li><a href="#interpretation-and-reporting" id="toc-interpretation-and-reporting">Interpretation and
+reporting</a></li>
+<li><a href="#exercise-and-review" id="toc-exercise-and-review">Exercise
+and review</a></li>
+<li><a href="#mathematical-and-methodological-foundations" id="toc-mathematical-and-methodological-foundations">Mathematical and
+methodological foundations</a></li>
+<li><a href="#decision-framework-and-interpretation" id="toc-decision-framework-and-interpretation">Decision framework and
+interpretation</a></li>
+<li><a href="#worked-reasoning-exercise" id="toc-worked-reasoning-exercise">Worked reasoning exercise</a></li>
+<li><a href="#three-contrasting-manual-contexts" id="toc-three-contrasting-manual-contexts">Three contrasting manual
+contexts</a></li>
+<li><a href="#further-reading" id="toc-further-reading">Further
+reading</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</nav>
+<p><strong>Development status (0.9.3.9015).</strong> R examples have not
+been executed in this snapshot. The capability registry separates source
+exposure, scientific conditions and runtime status. Permutation p-values
+require justified null invariance; bootstrap summaries are exploratory
+and may be suppressed for insufficient valid draws. Nominal coverage is
+not established for zero or repeated roots. Interpret coefficients in
+their verified fitted representation, not automatically as
+original-variable effects. Optional engines require separate probes.</p>
+<figure>
+<svg id="svg_b935862ce59aa32b8c91" alt="Conceptual workflow and interpretation guardrail for Interactive three-dimensional displays and uncertainty." width="1000" height="630" viewBox="0 0 1000 630"><rect width="100%" height="100%" fill="white" /><rect x="0" y="0" width="1000" height="122" rx="0" fill="#16324B" stroke="none" /><text x="42" y="35" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#A8D8D5" font-weight="bold" text-anchor="start">CCAFLOW  /  FIELD GUIDE  /  36</text><text x="42" y="73" font-family="DejaVu Sans,sans-serif" font-size="27" fill="white" font-weight="bold" text-anchor="start">Interactive three-dimensional displays and uncertainty</text><text x="42" y="168" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#536575" font-weight="bold" text-anchor="start">SCIENTIFIC WORKFLOW</text><rect x="42" y="192" width="278" height="216" rx="12" fill="#F1F6F8" stroke="#E7EEF3" /><circle cx="84" cy="233" r="22" fill="#236B9B" opacity="1"></circle><text x="84" y="240" font-family="DejaVu Sans,sans-serif" font-size="21" fill="white" font-weight="bold" text-anchor="middle">1</text><text x="65" y="281" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">Select three</text><text x="65" y="309" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">available axes</text><line x1="325" y1="300" x2="356" y2="300" stroke="#137C72" stroke-width="3"></line><path d="M348 293 L357 300 L348 307" fill="none" stroke="#137C72" stroke-width="3" /><rect x="363" y="192" width="278" height="216" rx="12" fill="#F1F6F8" stroke="#E7EEF3" /><circle cx="405" cy="233" r="22" fill="#137C72" opacity="1"></circle><text x="405" y="240" font-family="DejaVu Sans,sans-serif" font-size="21" fill="white" font-weight="bold" text-anchor="middle">2</text><text x="386" y="281" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">Construct</text><text x="386" y="309" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">empirical regions</text><line x1="646" y1="300" x2="677" y2="300" stroke="#137C72" stroke-width="3"></line><path d="M669 293 L678 300 L669 307" fill="none" stroke="#137C72" stroke-width="3" /><rect x="684" y="192" width="278" height="216" rx="12" fill="#F1F6F8" stroke="#E7EEF3" /><circle cx="726" cy="233" r="22" fill="#236B9B" opacity="1"></circle><text x="726" y="240" font-family="DejaVu Sans,sans-serif" font-size="21" fill="white" font-weight="bold" text-anchor="middle">3</text><text x="707" y="281" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">Render and export</text><text x="707" y="309" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="bold" text-anchor="start">widget</text><rect x="42" y="450" width="916" height="116" rx="10" fill="#FFF2E8" stroke="#E9C2A5" /><text x="65" y="481" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#B65D28" font-weight="bold" text-anchor="start">INTERPRETATION GUARDRAIL</text><text x="65" y="514" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#16324B" font-weight="normal" text-anchor="start">Do not fabricate a missing axis or claim nominal coverage.</text><text x="42" y="606" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#536575" font-weight="normal" text-anchor="start">Conceptual diagram | Source: CCAflow vignette 36-visualization-3d</text></svg>
+<figcaption aria-hidden="true">Conceptual workflow and interpretation
+guardrail for Interactive three-dimensional displays and
+uncertainty.</figcaption>
+</figure>
+<h2 id="scientific-question">Scientific question</h2>
+<p>How can three estimated axes and empirical uncertainty be shown
+without inventing a third axis?</p>
+<h2 id="statistical-approach">Statistical approach</h2>
+<p>Fit three estimable components, inspect their identity, and select
+three actual dimensions. Plot scores and vectors separately. Generate
+empirical ellipsoid geometry from complete bootstrap draws and suppress
+singular regions.</p>
+<p>The methodological background for this topic includes <span class="citation" data-cites="Fisher2016BootstrapPCA Wickham2011Tourr">(Fisher et al.
+2016; Wickham et al. 2011)</span>. The cited work provides context, not
+certification of the present implementation.</p>
+<h2 id="reproducible-r-workflow">Reproducible R workflow</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CCAflow)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">cca_agri_data</span>(<span class="at">seed=</span><span class="dv">36</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">cca_ridge</span>(d<span class="sc">$</span>X,d<span class="sc">$</span>Y,<span class="at">ncomp=</span><span class="dv">3</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">requireNamespace</span>(<span class="st">&quot;plotly&quot;</span>,<span class="at">quietly=</span><span class="cn">TRUE</span>)) <span class="fu">cca_scores_3d</span>(f)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">36</span>); draws <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">300</span>),<span class="dv">100</span>,<span class="dv">3</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>region <span class="ot">&lt;-</span> <span class="fu">cca_ellipsoid</span>(draws)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cca_uncertainty_geometry</span>(region)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">requireNamespace</span>(<span class="st">&quot;plotly&quot;</span>,<span class="at">quietly=</span><span class="cn">TRUE</span>)) <span class="fu">cca_uncertainty_plot</span>(draws)</span></code></pre></div>
+<h2 id="interpretation-and-reporting">Interpretation and reporting</h2>
+<p>State the fitted representation, the analysis unit, the number of
+components and the target of the calculation before interpreting the
+output. A three-dimensional visual can obscure uncertainty and is not a
+confidence region with guaranteed coverage. Browser WebGL rendering and
+HTML export require local validation.</p>
+<h2 id="exercise-and-review">Exercise and review</h2>
+<p>Construct a singular cloud and compare its diagnostic with a
+full-rank cloud. Keep a record of the configuration, compare the
+resulting tables using the same variable universe, and retain any
+warning or unavailable quantity rather than replacing it with zero.</p>
+<h2 id="mathematical-and-methodological-foundations">Mathematical and
+methodological foundations</h2>
+<p>An empirical ellipsoid can be constructed from the covariance of a
+cloud of three coordinates and a chosen radial scale. A singular cloud
+does not support a three-dimensional covariance ellipsoid. A bootstrap
+cloud represents variability of an estimated object under a resampling
+mechanism; a scatter of observation scores represents variation among
+observations. Neither is automatically a confidence region for a
+population root.</p>
+<h2 id="decision-framework-and-interpretation">Decision framework and
+interpretation</h2>
+<p>Require three estimable axes, verify orientation and inspect the
+number of complete valid draws and rank. Label the geometry, coordinate
+system and nominal construction. Plotly adds an interactive viewpoint,
+not additional statistical information. Use static companion plots for
+publication, and verify WebGL and export locally. When a region is
+suppressed, retain the diagnostic rather than fabricating a third
+dimension.</p>
+<h2 id="worked-reasoning-exercise">Worked reasoning exercise</h2>
+<p>If all draws have coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,a+b)</annotation></semantics></math>,
+they lie in a plane and their 3D covariance is singular. An ellipsoid
+with positive volume would be misleading. Compare this with independent
+three-dimensional draws and inspect the returned diagnostic; a geometric
+display still does not establish calibrated simultaneous coverage.</p>
+<h2 id="three-contrasting-manual-contexts">Three contrasting manual
+contexts</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case ID</th>
+<th>Teaching purpose from the curated manual</th>
+<th>Source topic and line</th>
+<th>Execution profile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cca_ellipsoid-01</code></td>
+<td>Small deterministic two-dimensional cloud</td>
+<td><code>geometry-06e.Rd:32</code></td>
+<td>NORMAL_TOPIC</td>
+</tr>
+<tr class="even">
+<td><code>cca_ellipsoid-02</code></td>
+<td>Three-dimensional Gaussian cloud</td>
+<td><code>geometry-06e.Rd:42</code></td>
+<td>NORMAL_TOPIC</td>
+</tr>
+<tr class="odd">
+<td><code>cca_ellipsoid-03</code></td>
+<td>Singular line cloud with suppression</td>
+<td><code>geometry-06e.Rd:43</code></td>
+<td>NORMAL_TOPIC</td>
+</tr>
+</tbody>
+</table>
+<p>Quick reference: <code>documentation/cheatsheets/10.md</code> in the
+installed package. The complete catalogue and topic runner are under
+<code>examples/12B6C</code>. Run each selected case in its topic
+context; the catalogue also records prerequisites, expected outcomes and
+source code. Optional and rejection cases require their stated
+conditions. These examples are source-reviewed, not executed here.</p>
+<h2 id="further-reading">Further reading</h2>
+<p>See the integrative tutorial
+(<code>01-foundations-to-advanced-tutorial</code>) for the complete
+workflow and the help pages for exact arguments.</p>
+<h2 class="unnumbered" id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Fisher2016BootstrapPCA" class="csl-entry" role="listitem">
+Fisher, Aaron, Brian Caffo, Brian Schwartz, and Vadim Zipunnikov. 2016.
+<span>“Fast, Exact Bootstrap Principal Component Analysis for p &gt; 1
+Million.”</span> <em>Journal of the American Statistical
+Association</em>. <a href="https://doi.org/10.1080/01621459.2015.1062383">https://doi.org/10.1080/01621459.2015.1062383</a>.
+</div>
+<div id="ref-Wickham2011Tourr" class="csl-entry" role="listitem">
+Wickham, Hadley, Dianne Cook, Heike Hofmann, and Andreas Buja. 2011.
+<span>“Tourr: An r Package for Exploring Multivariate Data with
+Projections.”</span> <em>Journal of Statistical Software</em> 40 (2):
+1–18. <a href="https://doi.org/10.18637/jss.v040.i02">https://doi.org/10.18637/jss.v040.i02</a>.
+</div>
+</div>
+</body>
+</html>

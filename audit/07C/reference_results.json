@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "normalized_adjacency_symmetric": {
+      "pass": true,
+      "value": null
+    },
+    "spectral_unit_rows": {
+      "pass": true,
+      "value": null
+    },
+    "spectral_separated_partition": {
+      "pass": true,
+      "value": 1.0
+    },
+    "density_noise_excluded": {
+      "pass": true,
+      "value": null
+    },
+    "density_partition": {
+      "pass": true,
+      "value": null
+    },
+    "ward_partition": {
+      "pass": true,
+      "value": null
+    },
+    "average_partition": {
+      "pass": true,
+      "value": null
+    },
+    "complete_partition": {
+      "pass": true,
+      "value": null
+    }
+  },
+  "passed": 8,
+  "total": 8
+}

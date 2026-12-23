@@ -1,0 +1,114 @@
+[
+  {
+    "gate": "G01",
+    "criterion": "Scientific scope",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "60-node roadmap, scoped estimands and release criteria; validation not complete",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G02",
+    "criterion": "Literature and gap analysis",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "Targeted literature review and 18 requirements complete; systematic novelty and specialist reviews pending",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G03",
+    "criterion": "Mathematics and statistics",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "01C mathematical audit plus 01D method-specific restrictions; corrections pending",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G04",
+    "criterion": "Architecture/API compatibility",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "01E architecture and object contract; implementation follows",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G05",
+    "criterion": "Implementation",
+    "status": "NOT_STARTED",
+    "evidence_or_next_step": "No estimator or public API changes through 01D",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G06",
+    "criterion": "Independent mathematical validation",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "24/24 numerical reference checks including counterexamples; R parity and calibration pending",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G07",
+    "criterion": "Unit and regression tests",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "Roadmap acceptance rules and static checks; R suite pending",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G08",
+    "criterion": "Simulation and benchmarks",
+    "status": "PENDING",
+    "evidence_or_next_step": "10",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G09",
+    "criterion": "Scientific visualization",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "2D/3D and uncertainty geometry contracts; implementation pending",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G10",
+    "criterion": "Contrasting examples and applications",
+    "status": "PENDING",
+    "evidence_or_next_step": "10/11",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G11",
+    "criterion": "Manual and vignettes",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "existing files preserved; 11",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G12",
+    "criterion": "References/dependencies/compatibility",
+    "status": "PARTIAL",
+    "evidence_or_next_step": "Method-level dependencies recorded from code; external engine compatibility and installed versions pending",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G13",
+    "criterion": "Reproducibility/runtime",
+    "status": "BLOCKED_RUNTIME",
+    "evidence_or_next_step": "R and Rscript unavailable; source manifest verified separately",
+    "phase": "01E",
+    "date": "2026-12-05"
+  },
+  {
+    "gate": "G14",
+    "criterion": "Scientific audit and release",
+    "status": "PENDING",
+    "evidence_or_next_step": "12; not release certified",
+    "phase": "01E",
+    "date": "2026-12-05"
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "checks": {
+    "complete": true,
+    "finite": true,
+    "fixed_direction_shift_invariance": true,
+    "summary_complete": true,
+    "mcse_nonnegative": true
+  },
+  "datasets": 750,
+  "fits": 2250,
+  "summary": [
+    {
+      "n": 30,
+      "ridge": 0,
+      "replicates": 150,
+      "external_mean": 0.340956757683958,
+      "external_mcse": 0.012059683230706511,
+      "gap_mean": 0.4478734729202474,
+      "gap_mcse": 0.011059329158251288
+    },
+    {
+      "n": 30,
+      "ridge": 0.1,
+      "replicates": 150,
+      "external_mean": 0.3527305163332706,
+      "external_mcse": 0.01156281083223137,
+      "gap_mean": 0.43403033523113893,
+      "gap_mcse": 0.010613153040806414
+    },
+    {
+      "n": 30,
+      "ridge": 1,
+      "replicates": 150,
+      "external_mean": 0.3703476601860356,
+      "external_mcse": 0.010404463661778211,
+      "gap_mean": 0.38429106885144976,
+      "gap_mcse": 0.009988334724902835
+    },
+    {
+      "n": 60,
+      "ridge": 0,
+      "replicates": 150,
+      "external_mean": 0.4768067322021231,
+      "external_mcse": 0.00797024231110196,
+      "gap_mean": 0.22160226055942195,
+      "gap_mcse": 0.00774422327356957
+    },
+    {
+      "n": 60,
+      "ridge": 0.1,
+      "replicates": 150,
+      "external_mean": 0.4767774876923304,
+      "external_mcse": 0.007999669964773979,
+      "gap_mean": 0.22108147260106673,
+      "gap_mcse": 0.00781929125656957
+    },
+    {
+      "n": 60,
+      "ridge": 1,
+      "replicates": 150,
+      "external_mean": 0.46777324786335783,
+      "external_mcse": 0.007854471136051479,
+      "gap_mean": 0.2179001597968995,
+      "gap_mcse": 0.007770425288536451
+    },
+    {
+      "n": 120,
+      "ridge": 0,
+      "replicates": 150,
+      "external_mean": 0.5496689749356327,
+      "external_mcse": 0.004202680538746839,
+      "gap_mean": 0.09438193206871343,
+      "gap_mcse": 0.0054011763570492675
+    },
+    {
+      "n": 120,
+      "ridge": 0.1,
+      "replicates": 150,
+      "external_mean": 0.5499328191863481,
+      "external_mcse": 0.004084312153800706,
+      "gap_mean": 0.09387116114875471,
+      "gap_mcse": 0.005381501086980412
+    },
+    {
+      "n": 120,
+      "ridge": 1,
+      "replicates": 150,
+      "external_mean": 0.5452206219539933,
+      "external_mcse": 0.0037322886261655407,
+      "gap_mean": 0.09224679368618768,
+      "gap_mcse": 0.005411299830998591
+    },
+    {
+      "n": 240,
+      "ridge": 0,
+      "replicates": 150,
+      "external_mean": 0.5757092929774844,
+      "external_mcse": 0.0020975383194665313,
+      "gap_mean": 0.044040484578102716,
+      "gap_mcse": 0.0035589252069126213
+    },
+    {
+      "n": 240,
+      "ridge": 0.1,
+      "replicates": 150,
+      "external_mean": 0.5756190814439585,
+      "external_mcse": 0.002107677153986219,
+      "gap_mean": 0.04402620219361673,
+      "gap_mcse": 0.0035605418581734064
+    },
+    {
+      "n": 240,
+      "ridge": 1,
+      "replicates": 150,
+      "external_mean": 0.572713710461198,
+      "external_mcse": 0.002201050748016509,
+      "gap_mean": 0.04408036822428058,
+      "gap_mcse": 0.0035905318227095074
+    },
+    {
+      "n": 480,
+      "ridge": 0,
+      "replicates": 150,
+      "external_mean": 0.5943052449431904,
+      "external_mcse": 0.0017529676113051938,
+      "gap_mean": 0.015051721685759727,
+      "gap_mcse": 0.0026591862429791256
+    },
+    {
+      "n": 480,
+      "ridge": 0.1,
+      "replicates": 150,
+      "external_mean": 0.594224929585333,
+      "external_mcse": 0.001756476394155299,
+      "gap_mean": 0.015078067132541152,
+      "gap_mcse": 0.002658939931084488
+    },
+    {
+      "n": 480,
+      "ridge": 1,
+      "replicates": 150,
+      "external_mean": 0.5925462202721936,
+      "external_mcse": 0.001788223331253398,
+      "gap_mean": 0.015227382223501734,
+      "gap_mcse": 0.002662977898152576
+    }
+  ]
+}

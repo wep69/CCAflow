@@ -1,0 +1,256 @@
+id,file,kind,source,group,replicates,title
+A001,A001-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0 | root 1,100,Training vs external correlation
+A002,A002-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0 | root 1,100,Distribution of training optimism
+A003,A003-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0 | root 2,100,Training vs external correlation
+A004,A004-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0 | root 2,100,Distribution of training optimism
+A005,A005-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0 | root 3,100,Training vs external correlation
+A006,A006-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0 | root 3,100,Distribution of training optimism
+A007,A007-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0.1 | root 1,100,Training vs external correlation
+A008,A008-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0.1 | root 1,100,Distribution of training optimism
+A009,A009-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0.1 | root 2,100,Training vs external correlation
+A010,A010-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0.1 | root 2,100,Distribution of training optimism
+A011,A011-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0.1 | root 3,100,Training vs external correlation
+A012,A012-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=0.1 | root 3,100,Distribution of training optimism
+A013,A013-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=1 | root 1,100,Training vs external correlation
+A014,A014-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=1 | root 1,100,Distribution of training optimism
+A015,A015-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=1 | root 2,100,Training vs external correlation
+A016,A016-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=1 | root 2,100,Distribution of training optimism
+A017,A017-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=1 | root 3,100,Training vs external correlation
+A018,A018-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=60 | ridge=1 | root 3,100,Distribution of training optimism
+A019,A019-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0 | root 1,100,Training vs external correlation
+A020,A020-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0 | root 1,100,Distribution of training optimism
+A021,A021-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0 | root 2,100,Training vs external correlation
+A022,A022-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0 | root 2,100,Distribution of training optimism
+A023,A023-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0 | root 3,100,Training vs external correlation
+A024,A024-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0 | root 3,100,Distribution of training optimism
+A025,A025-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0.1 | root 1,100,Training vs external correlation
+A026,A026-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0.1 | root 1,100,Distribution of training optimism
+A027,A027-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0.1 | root 2,100,Training vs external correlation
+A028,A028-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0.1 | root 2,100,Distribution of training optimism
+A029,A029-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0.1 | root 3,100,Training vs external correlation
+A030,A030-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=0.1 | root 3,100,Distribution of training optimism
+A031,A031-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=1 | root 1,100,Training vs external correlation
+A032,A032-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=1 | root 1,100,Distribution of training optimism
+A033,A033-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=1 | root 2,100,Training vs external correlation
+A034,A034-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=1 | root 2,100,Distribution of training optimism
+A035,A035-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=1 | root 3,100,Training vs external correlation
+A036,A036-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=150 | ridge=1 | root 3,100,Distribution of training optimism
+A037,A037-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0 | root 1,100,Training vs external correlation
+A038,A038-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0 | root 1,100,Distribution of training optimism
+A039,A039-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0 | root 2,100,Training vs external correlation
+A040,A040-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0 | root 2,100,Distribution of training optimism
+A041,A041-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0 | root 3,100,Training vs external correlation
+A042,A042-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0 | root 3,100,Distribution of training optimism
+A043,A043-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0.1 | root 1,100,Training vs external correlation
+A044,A044-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0.1 | root 1,100,Distribution of training optimism
+A045,A045-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0.1 | root 2,100,Training vs external correlation
+A046,A046-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0.1 | root 2,100,Distribution of training optimism
+A047,A047-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0.1 | root 3,100,Training vs external correlation
+A048,A048-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=0.1 | root 3,100,Distribution of training optimism
+A049,A049-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=1 | root 1,100,Training vs external correlation
+A050,A050-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=1 | root 1,100,Distribution of training optimism
+A051,A051-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=1 | root 2,100,Training vs external correlation
+A052,A052-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=1 | root 2,100,Distribution of training optimism
+A053,A053-train-external.svg,train-external,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=1 | root 3,100,Training vs external correlation
+A054,A054-gap.svg,gap,10B benchmark_reference_draws.csv,moderate | n=400 | ridge=1 | root 3,100,Distribution of training optimism
+A055,A055-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0 | root 1,100,Training vs external correlation
+A056,A056-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0 | root 1,100,Distribution of training optimism
+A057,A057-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0 | root 2,100,Training vs external correlation
+A058,A058-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0 | root 2,100,Distribution of training optimism
+A059,A059-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0 | root 3,100,Training vs external correlation
+A060,A060-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0 | root 3,100,Distribution of training optimism
+A061,A061-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0.1 | root 1,100,Training vs external correlation
+A062,A062-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0.1 | root 1,100,Distribution of training optimism
+A063,A063-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0.1 | root 2,100,Training vs external correlation
+A064,A064-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0.1 | root 2,100,Distribution of training optimism
+A065,A065-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0.1 | root 3,100,Training vs external correlation
+A066,A066-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=0.1 | root 3,100,Distribution of training optimism
+A067,A067-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=1 | root 1,100,Training vs external correlation
+A068,A068-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=1 | root 1,100,Distribution of training optimism
+A069,A069-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=1 | root 2,100,Training vs external correlation
+A070,A070-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=1 | root 2,100,Distribution of training optimism
+A071,A071-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=1 | root 3,100,Training vs external correlation
+A072,A072-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=60 | ridge=1 | root 3,100,Distribution of training optimism
+A073,A073-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0 | root 1,100,Training vs external correlation
+A074,A074-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0 | root 1,100,Distribution of training optimism
+A075,A075-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0 | root 2,100,Training vs external correlation
+A076,A076-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0 | root 2,100,Distribution of training optimism
+A077,A077-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0 | root 3,100,Training vs external correlation
+A078,A078-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0 | root 3,100,Distribution of training optimism
+A079,A079-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0.1 | root 1,100,Training vs external correlation
+A080,A080-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0.1 | root 1,100,Distribution of training optimism
+A081,A081-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0.1 | root 2,100,Training vs external correlation
+A082,A082-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0.1 | root 2,100,Distribution of training optimism
+A083,A083-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0.1 | root 3,100,Training vs external correlation
+A084,A084-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=0.1 | root 3,100,Distribution of training optimism
+A085,A085-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=1 | root 1,100,Training vs external correlation
+A086,A086-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=1 | root 1,100,Distribution of training optimism
+A087,A087-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=1 | root 2,100,Training vs external correlation
+A088,A088-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=1 | root 2,100,Distribution of training optimism
+A089,A089-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=1 | root 3,100,Training vs external correlation
+A090,A090-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=150 | ridge=1 | root 3,100,Distribution of training optimism
+A091,A091-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0 | root 1,100,Training vs external correlation
+A092,A092-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0 | root 1,100,Distribution of training optimism
+A093,A093-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0 | root 2,100,Training vs external correlation
+A094,A094-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0 | root 2,100,Distribution of training optimism
+A095,A095-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0 | root 3,100,Training vs external correlation
+A096,A096-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0 | root 3,100,Distribution of training optimism
+A097,A097-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0.1 | root 1,100,Training vs external correlation
+A098,A098-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0.1 | root 1,100,Distribution of training optimism
+A099,A099-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0.1 | root 2,100,Training vs external correlation
+A100,A100-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0.1 | root 2,100,Distribution of training optimism
+A101,A101-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0.1 | root 3,100,Training vs external correlation
+A102,A102-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=0.1 | root 3,100,Distribution of training optimism
+A103,A103-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=1 | root 1,100,Training vs external correlation
+A104,A104-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=1 | root 1,100,Distribution of training optimism
+A105,A105-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=1 | root 2,100,Training vs external correlation
+A106,A106-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=1 | root 2,100,Distribution of training optimism
+A107,A107-train-external.svg,train-external,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=1 | root 3,100,Training vs external correlation
+A108,A108-gap.svg,gap,10B benchmark_reference_draws.csv,near_tied | n=400 | ridge=1 | root 3,100,Distribution of training optimism
+A109,A109-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=0 | root 1,100,Training vs external correlation
+A110,A110-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=0 | root 1,100,Distribution of training optimism
+A111,A111-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=0 | root 2,100,Training vs external correlation
+A112,A112-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=0 | root 2,100,Distribution of training optimism
+A113,A113-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=0 | root 3,100,Training vs external correlation
+A114,A114-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=0 | root 3,100,Distribution of training optimism
+A115,A115-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=0.1 | root 1,100,Training vs external correlation
+A116,A116-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=0.1 | root 1,100,Distribution of training optimism
+A117,A117-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=0.1 | root 2,100,Training vs external correlation
+A118,A118-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=0.1 | root 2,100,Distribution of training optimism
+A119,A119-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=0.1 | root 3,100,Training vs external correlation
+A120,A120-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=0.1 | root 3,100,Distribution of training optimism
+A121,A121-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=1 | root 1,100,Training vs external correlation
+A122,A122-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=1 | root 1,100,Distribution of training optimism
+A123,A123-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=1 | root 2,100,Training vs external correlation
+A124,A124-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=1 | root 2,100,Distribution of training optimism
+A125,A125-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=60 | ridge=1 | root 3,100,Training vs external correlation
+A126,A126-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=60 | ridge=1 | root 3,100,Distribution of training optimism
+A127,A127-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=0 | root 1,100,Training vs external correlation
+A128,A128-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=0 | root 1,100,Distribution of training optimism
+A129,A129-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=0 | root 2,100,Training vs external correlation
+A130,A130-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=0 | root 2,100,Distribution of training optimism
+A131,A131-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=0 | root 3,100,Training vs external correlation
+A132,A132-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=0 | root 3,100,Distribution of training optimism
+A133,A133-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=0.1 | root 1,100,Training vs external correlation
+A134,A134-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=0.1 | root 1,100,Distribution of training optimism
+A135,A135-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=0.1 | root 2,100,Training vs external correlation
+A136,A136-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=0.1 | root 2,100,Distribution of training optimism
+A137,A137-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=0.1 | root 3,100,Training vs external correlation
+A138,A138-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=0.1 | root 3,100,Distribution of training optimism
+A139,A139-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=1 | root 1,100,Training vs external correlation
+A140,A140-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=1 | root 1,100,Distribution of training optimism
+A141,A141-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=1 | root 2,100,Training vs external correlation
+A142,A142-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=1 | root 2,100,Distribution of training optimism
+A143,A143-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=150 | ridge=1 | root 3,100,Training vs external correlation
+A144,A144-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=150 | ridge=1 | root 3,100,Distribution of training optimism
+A145,A145-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=0 | root 1,100,Training vs external correlation
+A146,A146-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=0 | root 1,100,Distribution of training optimism
+A147,A147-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=0 | root 2,100,Training vs external correlation
+A148,A148-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=0 | root 2,100,Distribution of training optimism
+A149,A149-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=0 | root 3,100,Training vs external correlation
+A150,A150-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=0 | root 3,100,Distribution of training optimism
+A151,A151-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=0.1 | root 1,100,Training vs external correlation
+A152,A152-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=0.1 | root 1,100,Distribution of training optimism
+A153,A153-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=0.1 | root 2,100,Training vs external correlation
+A154,A154-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=0.1 | root 2,100,Distribution of training optimism
+A155,A155-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=0.1 | root 3,100,Training vs external correlation
+A156,A156-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=0.1 | root 3,100,Distribution of training optimism
+A157,A157-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=1 | root 1,100,Training vs external correlation
+A158,A158-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=1 | root 1,100,Distribution of training optimism
+A159,A159-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=1 | root 2,100,Training vs external correlation
+A160,A160-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=1 | root 2,100,Distribution of training optimism
+A161,A161-train-external.svg,train-external,10B benchmark_reference_draws.csv,null | n=400 | ridge=1 | root 3,100,Training vs external correlation
+A162,A162-gap.svg,gap,10B benchmark_reference_draws.csv,null | n=400 | ridge=1 | root 3,100,Distribution of training optimism
+A163,A163-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0 | root 1,100,Training vs external correlation
+A164,A164-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0 | root 1,100,Distribution of training optimism
+A165,A165-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0 | root 2,100,Training vs external correlation
+A166,A166-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0 | root 2,100,Distribution of training optimism
+A167,A167-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0 | root 3,100,Training vs external correlation
+A168,A168-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0 | root 3,100,Distribution of training optimism
+A169,A169-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0.1 | root 1,100,Training vs external correlation
+A170,A170-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0.1 | root 1,100,Distribution of training optimism
+A171,A171-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0.1 | root 2,100,Training vs external correlation
+A172,A172-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0.1 | root 2,100,Distribution of training optimism
+A173,A173-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0.1 | root 3,100,Training vs external correlation
+A174,A174-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=0.1 | root 3,100,Distribution of training optimism
+A175,A175-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=1 | root 1,100,Training vs external correlation
+A176,A176-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=1 | root 1,100,Distribution of training optimism
+A177,A177-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=1 | root 2,100,Training vs external correlation
+A178,A178-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=1 | root 2,100,Distribution of training optimism
+A179,A179-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=60 | ridge=1 | root 3,100,Training vs external correlation
+A180,A180-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=60 | ridge=1 | root 3,100,Distribution of training optimism
+A181,A181-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0 | root 1,100,Training vs external correlation
+A182,A182-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0 | root 1,100,Distribution of training optimism
+A183,A183-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0 | root 2,100,Training vs external correlation
+A184,A184-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0 | root 2,100,Distribution of training optimism
+A185,A185-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0 | root 3,100,Training vs external correlation
+A186,A186-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0 | root 3,100,Distribution of training optimism
+A187,A187-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0.1 | root 1,100,Training vs external correlation
+A188,A188-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0.1 | root 1,100,Distribution of training optimism
+A189,A189-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0.1 | root 2,100,Training vs external correlation
+A190,A190-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0.1 | root 2,100,Distribution of training optimism
+A191,A191-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0.1 | root 3,100,Training vs external correlation
+A192,A192-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=0.1 | root 3,100,Distribution of training optimism
+A193,A193-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=1 | root 1,100,Training vs external correlation
+A194,A194-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=1 | root 1,100,Distribution of training optimism
+A195,A195-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=1 | root 2,100,Training vs external correlation
+A196,A196-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=1 | root 2,100,Distribution of training optimism
+A197,A197-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=150 | ridge=1 | root 3,100,Training vs external correlation
+A198,A198-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=150 | ridge=1 | root 3,100,Distribution of training optimism
+A199,A199-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0 | root 1,100,Training vs external correlation
+A200,A200-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0 | root 1,100,Distribution of training optimism
+A201,A201-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0 | root 2,100,Training vs external correlation
+A202,A202-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0 | root 2,100,Distribution of training optimism
+A203,A203-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0 | root 3,100,Training vs external correlation
+A204,A204-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0 | root 3,100,Distribution of training optimism
+A205,A205-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0.1 | root 1,100,Training vs external correlation
+A206,A206-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0.1 | root 1,100,Distribution of training optimism
+A207,A207-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0.1 | root 2,100,Training vs external correlation
+A208,A208-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0.1 | root 2,100,Distribution of training optimism
+A209,A209-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0.1 | root 3,100,Training vs external correlation
+A210,A210-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=0.1 | root 3,100,Distribution of training optimism
+A211,A211-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=1 | root 1,100,Training vs external correlation
+A212,A212-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=1 | root 1,100,Distribution of training optimism
+A213,A213-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=1 | root 2,100,Training vs external correlation
+A214,A214-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=1 | root 2,100,Distribution of training optimism
+A215,A215-train-external.svg,train-external,10B benchmark_reference_draws.csv,strong | n=400 | ridge=1 | root 3,100,Training vs external correlation
+A216,A216-gap.svg,gap,10B benchmark_reference_draws.csv,strong | n=400 | ridge=1 | root 3,100,Distribution of training optimism
+A217,A217-permutation.svg,permutation,10C calibration_reference_draws.csv,moderate | root 1,200,Closed permutation p-value distribution
+A218,A218-coverage.svg,coverage,10C calibration_reference_draws.csv,moderate | root 1,200,Bootstrap intervals and population target
+A219,A219-permutation.svg,permutation,10C calibration_reference_draws.csv,moderate | root 2,200,Closed permutation p-value distribution
+A220,A220-coverage.svg,coverage,10C calibration_reference_draws.csv,moderate | root 2,200,Bootstrap intervals and population target
+A221,A221-permutation.svg,permutation,10C calibration_reference_draws.csv,moderate | root 3,200,Closed permutation p-value distribution
+A222,A222-coverage.svg,coverage,10C calibration_reference_draws.csv,moderate | root 3,200,Bootstrap intervals and population target
+A223,A223-permutation.svg,permutation,10C calibration_reference_draws.csv,null | root 1,200,Closed permutation p-value distribution
+A224,A224-coverage.svg,coverage,10C calibration_reference_draws.csv,null | root 1,200,Bootstrap intervals and population target
+A225,A225-permutation.svg,permutation,10C calibration_reference_draws.csv,null | root 2,200,Closed permutation p-value distribution
+A226,A226-coverage.svg,coverage,10C calibration_reference_draws.csv,null | root 2,200,Bootstrap intervals and population target
+A227,A227-permutation.svg,permutation,10C calibration_reference_draws.csv,null | root 3,200,Closed permutation p-value distribution
+A228,A228-coverage.svg,coverage,10C calibration_reference_draws.csv,null | root 3,200,Bootstrap intervals and population target
+A229,A229-permutation.svg,permutation,10C calibration_reference_draws.csv,sparse | root 1,200,Closed permutation p-value distribution
+A230,A230-coverage.svg,coverage,10C calibration_reference_draws.csv,sparse | root 1,200,Bootstrap intervals and population target
+A231,A231-permutation.svg,permutation,10C calibration_reference_draws.csv,sparse | root 2,200,Closed permutation p-value distribution
+A232,A232-coverage.svg,coverage,10C calibration_reference_draws.csv,sparse | root 2,200,Bootstrap intervals and population target
+A233,A233-permutation.svg,permutation,10C calibration_reference_draws.csv,sparse | root 3,200,Closed permutation p-value distribution
+A234,A234-coverage.svg,coverage,10C calibration_reference_draws.csv,sparse | root 3,200,Bootstrap intervals and population target
+A235,A235-permutation.svg,permutation,10C calibration_reference_draws.csv,tied | root 1,200,Closed permutation p-value distribution
+A236,A236-coverage.svg,coverage,10C calibration_reference_draws.csv,tied | root 1,200,Bootstrap intervals and population target
+A237,A237-permutation.svg,permutation,10C calibration_reference_draws.csv,tied | root 2,200,Closed permutation p-value distribution
+A238,A238-coverage.svg,coverage,10C calibration_reference_draws.csv,tied | root 2,200,Bootstrap intervals and population target
+A239,A239-permutation.svg,permutation,10C calibration_reference_draws.csv,tied | root 3,200,Closed permutation p-value distribution
+A240,A240-coverage.svg,coverage,10C calibration_reference_draws.csv,tied | root 3,200,Bootstrap intervals and population target
+A241,A241-learning.svg,learning,10D learning_reference_draws.csv,n=30 | ridge=0,150,External association across training samples
+A242,A242-learning.svg,learning,10D learning_reference_draws.csv,n=30 | ridge=0.1,150,External association across training samples
+A243,A243-learning.svg,learning,10D learning_reference_draws.csv,n=30 | ridge=1,150,External association across training samples
+A244,A244-learning.svg,learning,10D learning_reference_draws.csv,n=60 | ridge=0,150,External association across training samples
+A245,A245-learning.svg,learning,10D learning_reference_draws.csv,n=60 | ridge=0.1,150,External association across training samples
+A246,A246-learning.svg,learning,10D learning_reference_draws.csv,n=60 | ridge=1,150,External association across training samples
+A247,A247-learning.svg,learning,10D learning_reference_draws.csv,n=120 | ridge=0,150,External association across training samples
+A248,A248-learning.svg,learning,10D learning_reference_draws.csv,n=120 | ridge=0.1,150,External association across training samples
+A249,A249-learning.svg,learning,10D learning_reference_draws.csv,n=120 | ridge=1,150,External association across training samples
+A250,A250-learning.svg,learning,10D learning_reference_draws.csv,n=240 | ridge=0,150,External association across training samples
+A251,A251-learning.svg,learning,10D learning_reference_draws.csv,n=240 | ridge=0.1,150,External association across training samples
+A252,A252-learning.svg,learning,10D learning_reference_draws.csv,n=240 | ridge=1,150,External association across training samples
+A253,A253-learning.svg,learning,10D learning_reference_draws.csv,n=480 | ridge=0,150,External association across training samples
+A254,A254-learning.svg,learning,10D learning_reference_draws.csv,n=480 | ridge=0.1,150,External association across training samples
+A255,A255-learning.svg,learning,10D learning_reference_draws.csv,n=480 | ridge=1,150,External association across training samples

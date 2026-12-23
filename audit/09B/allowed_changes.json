@@ -1,0 +1,8 @@
+[
+  "DESCRIPTION",
+  "MANIFEST.sha256",
+  "NEWS.md",
+  "R/000-utils.R",
+  "R/sparse-robust.R",
+  "man/core-methods.Rd"
+]

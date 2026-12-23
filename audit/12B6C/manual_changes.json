@@ -1,0 +1,187 @@
+[
+  {
+    "topic": "inference-06c.Rd",
+    "occurrences": 1,
+    "reason": "Replace unsupported exchangeability declaration on iris; distinguish ordered/matched/basic intervals and Roy/Wilks/null."
+  },
+  {
+    "topic": "inference-validation.Rd",
+    "occurrences": 1,
+    "reason": "Show sequential/global/diagnostic separately; no unsupported inference for observed rows."
+  },
+  {
+    "topic": "inference-validation.Rd",
+    "occurrences": 1,
+    "reason": "Replace treatment/species labels used as resampling clusters by independent simulated clusters; include expected rejection."
+  },
+  {
+    "topic": "inference-validation.Rd",
+    "occurrences": 1,
+    "reason": "Use core shrinkage in positive bootstrap instead of unvalidated specialized refit."
+  },
+  {
+    "topic": "inference-validation.Rd",
+    "occurrences": 1,
+    "reason": "Use explicitly iid data for sequential selection."
+  },
+  {
+    "topic": "cca-05a.Rd",
+    "occurrences": 1,
+    "reason": "Inspect signed vs bounded aggregate criteria."
+  },
+  {
+    "topic": "cca-05a.Rd",
+    "occurrences": 1,
+    "reason": "Third use is validation of a proposed metric, not identical aggregate print."
+  },
+  {
+    "topic": "simulation-10a.Rd",
+    "occurrences": 1,
+    "reason": "Catalogue integrity and discovery as an independent purpose."
+  },
+  {
+    "topic": "teaching-tours.Rd",
+    "occurrences": 1,
+    "reason": "Different analysis goals for fixed generator."
+  },
+  {
+    "topic": "teaching-tours.Rd",
+    "occurrences": 1,
+    "reason": "Use treatment summaries rather than just count rows."
+  },
+  {
+    "topic": "teaching-tours.Rd",
+    "occurrences": 1,
+    "reason": "Use separate training and projection, not just a different n."
+  },
+  {
+    "topic": "experimental.Rd",
+    "occurrences": 1,
+    "reason": "Avoid duplicated default group; compare different aggregation levels."
+  },
+  {
+    "topic": "visualization-08e.Rd",
+    "occurrences": 1,
+    "reason": "Resource guard demonstration, not an identical result under a nonbinding limit."
+  },
+  {
+    "topic": "visualization-08e.Rd",
+    "occurrences": 1,
+    "reason": "Explicit vector sizing and format."
+  },
+  {
+    "topic": "advanced-methods.Rd",
+    "occurrences": 1,
+    "reason": "Do not describe linear callbacks as trained deep models."
+  },
+  {
+    "topic": "advanced-methods.Rd",
+    "occurrences": 1,
+    "reason": "Make Stan examples explicit opt-in; remove silent try and dependent suppression."
+  },
+  {
+    "topic": "advanced-methods.Rd",
+    "occurrences": 1,
+    "reason": "Avoid lazy interpreter guard that skips configured but uninitialized environment; require explicit opt-in."
+  },
+  {
+    "topic": "advanced-methods.Rd",
+    "occurrences": 1,
+    "reason": "Contrasting lag and synthetic temporal structure; no causal interpretation."
+  },
+  {
+    "topic": "advanced-methods.Rd",
+    "occurrences": 1,
+    "reason": "Independent tensor example with one requested dimension."
+  },
+  {
+    "topic": "advanced-methods.Rd",
+    "occurrences": 1,
+    "reason": "Shared latent tensor example with two ridge dimensions."
+  },
+  {
+    "topic": "advanced-methods.Rd",
+    "occurrences": 1,
+    "reason": "Full-rank small matricized blocks with classical estimator; not tensor decomposition."
+  },
+  {
+    "topic": "geometry-06e.Rd",
+    "occurrences": 1,
+    "reason": "Positive illustrative summaries use default validity thresholds; no relaxation to force availability."
+  },
+  {
+    "topic": "bootstrap-importance-06d.Rd",
+    "occurrences": 1,
+    "reason": "Positive illustrative summaries use default validity thresholds; no relaxation to force availability."
+  },
+  {
+    "topic": "alignment-06b.Rd",
+    "occurrences": 1,
+    "reason": "Distinguish ledger from statistical summary."
+  },
+  {
+    "topic": "publication.Rd",
+    "occurrences": 1,
+    "reason": "Circle example uses classical orthogonal score axes."
+  },
+  {
+    "topic": "sparse-support-09a.Rd",
+    "occurrences": 1,
+    "reason": "Show actual penalty and group structure rather than three unpenalized fits."
+  },
+  {
+    "topic": "multiblock.Rd",
+    "occurrences": 1,
+    "reason": "Contrast sparse stability vs bootstrap of differing number of blocks/dimensions."
+  },
+  {
+    "topic": "inference-validation.Rd",
+    "occurrences": 1,
+    "reason": "Validate actual balanced and unbalanced sampling clusters; label species holdout as domain transfer."
+  },
+  {
+    "topic": "inference-validation.Rd",
+    "occurrences": 1,
+    "reason": "Clarify assumptions of observed-data demonstrations."
+  },
+  {
+    "topic": "inference-validation.Rd",
+    "occurrences": 1,
+    "reason": "Select explicit internal engine in stability example."
+  },
+  {
+    "topic": "teaching-tours.Rd",
+    "occurrences": 1,
+    "reason": "Guard optional static graphics dependency."
+  },
+  {
+    "topic": "teaching-tours.Rd",
+    "occurrences": 1,
+    "reason": "Guard graphics renderer."
+  },
+  {
+    "topic": "teaching-tours.Rd",
+    "occurrences": 1,
+    "reason": "Contrast component and displayed-variable count; guard optional plots."
+  },
+  {
+    "topic": "importance-04d.Rd",
+    "occurrences": 1,
+    "reason": "Use explicitly simulated independent paired rows for external perturbation and dropout."
+  },
+  {
+    "topic": "importance-04d.Rd",
+    "occurrences": 1,
+    "reason": "Match the replacement data and clarify stratification."
+  },
+  {
+    "topic": "importance-04d.Rd",
+    "occurrences": 1,
+    "reason": "Match explicit IDs to training/test row names."
+  },
+  {
+    "topic": "publication.Rd",
+    "occurrences": 1,
+    "reason": "Check nonmissing artifacts and clean temporary outputs."
+  }
+]

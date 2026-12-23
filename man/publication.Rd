@@ -32,8 +32,10 @@ cca_report(object, file = "cca_report.md",
 \item{...}{Additional plot, table or report controls, such as \code{components}, \code{block} (\code{"x"}, \code{"y"} or \code{"both"}), \code{style} (\code{"dot"} or \code{"lollipop"}), \code{polarity_color}, \code{thresholds}, \code{vif_cap}, \code{squish}, \code{variable_labels}, \code{order_by_component}, \code{sparsity_mode} (\code{"binary"}, \code{"signed"} or \code{"magnitude"}) and \code{highlight_zero}.}
 }
 \value{A ggplot/plotly object, palette, output path, data frame/formatted table, or report path.}
-\details{Static figures are editable ggplot objects whenever possible. PDF/SVG are preferred for vector output and TIFF/PNG can be exported at journal-ready resolution.}
+\details{From version 0.9.3.9008, legacy association displays use the stored numeric block (not the transformed rank/copula block). Coefficient tables and plots require a verified original affine representation. Diagnostic standardized weights divide by the observed score SD. Dual correlation circles use separate score-block panels; legacy biplots use a labelled scaled association overlay on a single block of standardized scores, or paired scores without vectors for a single displayed axis. Use \code{cca_biplot_panels()} for separate scales. Binary sparsity displays mark nonzero effective coefficients, not recovery of the deflated sparse support. Static figures are editable ggplot objects whenever possible. PDF/SVG are preferred for vector output and TIFF/PNG can be exported at journal-ready resolution.}
 \examples{
+# Reproducible topic setup; numerical output requires local R validation.
+set.seed(1262026)
 ## Reusable fits on disparate datasets (fast, reproducible)
 ag <- cca_agri_data(n = 120, seed = 1)
 fit_ag <- cca_classic(ag$X, ag$Y, ncomp = 2)
@@ -52,7 +54,7 @@ fit_mt <- cca_classic(mtcars[, 1:3], mtcars[, 4:6], ncomp = 2)
 if (requireNamespace("ggplot2", quietly = TRUE)) {
   p_scree <- cca_plot(fit_ag, "scree")
   p_scores <- cca_plot(fit_ag, "scores")
-  p_circle <- cca_plot(fit_ridge, "circle")
+  p_circle <- cca_plot(fit_ag, "circle")
   p_heatmap <- cca_plot(fit_kernel, "heatmap")
   p_biplot <- cca_plot(fit_ag, "biplot")
   p_redundancy <- cca_plot(fit_ridge, "redundancy")
@@ -94,8 +96,8 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
   p_bal_2 <- cca_plot(fit_ridge, "bipolar_balance", components = 1:3)
 
   ## Bootstrap bipolar weights with zero-crossing highlight
-  boot_ex1 <- cca_bootstrap(fit_ag, B = 15, seed = 10)
-  boot_ex2 <- cca_bootstrap(fit_mt, B = 15, seed = 11)
+  boot_ex1 <- cca_bootstrap(fit_ag, B = 99, seed = 10)
+  boot_ex2 <- cca_bootstrap(fit_mt, B = 99, seed = 11)
   p_bt_1 <- cca_plot(boot_ex1, quantity = "weight", block = "both", highlight_zero = TRUE)
   p_bt_2 <- cca_plot(boot_ex2, quantity = "weight", block = "both",
                      highlight_zero = TRUE, grayscale = TRUE)
@@ -151,7 +153,8 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
   f_svg <- tempfile(fileext = ".svg")
   cca_export(p1, f_svg, preset = "single")
 
-  file.exists(c(f_pdf, f_tiff, f_svg))
+  stopifnot(all(file.exists(c(f_pdf,f_tiff,f_svg))))
+  unlink(c(f_pdf,f_tiff,f_svg))
 }
 
 ## ---- cca_table: types and formats across three datasets ----
@@ -189,7 +192,7 @@ if (requireNamespace("flextable", quietly = TRUE) &&
 }
 
 ## ---- cca_report: reproducible markdown reports ----
-boot_ag <- cca_bootstrap(fit_ag, B = 19, seed = 1)
+boot_ag <- cca_bootstrap(fit_ag, B = 99, seed = 1)
 f1 <- tempfile(fileext = ".md")
 cca_report(fit_ag, file = f1, format = "markdown", bootstrap = boot_ag,
            include_figures = FALSE)

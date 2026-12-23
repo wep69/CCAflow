@@ -1,0 +1,476 @@
+---
+title: "CCAflow: From foundations to advanced scientific workflows"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{CCAflow: From foundations to advanced scientific workflows}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for CCAflow: From foundations to advanced scientific workflows.](figures/infographics/01-foundations-to-advanced-tutorial.svg)
+
+## Purpose and scope
+
+CCAflow integrates two-block and multiblock canonical association methods, experimental representations, model diagnostics, importance, ranking, validation, stability and graphics. Start with the scientific target, not the estimator name. A canonical correlation is the correlation between paired linear combinations selected to represent the relationship between two sets of variables. The original CCA objective [@Hotelling1936] is distinct from the observed correlation of regularized or nonlinear scores.
+
+### Mathematical roadmap
+
+For centered paired matrices $X$ and $Y$, with within-block covariance matrices $S_{xx}$ and $S_{yy}$ and cross covariance $S_{xy}$, classical CCA solves
+
+$$\max_{a,b} a^T S_{xy}b \quad \text{subject to} \quad a^T S_{xx}a=b^T S_{yy}b=1.$$
+
+The whitened cross-covariance is $S_{xx}^{-1/2}S_{xy}S_{yy}^{-1/2}$ in the full-rank case. Its singular values are the ordered sample roots, and directions are recovered by inverse whitening. In ridge CCA, use the penalized metrics $S_{xx}+\lambda_x I$ and $S_{yy}+\lambda_y I$. Their objective values must be separated from empirical correlations. In rank-deficient cases restrict the analysis to numerically estimable directions. Close or repeated roots make individual axes weakly identified even if a subspace is stable.
+
+For a centered variable $z$ and a score matrix $U$, the projection-based communality is
+
+$$ R^2(z;U)=\frac{z^T P_U z}{z^T z}, \qquad P_U=UU^+,$$
+
+where $U^+$ is the Moore-Penrose inverse. The opposite block gives directional redundancy. When scores are nonorthogonal, the sum of squared marginal correlations need not equal the joint projection. This distinction extends the usual redundancy interpretation [@StewartLove1968].
+
+## A complete starter workflow
+
+The following synthetic data describe soil and plant traits only for instructional purposes. The workflow intentionally separates model fitting, descriptive interpretation, selection, ranking and bootstrap assessment.
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(n=120,seed=101)
+cca_audit(d$X,d$Y)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+cca_canonical_metrics(f)
+cca_structure(f)
+cca_redundancy(f)$blocks
+importance <- cca_importance(f)
+rank <- cca_rank_variables(f,level="aggregate")
+consensus <- cca_rank_consensus(rank,method="weighted",weights=c(.4,.3,.3))
+cca_rank_table(consensus,format="wide")
+plan <- cca_resampling_plan(f$n,B=100,seed=101)
+boot <- cca_align_bootstrap(cca_bootstrap_design(f,plan))
+summary <- cca_bootstrap_importance(boot,level="aggregate",top_k=2)
+summary$importance
+summary$consensus_top_k
+if(requireNamespace("ggplot2",quietly=TRUE)) cca_rank_plot(rank)
+if(requireNamespace("plotly",quietly=TRUE)) cca_scores_3d(f)
+```
+
+The example uses a classroom budget of 100 refits. Scientific uncertainty requires a justified number of resamples, explicit failure handling and calibration; the default percentage of valid refits alone does not ensure coverage. Do not interpret empirical frequencies as formal selection probabilities.
+
+## From a scientific question to an analysis plan
+
+The first decision is the target, not the software function. A study of paired soil properties and crop traits can ask whether combinations of the two blocks co-vary among plots, whether the association persists in independent plots, whether a treatment-level pattern remains after adjustment, or which measured variables are most represented by an estimated association. These are different targets. CCA is not in itself a causal model, an experimental treatment test, or a univariate prediction model. The following workflow separates those decisions before fitting any estimator.
+
+| Target | Suitable starting point | Essential qualification |
+|---|---|---|
+| Association among observed paired units | Classical or regularized CCA | Training correlations are optimized in the sample |
+| Between-treatment association | Treatment means or an estimable effect representation | Derived rows are not independent plot-level replicates |
+| Association after adjustment | Partial CCA | Residualization does not establish exchangeability or causal identification |
+| Temporal or functional association | Aligned series or fixed-grid curve representation | Keep the independent unit and alignment rule explicit |
+| Common representation of several blocks | MAXVAR or a supported external multiblock method | Consensus objective is not a two-block correlation |
+| Generalization | Fixed training fit and genuinely independent holdout | No test-set tuning or reorientation |
+| Scientific inference | Supported null-invariance procedure or separately justified interval method | Check assumptions, target and calibration |
+
+### A hand-calculated example
+
+Consider population covariance matrices $S_{xx}=S_{yy}=I_2$ and $S_{xy}=\operatorname{diag}(0.8,0.3)$. The leading canonical directions are the first coordinate of each block, with population correlation 0.8. The next pair has correlation 0.3. These values follow from the singular values of $S_{xy}$; they do not require an R fit. With ridge penalties $\lambda_x=\lambda_y=1$, the whitened penalized matrix is $S_{xy}/2$, yielding objective values 0.4 and 0.15. The observed population correlations along the same coordinate directions are still 0.8 and 0.3. The direction, objective and empirical correlation are related but not interchangeable. In real data they must be computed and compared separately.
+
+### Plan a defensible study
+
+1. Establish a unique identifier and the physical unit in both blocks. Record the hierarchy of plants, plots, blocks, farms or times. Decide whether the target is an individual observation, a mean, an adjusted effect or a curve.
+2. Write the data dictionary and preprocessing protocol. Use training estimates for centering, scaling, feature construction and selection. Retain exclusions and reasons.
+3. Assess complete paired rows and numerical rank. Fix the representation, estimator candidates and tuning protocol. Keep the same validation units for competing methods.
+4. Interpret observed score correlations, structural loadings and redundancy before choosing variables. Check coefficient-space availability. Avoid treating descriptive rankings as hypothesis tests.
+5. Decide the resampling unit and estimand. Record failure denominators and near-axis identification issues. Use an independent holdout when the question is generalization.
+6. Preserve the fit, settings, version metadata, attempted-fit ledger, figures and a written limitations statement. A planned analysis is not a completed computation.
+
+## Three contrasting analytical routes
+
+### Route A: classical association and a justified sequential null
+
+The synthetic Gaussian generator below supplies independent paired rows with known population roots. The complete classical fit is used for the sequential test. Do not transfer this code to derived effects, clustered rows, autocorrelated series or residualized data without a valid null-invariance argument.
+
+```{r}
+d0 <- cca_simulation_case("sparse", n=120, seed=601)
+f0 <- cca_classic(d0$X, d0$Y)
+cca_canonical_metrics(f0)
+p0 <- cca_permutation_sequential(f0, B=199, seed=602,
+                                statistic="wilks", exchangeable=TRUE)
+p0$p_closed
+p0$ledger
+```
+
+The closure controls the sequential decision only within its methodological scope. A failure to reject is not proof that all remaining associations are zero. The small number of permutations is pedagogical; a final study needs a justified Monte Carlo budget. Report the smallest attainable p-value, attempted permutations and the hypothesis family.
+
+### Route B: regularization, external association and fixed directions
+
+Use an independent synthetic training and holdout sample with the same known Gaussian covariance. Fix the penalty and retained dimension in advance for this illustration. Assign disjoint identifiers because the generator uses the same default ID pattern. The source-level validation routine checks those identifiers and variable names, but the scientific independence of the samples is a design property, not a consequence of naming.
+
+```{r}
+tr <- cca_simulation_case("moderate", n=120, seed=603)
+te <- cca_simulation_case("moderate", n=240, seed=604)
+rownames(te$X) <- rownames(te$Y) <- paste0("holdout", seq_len(nrow(te$X)))
+fr <- cca_ridge(tr$X, tr$Y, ncomp=1, lambda_x=.1, lambda_y=.1)
+ev <- cca_external_validate(fr, te$X, te$Y,
+                            rownames(te$X), rownames(te$Y), independent=TRUE)
+ev$table
+```
+
+Compare training and signed held-out correlation, not the regularized optimization spectrum. A Fisher interval on independent bivariate-normal held-out scores can target the population correlation conditional on the fixed training directions. It is not an interval for the optimized population canonical root. A full example is supplied in `inst/extdata/holdout_inference_12B6B.R`. If a real holdout contains repeated plots or is selected after looking at results, the conditional inference needs a different justification.
+
+### Route C: experimental association at a derived level
+
+Use the blocked factorial generator to contrast plot-level and treatment-means association. The metadata deliberately identifies simulated blocks. Aggregation changes the number and meaning of observations, so a low-dimensional ridge fit can be used descriptively on the treatment rows. Do not use the number of plots as the sample size for inference on those mean scores.
+
+```{r}
+db <- cca_simulation_case("blocked_factorial", n=120, seed=605)
+mb <- db$metadata
+mb$row_id <- mb$id
+mb$trt <- interaction(mb$A, mb$B)
+pb <- cca_prepare_design(db$X, db$Y, mb$id, mb$id, metadata=mb,
+                         roles=c(treatment="trt", block="block"))
+fb <- cca_experimental(pb, "means", method="ridge", params=list(ncomp=1))
+cca_canonical_metrics(fb)
+```
+
+The scientific report must label the treatment-level estimand. Plot-level, adjusted-means and within-block effect analyses answer other questions. Structured refitting, uncertainty propagation and randomization inference require matching design-specific procedures; the generic iid route remains restricted.
+
+## Uncertainty, identification and honest reporting
+
+Ordered classical roots are nonnegative. A zero root lies at a boundary, while repeated roots make individual directions nonunique. Global sign alignment and matching do not restore identifiability. A matched-axis interval and a native-order interval describe different summaries; a stable subspace can coexist with unstable axes. Report sample near-tie flags only as diagnostics, not as tests of population separation.
+
+The independent reference study in 12B.6B used 100 independent Gaussian datasets per scenario and sample size and 199 resamples per configuration. For $n=240$, first-root coverage was 0%, 12%, 15% and 2% under the null for the percentile, basic and two subsampling configurations, respectively. For repeated roots the corresponding estimates were 39%, 77%, 73% and 61%. BCa frequently lacked an empirically resolvable adjusted quantile. These are observed pilot results for the reference implementation, not R validation or universal rankings of interval methods. In the same study, approximate Fisher intervals on independent held-out scores covered their distinct conditional targets in 93% to 97% of the replicates across configurations. With 100 replicates the Monte Carlo uncertainty is considerable. No method is certified here for general population-root confidence intervals.
+
+Use the default 20 valid draws and 90% valid fraction as eligibility thresholds, not statistical guarantees. At least four outputs matter: number attempted, number valid, the estimand or alignment definition, and whether the bounds have verified coverage. A missing value or a suppressed interval is not evidence of no association. For multiplicity, complex nuisance adjustment or structured resampling, the currently supported scope must be checked rather than assumed.
+
+## Reading and assessment pathway
+
+The 39 thematic chapters develop individual aspects of the pipeline. Every thematic chapter now identifies three specific curated cases from the installed `examples/12B6C/case_catalog.csv`. These references lead to the actual manual context and topic script, including guarded and expected-rejection cases. The case runner is described in `examples/12B6C/README.md`; select a case or topic rather than copying a single call that depends on earlier setup. All case executions remain pending. The 12 quick references are in `documentation/cheatsheets`, the 40 conceptual diagrams accompany the numbered sources, and the 255 independent-reference atlas figures are indexed in `documentation/atlas/index.csv`. None of the conceptual diagrams is a plot of a newly executed R fit.
+
+For a capstone exercise, choose a scientific question, complete a design and estimand checklist, execute one supported fit in a verified R environment, compare two training-only estimator configurations, and produce a reproducibility ledger and a paragraph distinguishing association, stability and inference. Mark outputs that cannot be estimated. Assessment should reward justified decisions and traceable failures, not the largest association or the smallest p-value.
+
+## Learning path: from foundations to advanced workflows
+### 02. Getting started with paired data
+
+How do soil properties relate to plant responses across the same plots? Start with a seeded synthetic agronomy dataset. Audit the blocks, fit a low-dimensional classical model, and compare observed score correlations with structural associations. The row, not the variable, is the paired sampling unit.
+
+**Decision checkpoint.** A large training correlation is not an independent validation result. Synthetic data do not support claims about actual crops.
+
+**Practice.** Repeat the fit with one component and explain which variables lose representation. Read `v02-getting-started.Rmd` for an R example to validate locally.
+
+### 03. Mathematical foundations of CCA
+
+How can two sets of variables be represented by maximally associated linear combinations? For centered full-rank data, whiten the within-block covariance matrices, take an SVD of the whitened cross-covariance, and back-transform the singular vectors. The singular values are the ordered roots. The normalization uses unit variance of each canonical score. With rank deficiency use the estimable subspace.
+
+**Decision checkpoint.** Ridge changes the metric; its objective is not generally the Pearson correlation of observed scores. Root multiplicity makes individual directions non-unique.
+
+**Practice.** Reconstruct the first score pair from fitted weights and compare its observed correlation with the first root. Read `v03-mathematical-foundations.Rmd` for an R example to validate locally.
+
+### 04. Data diagnostics, pairing and preprocessing
+
+What happens when a sensor table is sorted differently or one variable is collinear? Require unique explicit identifiers, then match Y only when its ID set equals X. Keep the row map when dropping incomplete paired rows. Inspect centered rank, scale and numerical condition before choosing a method. Fit transformations on training only.
+
+**Decision checkpoint.** Do not treat missing rows as missing completely at random without evidence. Identifiers do not establish independence.
+
+**Practice.** Introduce one missing value, inspect the retained IDs, and compare the rank diagnostics before and after removal. Read `v04-data-diagnostics.Rmd` for an R example to validate locally.
+
+### 05. Classical canonical correlation
+
+When is ordinary CCA numerically and statistically appropriate? Use a full-rank example with paired rows and standardize when units differ. Compare retained components and inspect all estimated associations before considering inference. Canonical scores are optimized within the training sample.
+
+**Decision checkpoint.** High-dimensional sample roots can approach one even without population association. Ordered sample roots are biased in small samples.
+
+**Practice.** Contrast the null generator with the strong generator using the same sample size. Read `v05-classical-cca.Rmd` for an R example to validate locally.
+
+### 06. Weights and structural coefficients
+
+Why can a variable have a large canonical coefficient but a small structural loading? Weights form the score conditional on the other input variables; loadings are marginal correlations with that score. Standardized weights use observed input and score variation. Compare both in the same fitted representation and inspect redundancy or suppressor patterns.
+
+**Decision checkpoint.** Coefficient signs depend on arbitrary paired axis orientation. Feature-space and latent coefficients cannot be relabeled as original-variable coefficients.
+
+**Practice.** Compare structural and standardized-weight ranks under different ridge penalties. Read `v06-weights-structure.Rmd` for an R example to validate locally.
+
+### 07. Cross-loadings, communalities and redundancy
+
+How well do the opposite-block scores represent a soil variable? Calculate cross-loadings directly from stored variables and opposite scores. For multiple possibly nonorthogonal scores, calculate the squared norm of the projection of a centered standardized variable onto their span. Average across variables only when the directional block estimand is intended.
+
+**Decision checkpoint.** Summing squared correlations is not generally valid for nonorthogonal scores. Redundancy is directional and descriptive, not a causal fraction explained.
+
+**Practice.** Compare marginal cross-loadings with sequential projection increments for two ridge axes. Read `v07-cross-redundancy.Rmd` for an R example to validate locally.
+
+### 08. Dimension selection and classical inference
+
+How many dimensions carry evidence of association? Distinguish a dimension retained for description from a tested rank hypothesis. Classical Wilks inference needs the full nondegenerate spectrum and appropriate distributional assumptions. Compare the full fit with a deliberately truncated fit.
+
+**Decision checkpoint.** A selected component count is not a new independent confirmatory test. Do not apply the classical Wilks approximation to regularized estimators.
+
+**Practice.** Try inference with a truncated root spectrum and examine the rejection message. Read `v08-dimension-inference.Rmd` for an R example to validate locally.
+
+### 09. Sequential permutation inference
+
+How can a rank null be tested while accounting for preceding dimensions? In the implemented iid classical case, retain the complementary directions, permute under the exchangeability assumption, and recompute sequential Roy or Wilks statistics. Use closed adjusted p-values and retain failed permutations in the ledger.
+
+**Decision checkpoint.** Do not apply iid permutations to autocorrelated, clustered, covariate-adjusted or mixed-model residual data without a valid scheme. A small B illustrates mechanics only.
+
+**Practice.** Increase B and inspect the smallest possible Monte Carlo p-value. Read `v09-permutation.Rmd` for an R example to validate locally.
+
+### 10. Ridge and shrinkage CCA
+
+How does regularization affect in-sample and external associations? Ridge adds positive penalties to the within-block covariance matrices. Joint shrinkage modifies a coherent joint covariance; marginal shrinkage is retained as a legacy option. Compare optimization quantities separately from the observed score correlations.
+
+**Decision checkpoint.** Do not select penalties on the final validation dataset. Marginal shrinkage objectives can exceed one; they are not correlations.
+
+**Practice.** Compare the same data under two ridge penalties and joint shrinkage. Read `v10-ridge-shrinkage.Rmd` for an R example to validate locally.
+
+### 11. Sparse canonical directions
+
+Can a small subset of variables recover a known signal? Generate sparse population association. Fit internal sparse and elastic variants. Examine the deflated direction support separately from the effective input coefficients used to reconstruct scores. Compare against the generator support, not just the largest training root.
+
+**Decision checkpoint.** A sparse estimate does not establish formal selection error control. Alternating optimization need not reach a global optimum.
+
+**Practice.** Vary the penalty and record support size and reconstruction behavior. Read `v11-sparse-cca.Rmd` for an R example to validate locally.
+
+### 12. Group-structured sparse CCA
+
+Can scientific variable groups be incorporated in sparse fitting? Define one group label per variable within each block and preserve order. Fit grouped sparse directions and examine effective coefficients. Distinguish penalty groups from descriptive post-fit importance groups.
+
+**Decision checkpoint.** Grouping requires prior justification and sensitivity analysis. Groups of variables do not represent independent experimental units.
+
+**Practice.** Reassign one variable to another group and compare support. Read `v12-group-sparse.Rmd` for an R example to validate locally.
+
+### 13. Resistant canonical association
+
+How sensitive is a fitted association to atypical observations? Use a contamination scenario with known flagged IDs. Compare classical observed correlations with a winsorized resistant-scatter estimator. Keep the original rows for diagnostics and distinguish scatter-based objectives from observed projection correlations.
+
+**Decision checkpoint.** A flagged row is not automatically an error. MCD and robust kernel adapters have separate assumptions and unverified runtime dependencies.
+
+**Practice.** Repeat with heavy-tailed data and compare the estimand rather than selecting the largest correlation. Read `v13-resistant-cca.Rmd` for an R example to validate locally.
+
+### 14. Rank and copula transformations
+
+Can monotone transformations stabilize the representation of nonlinear associations? Use training empirical rank maps with mid-distribution handling of ties. Copula scores transform ranks to finite normal quantiles. Compare observed association in the transformed space with association in the raw variables.
+
+**Decision checkpoint.** Rank or copula CCA does not detect every nonlinear relation. Training maps must be reused for external prediction, including ties and tails.
+
+**Practice.** Compare monotone and nonmonotone simulation cases using the same estimators. Read `v14-rank-copula.Rmd` for an R example to validate locally.
+
+### 15. Kernel and nonlinear canonical association
+
+What if the relationship is nonlinear but the variables are numeric? Use the RBF kernel to represent nonlinear features and compare a linear kernel as a baseline. Fit with explicit penalties and inspect observed training score correlations separately from feature objectives.
+
+**Decision checkpoint.** Feature-space coefficients are not original-variable weights. Kernel choices must be tuned inside training, with independent external evaluation to detect overfit.
+
+**Practice.** Change gamma and the ridge penalty, then document the sensitivity rather than choosing the largest training root. Read `v15-kernel-cca.Rmd` for an R example to validate locally.
+
+### 16. Probabilistic and Bayesian CCA
+
+What is the difference between a model-implied covariance root and an observed score correlation? The probabilistic formulation models shared latent variation plus block-specific noise. Monitor EM convergence and compare the model covariance roots with observed projected scores. A Bayesian fit instead summarizes posterior draws of model covariance roots.
+
+**Decision checkpoint.** Latent orientations are not identified without constraints. Stan execution, R-hat, effective sample size and divergences must be evaluated; a short chain is not a scientific result.
+
+**Practice.** Fit two latent dimensions and inspect convergence; plan a sensitivity analysis of posterior priors and diagnostics. Read `v16-probabilistic-bayesian.Rmd` for an R example to validate locally.
+
+### 17. Deep CCA and external encoders
+
+When might nonlinear learned encoders help? Deep CCA learns paired representations rather than original linear weights. The CCAflow adapter requires a model or factory and explicit fit and transform callbacks. CCA-Zoo is a separate Python bridge. Inspect capability conditions and begin with a transparent baseline.
+
+**Decision checkpoint.** Use fresh models for resampling and nested validation; training objective and latent orientation do not imply generalization. External engines need local installation and validation.
+
+**Practice.** Specify a training-only preprocessing and nested-validation plan before attempting a neural encoder. Read `v17-deep-cca.Rmd` for an R example to validate locally.
+
+### 18. Functional CCA for seasonal curves
+
+How can paired curves measured on a common time grid be related? Represent each curve by spline coefficients, then estimate a regularized CCA of the coefficient blocks. Store the basis and apply it unchanged to supplementary curves. Subjects are the rows, not the individual times.
+
+**Decision checkpoint.** The common-grid implementation does not support arbitrary irregular grids; inference must reproduce curve-level sampling. Coefficient loadings belong to the basis representation.
+
+**Practice.** Compare two spline dimensions and inspect stability of the association. Read `v18-functional-cca.Rmd` for an R example to validate locally.
+
+### 19. Dynamic CCA and lagged association
+
+How does a delayed crop response change the pairing of two time series? A positive lag here pairs X at time t with Y at time t plus lag. Compare contemporaneous and prespecified delayed association. Keep chronology intact and report the lost endpoints.
+
+**Decision checkpoint.** Searching many lags inflates apparent association. Do not use iid bootstrap or ordinary permutations on serially dependent observations.
+
+**Practice.** Compare lag zero with the known generator lag; explain why choosing lags by training roots is optimistic. Read `v19-dynamic-cca.Rmd` for an R example to validate locally.
+
+### 20. Mixed and ordinal blocks
+
+How should a numeric latent association be distinguished from a relationship between observed ordinal categories? Mixed CCA is an external latent-variable adapter. The core ordinary CCA requires numeric input; coding ordinal values as integers changes the estimand. Use a rank-based numerical baseline and compare only like representations.
+
+**Decision checkpoint.** MixedCCA supports specified block types; no unrestricted mixture of arbitrary types within a block is certified. Latent association and observed scores are not equivalent.
+
+**Practice.** Generate ordinal data and identify the measurement assumptions before fitting the optional engine. Read `v20-mixed-data.Rmd` for an R example to validate locally.
+
+### 21. Multiblock canonical association
+
+How can soil, crop and environmental blocks share a common representation? Fit MAXVAR using orthonormal block bases and a common score minimizing reconstruction loss. Inspect pairwise correlations of fitted block scores rather than interpreting the MAXVAR objective as a single CCA root. RGCCA and SGCCA use different criteria.
+
+**Decision checkpoint.** Blocks must have paired rows; a shared latent score is descriptive and may overfit. Multiblock bootstrap and external projection remain pending.
+
+**Practice.** Compare two-block and three-block MAXVAR and inspect changes in the common score associations. Read `v21-multiblock.Rmd` for an R example to validate locally.
+
+### 22. Tensor and multiway representations
+
+How do subject-by-variable-by-occasion arrays enter a canonical model? Matricize the non-subject dimensions while preserving the subject index and array shape. The current two-block multiway wrapper fits an ordinary core CCA after flattening; TGCCA is a separate external adapter.
+
+**Decision checkpoint.** Matricization does not enforce low-rank tensor structure or preserve all mode-specific interpretations. Do not call it tensor-structured inference.
+
+**Practice.** Check the original shape and compare the fitted associations with a two-dimensional baseline. Read `v22-tensor.Rmd` for an R example to validate locally.
+
+### 23. Partial canonical correlation
+
+How much association remains after linear adjustment for measured nuisance variables? Residualize each paired block against the same nuisance design using training QR decomposition, then fit a core CCA of the residuals. Preserve nuisance metadata and apply the training design and coefficients at projection.
+
+**Decision checkpoint.** Residual association is not a causal effect and unmeasured confounding remains possible. Generic Wilks and permutation inference are blocked for this representation.
+
+**Practice.** Compare marginal and conditional roots and explain how an omitted covariate changes interpretation. Read `v23-partial-cca.Rmd` for an R example to validate locally.
+
+### 24. CCA and experimental designs
+
+Which unit defines the association in a designed experiment? Record plot, treatment, block, repeated measurement and randomization level explicitly. Use the individual-row or treatment-mean estimator only after declaring the estimand. Decomposition of effects is separate from inference.
+
+**Decision checkpoint.** Do not treat repeated subplots or measurements as independent replicates; sequential effects can depend on term order.
+
+**Practice.** Run the blocked factorial case and compare two term orders in an unbalanced version. Read `v24-experimental-design.Rmd` for an R example to validate locally.
+
+### 25. Treatment means and supplementary replicates
+
+How can treatment associations be visualized without pretending that repeated plots were used to fit the mean-level CCA? Compute paired simple or weighted means. Fit CCA to the means with equal group weight, then project the original repetitions using the fitted transformations. The repetitions inherit group membership only for a treatment-level cluster.
+
+**Decision checkpoint.** A mean-level model changes sample size and estimand; treatment means are not independent replicate-level evidence. Weighted aggregation is not weighted CCA.
+
+**Practice.** Verify that mean projected scores agree with fitted group scores for simple means. Read `v25-means-replicates.Rmd` for an R example to validate locally.
+
+### 26. Adjusted means and mixed models
+
+How can treatment means be compared after accounting for blocks? Estimate additive fixed-effect marginal means on a common reference distribution; check estimability and residual degrees of freedom. Optional mixed means fit separate variable models with random intercepts. Compare the target population used for adjustment.
+
+**Decision checkpoint.** Joint covariance of estimated means, random slopes and complex residual structures are not implemented. Raw repetitions cannot be projected as if adjusted means were ordinary means.
+
+**Practice.** Compare simple means and fixed-effect adjusted means in a balanced block scenario, then consider missing cells. Read `v26-adjusted-means.Rmd` for an R example to validate locally.
+
+### 27. Multilevel and experimental-effect CCA
+
+How can between-unit and within-unit association be separated? Use sequential orthogonal projections of the centered paired blocks. The fitted effect matrices sum with the residual to reconstruct the centered input. The within-unit effect describes departures from unit means.
+
+**Decision checkpoint.** Rows contribute equal weight, so units with more observations contribute more. Effect-specific CCA is descriptive; significance tests require the correct error stratum.
+
+**Practice.** Check the ledger and compare between and within models under different unit definitions. Read `v27-multilevel.Rmd` for an R example to validate locally.
+
+### 28. Variable importance across dimensions
+
+Which variables consistently represent the association across retained axes? Use direct own and cross correlations, relative shares and projection-based communalities. Combine dimensions with equal or observed squared-correlation weights; report the chosen weight rule. Different criteria measure different aspects of representation.
+
+**Decision checkpoint.** Importance is not causal contribution, and weighted squared loadings are not a variance decomposition across nonorthogonal axes.
+
+**Practice.** Compare weighted and equal importance and record the changes in ranking. Read `v28-variable-importance.Rmd` for an R example to validate locally.
+
+### 29. Selection criteria and threshold sensitivity
+
+How dependent is the chosen variable set on arbitrary cutoffs? Use explicit rules with metric, operator and threshold. Compare all, any or a minimum number of rules; unknown outcomes remain distinct. Compute discrete and continuous persistence for a single threshold interval.
+
+**Decision checkpoint.** Threshold persistence is not bootstrap probability or formal significance. Top-k retains ties and may select more than k variables.
+
+**Practice.** Compare two thresholds and a nonuniform grid; explain why discrete persistence can change. Read `v29-threshold-selection.Rmd` for an R example to validate locally.
+
+### 30. Individual and consensus ranking
+
+How can disagreeing importance criteria be combined transparently? Rank within a block and dimension or across dimensions. Use average ranks for ties, competition ranks for Top-k, and fixed comparison universes. Compare mean, median, Borda, weighted and Pareto summaries with agreement measures.
+
+**Decision checkpoint.** Mean and Borda are equivalent for a fixed universe; correlated criteria are not independent evidence. Pareto fronts need not identify one best variable.
+
+**Practice.** Change the criterion weights and report rankings and Kendall W together. Read `v30-ranking-consensus.Rmd` for an R example to validate locally.
+
+### 31. Design-aware bootstrap plans
+
+Which objects must be sampled to represent the data-generating process? Choose paired rows for iid sampling, strata for fixed strata, clusters for independent units, or time blocks for appropriate stationary series. Every refit contributes to a ledger. A small classroom B is not suitable for precise tail estimation.
+
+**Decision checkpoint.** Do not resample adjusted means, residualized effects or functional coefficients generically. Interval estimates at zero and repeated roots are particularly problematic.
+
+**Practice.** Compare pairs and stratified plans in an example with known strata; inspect failures. Read `v31-bootstrap.Rmd` for an R example to validate locally.
+
+### 32. Axis alignment and subspace stability
+
+How can bootstrap solutions be compared when signs and axis order change? Use global assignment on structural loading similarity and joint sign orientation. Diagnose near ties using a configurable gap and inspect principal angles between subspaces. Procrustes is a geometric alignment, not a rotation of ordered roots.
+
+**Decision checkpoint.** An assignment algorithm cannot make unidentified axes identifiable. Weak axes are suppressed for coordinate-specific inference.
+
+**Practice.** Compare near-tied and distinct-root scenarios, reporting subspace stability separately. Read `v32-alignment-subspace.Rmd` for an R example to validate locally.
+
+### 33. Bootstrap importance and rank stability
+
+Does a highly ranked variable remain important after perturbing the sample? Recompute metrics on aligned refits and record valid counts. Use conditional selection frequency, attempted-denominator bounds, rank percentile summaries and consensus. Report sign stability only for oriented identified axes.
+
+**Decision checkpoint.** Failure bounds are not confidence intervals. Empirical selection frequency is not a stability-selection error guarantee. Suppressed axes cannot be treated as unselected.
+
+**Practice.** Compare frequencies and bounds with stricter minimum similarity and report the number of valid draws. Read `v33-bootstrap-selection.Rmd` for an R example to validate locally.
+
+### 34. Clustering and partition stability
+
+Are observations or treatment means grouped in a reproducible way in canonical space? Fix the score representation and selected dimensions. Compare Euclidean K-means and hierarchical methods with coverage-aware diagnostics. Use coassociation to compare partitions independently of arbitrary labels.
+
+**Decision checkpoint.** Joint scores can double-weight correlated information; internal indices depend on the geometry and do not establish biological classes. Noise must not count as one cluster.
+
+**Practice.** Compare Ward and average linkage and inspect ARI, silhouette and coverage. Read `v34-clustering.Rmd` for an R example to validate locally.
+
+### 35. Scientific two-dimensional displays
+
+How can scores and associations be displayed without mixing coordinate scales? Select two fitted components in one score block. Show correlations to those axes for variables of both blocks; draw the unit circle only for orthogonal scores. Keep score and loading panels in separate scales.
+
+**Decision checkpoint.** Regularized scores may be nonorthogonal; a unit circle can be misleading. A paired score-loading panel is not automatically a factorization biplot.
+
+**Practice.** Compare the two panels under classical and ridge fits; interpret the disappearance of the circle. Read `v35-visualization-2d.Rmd` for an R example to validate locally.
+
+### 36. Interactive three-dimensional displays and uncertainty
+
+How can three estimated axes and empirical uncertainty be shown without inventing a third axis? Fit three estimable components, inspect their identity, and select three actual dimensions. Plot scores and vectors separately. Generate empirical ellipsoid geometry from complete bootstrap draws and suppress singular regions.
+
+**Decision checkpoint.** A three-dimensional visual can obscure uncertainty and is not a confidence region with guaranteed coverage. Browser WebGL rendering and HTML export require local validation.
+
+**Practice.** Construct a singular cloud and compare its diagnostic with a full-rank cloud. Read `v36-visualization-3d.Rmd` for an R example to validate locally.
+
+### 37. Cross-validation and tuning
+
+How can hyperparameters be selected without rewarding failed folds? Choose a partition at the correct experimental unit, tune exclusively inside training, record every attempt and evaluate the selected fit on independent holdout data. Compare signed external score correlations to training correlations.
+
+**Decision checkpoint.** Do not use an external holdout to choose the winner and then report it as independent validation. Grouped and temporal partition assumptions need scientific justification.
+
+**Practice.** Induce a failed fold and inspect the validation ledger rather than silently averaging only successful folds. Read `v37-cross-validation.Rmd` for an R example to validate locally.
+
+### 38. Agricultural and environmental applications
+
+How should CCA be incorporated into a soil-plant-climate research question? Declare the physical sampling unit and which variables are measured simultaneously. Use the agronomy teaching generator for exploratory soil-plant association, and a separate lagged simulation for climate timing. The twelve case scripts provide reproducible entry points.
+
+**Decision checkpoint.** These synthetic analogues cannot support field-specific fertilization, irrigation or climate recommendations. Validation requires a real independent cohort with comparable measurements.
+
+**Practice.** Replace a synthetic example with documented, de-identified paired data and write an explicit unit and missingness protocol. Read `v38-agriculture-environment.Rmd` for an R example to validate locally.
+
+### 39. Simulation, calibration and sample size
+
+What evidence is needed to design a study of canonical association? Define population roots, dimensionality, sample size, missingness and dependency structure. Simulate independent training replicates, evaluate signed external association and Monte Carlo uncertainty. Calibrate null rejection and interval coverage separately.
+
+**Decision checkpoint.** The 10C independent Python reference found zero coverage for null roots and 41.5% coverage for the leading repeated root in one scenario. The results are not R execution or universal performance estimates.
+
+**Practice.** Compare learning curves across association strength and dimension, then predefine acceptable error and stability thresholds. Read `v39-simulation-sample-size.Rmd` for an R example to validate locally.
+
+### 40. Reproducible reporting and publication
+
+What should a scientific article report beyond the first canonical correlation? Record input blocks, units, centering/scaling, estimator and tuning, all retained roots, observed scores, importance definitions, uncertainty denominators, validation design and software versions. Export static figures in vector form and interactive figures separately.
+
+**Decision checkpoint.** Do not present unexecuted example code as empirical results, and do not cite synthetic benchmarks as proof of field effectiveness. The R runtime and optional engines remain unvalidated in this snapshot.
+
+**Practice.** Write a reproducible methods paragraph with a table of roots, a validation ledger and a limitation statement. Read `v40-publication-reporting.Rmd` for an R example to validate locally.
+
+## Scientific acceptance checklist
+
+Before interpreting a CCA result, verify the paired row identifiers, block units, rank and numerical conditioning, design and independent sampling units, estimator-specific representation, tuning separation, the full spectrum required by inference, and the scope of every uncertainty statement. Report failed fits and undefined statistics, including the attempted denominator. Compare training and external performance on a prespecified scale. For experimental data, distinguish observed plots, treatment means, fixed-effect adjusted means and multilevel effects. Do not apply an iid inference procedure to repeated measurements or derived mean-level matrices without a justified resampling mechanism.
+
+The independent Python calibration in audit/10C is evidence about reference algorithms in its specified scenarios, not validation of the R implementation. In particular, ordinary percentile intervals failed to cover null roots in the assessed cases and performed poorly for some tied roots. See the local validation scripts and pending gates before using the package for confirmatory research. Relevant methodological background includes [@Winkler2020PermCCA; @Helmer2024Stability; @Witten2009PMD; @Tenenhaus2011RGCCA].
+
+## References

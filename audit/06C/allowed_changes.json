@@ -1,0 +1,10 @@
+[
+  "DESCRIPTION",
+  "MANIFEST.sha256",
+  "NAMESPACE",
+  "NEWS.md",
+  "R/inference-diagnostics.R",
+  "R/plots-tables.R",
+  "R/resampling-06a.R",
+  "man/inference-validation.Rd"
+]

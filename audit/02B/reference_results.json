@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "matching_recovers_y": true,
+    "paired_complete_ids": true,
+    "training_center": true,
+    "sample_scale": true,
+    "heldout_not_recentered": true,
+    "rank_deficient": true
+  },
+  "passed": 6,
+  "total": 6,
+  "training_center": [
+    4.5,
+    3.1666666666666665
+  ],
+  "training_scale": [
+    2.7386127875258306,
+    2.6394443859772205
+  ],
+  "heldout_means": [
+    35.419392052000745,
+    37.444749303456746
+  ],
+  "centered_rank": 2,
+  "retained_ids": [
+    "o1",
+    "o3",
+    "o5",
+    "o6"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Independent Python Gaussian reference; no R code executed",
+  "seed": 1262026,
+  "reps": 100,
+  "B": 199,
+  "p": 6,
+  "q": 5,
+  "holdout_n": 240,
+  "datasets": 800,
+  "interval_attempts": 20000,
+  "checks": {
+    "all_attempts": true,
+    "all_holdouts": true,
+    "bounds_order": true,
+    "null_percentile_misses": true,
+    "failure_bounds_order": true,
+    "holdout_signed_domain": true,
+    "null_conditional_truth": true
+  },
+  "numpy": "2.3.5"
+}

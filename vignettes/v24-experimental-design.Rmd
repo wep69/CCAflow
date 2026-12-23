@@ -1,0 +1,76 @@
+---
+title: "CCA and experimental designs"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{CCA and experimental designs}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for CCA and experimental designs.](figures/infographics/24-experimental-design.svg)
+
+## Scientific question
+
+Which unit defines the association in a designed experiment?
+
+## Statistical approach
+
+Record plot, treatment, block, repeated measurement and randomization level explicitly. Use the individual-row or treatment-mean estimator only after declaring the estimand. Decomposition of effects is separate from inference.
+
+The methodological background for this topic includes [@Winkler2015Blocks]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("blocked_factorial",n=120,seed=24)
+m <- d$metadata; m$row_id <- m$id; m$trt <- interaction(m$A,m$B)
+p <- cca_prepare_design(d$X,d$Y,m$id,m$id,metadata=m,roles=c(treatment="trt",block="block"))
+cca_decompose_effects(p,list(Block="block",A="A",B="B",AB=c("A","B")))$ledger
+cca_experimental(p,"means",method="ridge",params=list(ncomp=2))
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Do not treat repeated subplots or measurements as independent replicates; sequential effects can depend on term order.
+
+## Exercise and review
+
+Run the blocked factorial case and compare two term orders in an unbalanced version. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+In a randomized block design, plots are experimental units and treatment means are derived summaries. A multivariate treatment representation can be constructed by fitting a design model and extracting fitted effects or group means. CCA on these rows describes between-treatment associations and is not the same analysis as CCA on all plots. Main effects and interactions require an explicit coding and balance/estimability assessment.
+
+## Decision framework and interpretation
+
+Check treatment replication, block membership, design rank and allocation before selecting the representation. The effect ledger identifies the extracted terms; in nonorthogonal designs their sequential decomposition can depend on order. Report whether the input to CCA consists of observations, raw means, weighted means or fitted effects. Inference requires resampling or randomization at the true allocation unit; generic refits of derived effects are blocked.
+
+## Worked reasoning exercise
+
+In a 2 by 3 fertilizer-irrigation experiment with four blocks, there are 24 plots but six treatment combinations. A means-based CCA has six rows, not 24 independent observations. If each block contains each combination, block-level randomization is part of the design. Explain why the treatment-level fit may require a low dimension or regularization.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_experimental-01` | Mean-level ridge | `experimental.Rd:29` | NORMAL_TOPIC |
+| `cca_experimental-02` | Individual-level estimand | `experimental.Rd:31` | NORMAL_TOPIC |
+| `cca_experimental-03` | Fifteen-group two-dimensional ridge | `experimental.Rd:40` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/06.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

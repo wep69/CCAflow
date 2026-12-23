@@ -1,0 +1,10 @@
+test_that("MAXVAR objective equals common score reconstruction loss", {
+ set.seed(95);a<-matrix(rnorm(90),30,3);b<-a+matrix(rnorm(90),30,3);c<-matrix(rnorm(60),30,2)
+ f<-cca_maxvar(list(A=a,B=b,C=c),2)
+ expect_equal(crossprod(f$consensus)/29,diag(2),ignore_attr=TRUE,tolerance=1e-8)
+ expect_equal(f$fit$loss,6-sum(f$fit$objective),tolerance=1e-8)
+ expect_equal(nrow(cca_multiblock_metrics(f)$table),12)
+ expect_equal(f$components$A,f$prep$A$data%*%f$weights$A)
+ expect_error(cca_maxvar(list(a,b[-1,])),"subject counts")
+ rownames(a)<-paste0("i",1:30);rownames(b)<-rev(paste0("i",1:30));expect_error(cca_maxvar(list(a,b)),"identifiers")
+})

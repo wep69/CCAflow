@@ -1,0 +1,78 @@
+---
+title: "Partial canonical correlation"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Partial canonical correlation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Partial canonical correlation.](figures/infographics/23-partial-cca.svg)
+
+## Scientific question
+
+How much association remains after linear adjustment for measured nuisance variables?
+
+## Statistical approach
+
+Residualize each paired block against the same nuisance design using training QR decomposition, then fit a core CCA of the residuals. Preserve nuisance metadata and apply the training design and coefficients at projection.
+
+The methodological background for this topic includes [@Winkler2020PermCCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("confounded",n=120,seed=23)
+m <- d$metadata; m$row_id <- m$id
+p <- cca_prepare_design(d$X,d$Y,m$id,m$id,metadata=m)
+a <- cca_classic(d$X,d$Y)
+b <- cca_partial(p,"covariate")
+rbind(marginal=a$correlations,partial=b$correlations)
+d$truth$conditional_roots
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Residual association is not a causal effect and unmeasured confounding remains possible. Generic Wilks and permutation inference are blocked for this representation.
+
+## Exercise and review
+
+Compare marginal and conditional roots and explain how an omitted covariate changes interpretation. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Partial CCA removes specified covariates from both blocks before fitting. For a common full-rank design matrix $Z$, the residual maker is $M_Z=I-Z(Z^TZ)^{-1}Z^T$; a QR or generalized inverse formulation handles estimable columns. The association of $M_ZX$ and $M_ZY$ describes remaining linear association after the fitted adjustment, rather than the marginal association of the original variables.
+
+## Decision framework and interpretation
+
+Specify covariates from the design and scientific question before inspecting association. A confounder may be appropriate to adjust; a mediator or collider changes the interpretation. Preserve the covariate coding, contrasts and training fit for projection. Generic iid permutation of residuals is not authorized by residualization alone; nuisance-variable inference requires a valid method. Report both marginal and adjusted results as distinct estimands.
+
+## Worked reasoning exercise
+
+If rainfall raises both soil moisture and plant growth, the unadjusted association may partly reflect shared rainfall. Residualizing both blocks against measured rainfall targets the remaining linear association, conditional on the fitted model. It does not demonstrate that all confounding has been removed or that moisture causally affects growth.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_partial-01` | Single nuisance classical adjustment | `partial-cca.Rd:31` | NORMAL_TOPIC |
+| `cca_partial-02` | Single nuisance ridge adjustment | `partial-cca.Rd:33` | NORMAL_TOPIC |
+| `cca_partial-03` | Continuous and categorical nuisance adjustment | `partial-cca.Rd:39` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/06.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

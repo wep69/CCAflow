@@ -1,0 +1,26 @@
+test_that("available bootstrap bounds never certify coverage", {
+  f <- cca_classic(iris[,1:2],iris[,3:4])
+  b <- cca_bootstrap_design(f,cca_resampling_plan(f$n,B=5,seed=1))
+  expect_warning(ci <- cca_bootstrap_ci(b,min_valid=2,min_valid_fraction=.4),"nominal coverage is not established")
+  expect_true(all(!ci$nominal_coverage_verified))
+  expect_false(attr(ci,"interval_scope")$coverage_verified)
+  expect_false(attr(ci,"interval_scope")$simultaneous)
+  expect_equal(ci$claim_scope,ifelse(ci$interval_available,"EXPLORATORY_UNCALIBRATED","SUPPRESSED_INSUFFICIENT_DRAWS"))
+})
+test_that("basic bounds remain raw and domain violations are flagged", {
+  f <- cca_classic(iris[,1:2],iris[,3:4])
+  b <- cca_bootstrap_design(f,cca_resampling_plan(f$n,B=5,seed=1))
+  b$fit$correlations <- c(.1,.05)
+  b$ordered_correlations[,] <- .9
+  expect_warning(ci <- cca_bootstrap_ci(b,type="basic",min_valid=2),"nominal coverage is not established")
+  expect_true(all(ci$lower<0)); expect_true(all(ci$bounds_outside_domain))
+  expect_equal(ci$lower,2*b$fit$correlations-.9)
+  expect_error(cca_bootstrap_ci(b,type="bca"))
+})
+test_that("failed eligibility stays suppressed and does not imply absence of association", {
+  f <- cca_classic(iris[,1:2],iris[,3:4])
+  b <- cca_bootstrap_design(f,cca_resampling_plan(f$n,B=5,seed=1))
+  expect_warning(ci <- cca_bootstrap_ci(b),"nominal coverage is not established")
+  expect_true(all(is.na(ci$lower))); expect_true(all(is.na(ci$bounds_outside_domain)))
+  expect_true(all(ci$claim_scope=="SUPPRESSED_INSUFFICIENT_DRAWS"))
+})

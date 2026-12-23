@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "legacy_version": "unversioned",
+  "migration": "explicit, attribute-only; no repair or refit",
+  "classes": {
+    "cca_fit": {
+      "required": [
+        "method",
+        "engine",
+        "n",
+        "p",
+        "q",
+        "X",
+        "Y",
+        "scores_x",
+        "scores_y",
+        "correlations"
+      ],
+      "optional": [
+        "weights_x",
+        "weights_y",
+        "metadata",
+        "refit_params"
+      ],
+      "notes": "kernel and latent weights not necessarily input weights; inspect coordinate space"
+    },
+    "cca_prepared": {
+      "required": [
+        "X",
+        "Y",
+        "Xs",
+        "Ys",
+        "center_x",
+        "center_y",
+        "scale_x",
+        "scale_y",
+        "row_keep"
+      ]
+    },
+    "cca_multiblock": {
+      "required": [
+        "method",
+        "engine",
+        "blocks",
+        "fit"
+      ],
+      "notes": "engine-specific; no two-block assumptions"
+    }
+  },
+  "validation": "structural only, no permission or estimator validation",
+  "future": [
+    "capabilities",
+    "refit",
+    "metrics",
+    "resampling",
+    "design"
+  ]
+}

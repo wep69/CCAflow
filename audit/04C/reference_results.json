@@ -1,0 +1,25 @@
+{
+  "phase": "04C",
+  "checks": {
+    "weights_sum_one": true,
+    "weighted_share_sum_one": true,
+    "weighted_structure_bounded": true,
+    "sign_invariance": true,
+    "single_axis": true,
+    "axis_reordering": true,
+    "direct_cross_not_weight_identity": true
+  },
+  "passed": 7,
+  "total": 7,
+  "values": {
+    "weights": [
+      0.8851648425195241,
+      0.11483515748047593
+    ],
+    "weighted_structure": [
+      0.9943298828748343,
+      0.032572070694982476,
+      0.0006643681562015529
+    ]
+  }
+}

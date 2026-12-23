@@ -1,0 +1,2 @@
+# Candidate, not a validated lockfile. Resolve in a dedicated Python 3.11 environment.
+cca-zoo==2.5.0

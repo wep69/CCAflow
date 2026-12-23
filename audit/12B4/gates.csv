@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"Backlog distinguishes scope, blockers and future features.",12B.4,2026-12-06
+G02,Literature and gap analysis,PARTIAL,"28 bibliography keys, 24 cited in new vignettes; external metadata and novelty review pending.",12B.4,2026-12-06
+G03,Mathematics and statistics,PARTIAL,F05 source safeguards implemented; F06 calibration and F17 dependence remain partial.,12B.4,2026-12-06
+G04,Architecture/API compatibility,PARTIAL,166 API signatures retained; passive version metadata semantics documented; CCA-Zoo explicit interpreter and API guard.,12B.4,2026-12-06
+G05,Implementation,PARTIAL,Shared affine verification and association view; runtime not verified.,12B.4,2026-12-06
+G06,Independent mathematical validation,PARTIAL,9 independent numerical reference identities passed; no R parity certification.,12B.4,2026-12-06
+G07,Unit and regression tests,BLOCKED,Two new R regression blocks; optional Python test revised to require explicit configuration; R unavailable.,12B.4,2026-12-06
+G08,Simulation and benchmarks,PARTIAL,Pilot results preserved; package-wide calibration absent.,12B.4,2026-12-06
+G09,Scientific visualization,PARTIAL,Legacy plots now separate own-score blocks and disclose scaling; rendering pending.,12B.4,2026-12-06
+G10,Contrasting examples and applications,PARTIAL,166 exports with >=3 call occurrences; contrast not certified.,12B.4,2026-12-06
+G11,Manual and vignettes,PARTIAL,Rd details and README updated; previous portal remains historical.,12B.4,2026-12-06
+G12,References/dependencies/compatibility,PARTIAL,All 40 direct declarations inventoried; 8 external requirements; exact installed versions and dependency lock pending; citation pending 12B.5.,12B.4,2026-12-06
+G13,Reproducibility/runtime,BLOCKED,"R/Rscript absent; local Python metadata captured, CCA-Zoo absent; explicit profile probes provided, no R/Stan runtime validation.",12B.4,2026-12-06
+G14,Scientific audit and release,BLOCKED,"Release blocked: R runtime, inferential calibration, scope and other findings remain open.",12B.4,2026-12-06

@@ -1,0 +1,29 @@
+method,entrypoint,space,engine,optional_dependency,dispatcher,source,notes
+classic,cca_classic,linear_input,internal whitened SVD,none,YES,R/core.R,Full centered ranks and complete spectrum required for classical inference.
+ridge,cca_ridge,linear_input,internal ridge SVD,none,YES,R/core.R,Observed score correlation differs from penalized objective (M02).
+shrinkage,cca_shrinkage,linear_input,internal or corpcor,corpcor (optional engine),YES,R/core.R,Joint covariance coherence and adaptive penalty refit require audit (M03).
+sparse,cca_sparse,linear_input,internal or PMA,PMA (optional engine),YES,R/sparse-robust.R,Deflation and objective require audit (M05).
+elastic,cca_elastic,linear_input,internal approximation,none,YES,R/sparse-robust.R,L2 cancellation (M04).
+group_sparse,cca_group_sparse,linear_input,internal group approximation,none,YES,R/sparse-robust.R,Group metadata and objective must be preserved.
+robust,cca_robust,transformed_input,winsor or covariance engine,robustbase/MASS (optional engines),YES,R/sparse-robust.R,Training transform must match prediction; winsorized interpretation.
+mcd,cca_mcd,transformed_input,MCD wrapper,robustbase or MASS,YES,R/sparse-robust.R,MCD rank and sample requirements; engine must be recorded.
+robust_sparse,cca_robust_sparse,transformed_input,robust preprocessing + sparse,robustbase/MASS (optional engines),YES,R/sparse-robust.R,Combined approximation (M06).
+rank,cca_rank,transformed_input,empirical rank + classical,none,YES,R/sparse-robust.R,Transformed-space weights; training vs projection mismatch (M13).
+copula,cca_copula,transformed_input,normal scores + classical,none,YES,R/sparse-robust.R,Transformed-space weights; empirical-map parity (M13).
+kernel,cca_kernel,kernel_features,kernel PCA + ridge,none,YES,R/kernel.R,Feature weights are not input-variable coefficients; validate projection.
+robust_kernel,cca_robust_kernel,kernel_features,robust preprocessing + kernel PCA + ridge,none,YES,R/kernel.R,Feature weights are not input-variable coefficients; validate projection.
+probabilistic,cca_probabilistic,linear_model,internal EM,none,YES,R/extended.R,EM convergence; latent vs observed quantities.
+bayes,cca_bayes,linear_model,Stan posterior model,rstan,YES,R/extended.R,"Identification, MCMC diagnostics and posterior alignment."
+deep,cca_deep,learned_features,user model / callbacks,reticulate (Python route),YES,R/extended.R,Both blocks required; fresh model per refit; no generic input weights.
+zoo,cca_zoo,engine_dependent,CCA-Zoo adapter,reticulate + Python cca-zoo,NO,R/extended.R,Direct fit and internal refit only; public dispatcher/validation excludes zoo; sign/projection parity.
+mixed,cca_mixed,latent_mixed,mixedCCA adapter,mixedCCA,YES,R/extended.R,"One type per block, one pair; latent correlation differs from observed score correlation."
+functional,cca_functional,basis_coefficients,base estimator,depends on base estimator,NO,R/extended.R,"Spline coefficients; current refit acts on coefficients, not raw curves."
+dynamic,cca_dynamic,lag_aligned,base estimator,depends on base estimator,NO,R/extended.R,Lag-aligned rows; refit bypasses lag selection and dependence.
+repeated,cca_repeated,subject_wide,base estimator,depends on base estimator,NO,R/extended.R,Complete subject rows; aggregated ID-time cells; not a mixed model.
+multiway,cca_multiway,flattened_tensor,base estimator,depends on base estimator,NO,R/extended.R,Matricization only; not a tensor-constrained estimator.
+gcca,cca_gcca,multiblock,RGCCA adapter,RGCCA,NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.
+rgcca,cca_rgcca,multiblock,RGCCA adapter,RGCCA,NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.
+sgcca,cca_sgcca,multiblock,RGCCA adapter,RGCCA,NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.
+tgcca,cca_tgcca,multiblock,RGCCA adapter,RGCCA (TGCCA-capable version),NO,R/extended.R,Separate cca_multiblock class; native objective depends on scheme and connection.
+kernel_mcca,cca_kernel_gcca,multiblock,multiCCA adapter,multiCCA,NO,R/extended.R,Separate cca_multiblock class; engine result not standardized; list of matrices per subject required.
+functional_mcca,cca_kernel_gcca,multiblock,multiCCA adapter,multiCCA,NO,R/extended.R,Separate cca_multiblock class; engine result not standardized; matrix shape per engine contract.

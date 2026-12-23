@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "silhouette_reference": {
+      "pass": true,
+      "value": 0.8585856960087929
+    },
+    "CH_reference": {
+      "pass": true,
+      "value": 100.0
+    },
+    "DB_reference": {
+      "pass": true,
+      "value": 0.1414213562373095
+    },
+    "noise_coverage": {
+      "pass": true,
+      "value": 0.8
+    },
+    "ARI_label_invariance": {
+      "pass": true,
+      "value": 1.0
+    },
+    "pair_jaccard": {
+      "pass": true,
+      "value": 0.0
+    },
+    "pairwise_coverage": {
+      "pass": true,
+      "value": 0.5
+    }
+  },
+  "passed": 7,
+  "total": 7
+}

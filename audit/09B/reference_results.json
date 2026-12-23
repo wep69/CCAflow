@@ -1,0 +1,27 @@
+{
+  "phase": "09B",
+  "scope": "Independent numerical reference; R implementation not executed",
+  "checks": {
+    "training_ties": true,
+    "normal_scores": true,
+    "tails_finite": true,
+    "monotone": true,
+    "scatter_exact": true,
+    "scatter_centered": true,
+    "cross_scatter_exact": true,
+    "winsor_scatter_differs": true
+  },
+  "passed": 8,
+  "total": 8,
+  "details": {
+    "training_map": [
+      0.14285714285714285,
+      0.14285714285714285,
+      0.35714285714285715,
+      0.6428571428571429,
+      0.6428571428571429,
+      0.6428571428571429,
+      0.9285714285714286
+    ]
+  }
+}

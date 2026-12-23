@@ -1,0 +1,75 @@
+---
+title: "Agricultural and environmental applications"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Agricultural and environmental applications}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Agricultural and environmental applications.](figures/infographics/38-agriculture-environment.svg)
+
+## Scientific question
+
+How should CCA be incorporated into a soil-plant-climate research question?
+
+## Statistical approach
+
+Declare the physical sampling unit and which variables are measured simultaneously. Use the agronomy teaching generator for exploratory soil-plant association, and a separate lagged simulation for climate timing. The twelve case scripts provide reproducible entry points.
+
+The methodological background for this topic includes [@Gonzalez2008CCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(n=150,seed=38)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+cca_importance(f)$table
+list.files(system.file("case-studies",package="CCAflow"))
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. These synthetic analogues cannot support field-specific fertilization, irrigation or climate recommendations. Validation requires a real independent cohort with comparable measurements.
+
+## Exercise and review
+
+Replace a synthetic example with documented, de-identified paired data and write an explicit unit and missingness protocol. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+An agricultural analysis must define both the biological question and the physical unit. Soil nutrients and plant traits measured on matched plots provide one target; climate and vegetation measured monthly provide another. Repeated plots, spatial clusters, blocks and treatment allocation alter dependence. CCA describes multivariate association; it is not a causal fertilizer, irrigation or climate-impact estimator by itself.
+
+## Decision framework and interpretation
+
+Use the 12 supplied case-study scripts as templates with their provenance intact: iris and mtcars are observed teaching datasets; the agronomy, design and climate analogues are synthetic. For actual experiments build a data dictionary, unit map, missingness protocol and independent validation design. Discuss measurement error, treatment confounding and the scale at which any association applies.
+
+## Worked reasoning exercise
+
+A strong soil-plant root measured across farms could reflect differences between farms rather than within-farm response. Compare between- and within-unit representations if the sampling supports them. Report the distinction, and do not turn a synthetic association or a pooled observational pattern into a recommendation for a farm.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_agri_data-01` | Inspect generated variable names and treatment labels | `teaching-tours.Rd:96` | NORMAL_TOPIC |
+| `cca_agri_data-02` | Descriptive treatment means | `teaching-tours.Rd:102` | NORMAL_TOPIC |
+| `cca_agri_data-03` | Fixed train and supplementary projection | `teaching-tours.Rd:106` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/12.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

@@ -6,3 +6,6 @@ utils::globalVariables(c(
   "X", "Y", "estimator", "label", "name", "null95", "redundancy", ".data",
   "communality"
 ))
+utils::globalVariables(c("z", "frequency", "lower_failure_bound", "upper_failure_bound", "rank", "frame", "id", "panel"))
+utils::globalVariables(c("loading", "v1", "v2", "cluster", "silhouette",
+                         "consensus_rank", "status", "metric", "rule", "threshold"))

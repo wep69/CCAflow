@@ -9,6 +9,8 @@
 \arguments{\item{object}{A fitted CCAflow object.}\item{newdata_x,newdata_y}{New observations for one or both blocks.}\item{...}{Additional method arguments.}}
 \value{Method-dependent scores, summaries, printed output or plot objects.}
 \examples{
+# Reproducible topic setup; numerical output requires local R validation.
+set.seed(1262026)
 d  <- cca_agri_data(seed = 1)
 ht <- cca_simulate(scenario = "heavy_tail", seed = 2)
 out <- cca_simulate(scenario = "outliers", seed = 3)
@@ -196,14 +198,14 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 
 ## plot.cca_bootstrap ---------------------------------------------------------
 if (requireNamespace("ggplot2", quietly = TRUE)) {
-  bt <- cca_bootstrap(cca_classic(d$X, d$Y, ncomp = 2), B = 19, seed = 1)
+  bt <- cca_bootstrap(cca_classic(d$X, d$Y, ncomp = 2), B = 99, seed = 1)
   plot(bt)
   plot(bt, quantity = "loading", block = "x")
   plot(bt, quantity = "cross_loading", block = "y")
   plot(bt, quantity = "weight", block = "both", highlight_zero = TRUE)
 
-  bt_mt <- cca_bootstrap(cca_classic(mtcars[, 1:3], mtcars[, 4:6], ncomp = 2), B = 19, seed = 1)
-  plot(cca_bootstrap(cca_classic(iris[, 1:2], iris[, 3:4], ncomp = 2), B = 19, seed = 1))
+  bt_mt <- cca_bootstrap(cca_classic(mtcars[, 1:3], mtcars[, 4:6], ncomp = 2), B = 99, seed = 1)
+  plot(cca_bootstrap(cca_classic(iris[, 1:2], iris[, 3:4], ncomp = 2), B = 99, seed = 1))
   plot(bt_mt, quantity = "weight", block = "both", highlight_zero = TRUE, grayscale = TRUE)
 }
 
@@ -243,9 +245,9 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 
 ## plot.cca_stability ---------------------------------------------------------
 if (requireNamespace("ggplot2", quietly = TRUE)) {
-  plot(cca_stability(cca_sparse(d$X, d$Y, ncomp = 2), B = 19, seed = 1))
-  plot(cca_stability(cca_sparse(iris[, 1:2], iris[, 3:4], ncomp = 2), B = 19, seed = 1))
-  plot(cca_stability(cca_sparse(mtcars[, 1:3], mtcars[, 4:6], ncomp = 2), B = 19, seed = 1))
+  plot(cca_stability(cca_sparse(d$X, d$Y, ncomp = 2), B = 99, seed = 1))
+  plot(cca_stability(cca_sparse(iris[, 1:2], iris[, 3:4], ncomp = 2), B = 99, seed = 1))
+  plot(cca_stability(cca_sparse(mtcars[, 1:3], mtcars[, 4:6], ncomp = 2), B = 99, seed = 1))
 }
 
 ## plot.cca_tour --------------------------------------------------------------

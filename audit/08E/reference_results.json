@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "orthonormal": true,
+    "exact_reconstruction": true,
+    "fixed_scale_contains_all": true,
+    "stable_id_order": true,
+    "tampering_detected": true,
+    "nondegenerate_extent": true
+  },
+  "metrics": {
+    "frames": 9,
+    "points": 540,
+    "range": [
+      -2.9860979367951916,
+      2.9860979367951916
+    ]
+  },
+  "passed": 6,
+  "total": 6
+}

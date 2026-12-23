@@ -1,0 +1,16 @@
+{
+  "phase": "05C",
+  "checks": {
+    "midrank_ties": true,
+    "strict_unknown": true,
+    "absolute_direction": true,
+    "low_direction": true,
+    "competition_ties": true,
+    "independent_blocks": true,
+    "singleton": true
+  },
+  "passed": 7,
+  "total": 7,
+  "reference": {},
+  "scope": "Independent mathematical reference; R implementation not executed"
+}

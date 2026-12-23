@@ -1,0 +1,5 @@
+args<-commandArgs(trailingOnly=TRUE);if(length(args)!=1L)stop("Supply extracted CCAflow directory.")
+pkg<-normalizePath(args[1],mustWork=TRUE)
+if(!requireNamespace("testthat",quietly=TRUE))stop("Install testthat first.")
+testthat::test_local(pkg,stop_on_failure=TRUE)
+print(sessionInfo())

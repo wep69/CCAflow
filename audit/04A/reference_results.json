@@ -1,0 +1,48 @@
+{
+  "phase": "04A",
+  "scope": "independent Python oracle, not R execution",
+  "checks": {
+    "affine_raw_reconstruction": true,
+    "unit_sd_score_reconstruction": true,
+    "structure_direct": true,
+    "cross_direct": true,
+    "squared_loadings_bounds": true,
+    "scaled_input_invariance": true,
+    "paired_sign_flip": true,
+    "ridge_identity_not_assumed": true
+  },
+  "passed": 8,
+  "total": 8,
+  "values": {
+    "loadings": [
+      [
+        -0.7224012745405131,
+        -0.7010693616289437
+      ],
+      [
+        -0.8501423185802655,
+        0.5151412101008803
+      ]
+    ],
+    "cross_loadings": [
+      [
+        -0.5884578740878472,
+        -0.45833943428436574
+      ],
+      [
+        -0.7072994891439416,
+        0.3490224753635775
+      ]
+    ],
+    "standardized_weights": [
+      [
+        -0.5438282716852981,
+        -0.8852254682875623
+      ],
+      [
+        -0.714160147229577,
+        0.7364884396953194
+      ]
+    ]
+  }
+}

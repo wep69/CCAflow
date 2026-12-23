@@ -1,0 +1,15 @@
+key,source_url,status,limitation
+Gonzalez2008CCA,https://www.jstatsoft.org/article/view/v023i12,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Witten2009PMD,https://doi.org/10.1093/biostatistics/kxp008,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Tenenhaus2011RGCCA,https://doi.org/10.1007/s11336-011-9206-8,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Tenenhaus2014SGCCA,https://pubmed.ncbi.nlm.nih.gov/24550197/,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Yoon2020MixedCCA,https://academic.oup.com/biomet/article-abstract/107/3/609/5820553,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Klami2013BCCA,https://www.jmlr.org/beta/papers/v14/klami13a.html,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Andrew2013DCCA,https://proceedings.mlr.press/v28/andrew13.html,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Wickham2011Tourr,https://doi.org/10.18637/jss.v040.i02,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Spyrison2020Spinifex,https://doi.org/10.32614/RJ-2020-027,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Tenenhaus2015KGCCA,https://doi.org/10.1016/j.csda.2015.04.004,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Gloaguen2022MGCCA,https://pubmed.ncbi.nlm.nih.gov/32451525/,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Girka2024TGCCA,https://doi.org/10.1016/j.inffus.2023.102045,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Sort2024FGCCA,https://academic.oup.com/biometrics/article/80/4/ujae113/7829051,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication
+Chapman2021CCAZoo,https://joss.theoj.org/papers/10.21105/joss.03823,TITLE_IDENTIFIER_MATCH,Original fields preserved; complete author/order/typography audit still required before publication

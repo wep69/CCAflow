@@ -1,0 +1,77 @@
+---
+title: "Simulation, calibration and sample size"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Simulation, calibration and sample size}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Simulation, calibration and sample size.](figures/infographics/39-simulation-sample-size.svg)
+
+## Scientific question
+
+What evidence is needed to design a study of canonical association?
+
+## Statistical approach
+
+Define population roots, dimensionality, sample size, missingness and dependency structure. Simulate independent training replicates, evaluate signed external association and Monte Carlo uncertainty. Calibrate null rejection and interval coverage separately.
+
+The methodological background for this topic includes [@Helmer2024Stability; @Winkler2020PermCCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+cca_simulation_catalog()
+a <- cca_learning_curve(c(40,80,160),scenario="moderate",reps=5,test_n=100,methods=c("classic","ridge"))
+a$summary
+if(requireNamespace("ggplot2",quietly=TRUE)) cca_learning_plot(a)
+# Mechanics only; use many more datasets and draws for calibration:
+cca_calibrate("null",n=40,p=3,q=3,reps=2,B=20)$summary
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. The 10C independent Python reference found zero coverage for null roots and 41.5% coverage for the leading repeated root in one scenario. The results are not R execution or universal performance estimates.
+
+## Exercise and review
+
+Compare learning curves across association strength and dimension, then predefine acceptable error and stability thresholds. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+A simulation study specifies the data-generating mechanism, estimand, methods and performance criteria before generating replicates. The Monte Carlo standard error for an estimated coverage $\hat c$ from $M$ independent replicates is approximately $\sqrt{\hat c(1-\hat c)/M}$. For a mean performance measure use the replicate standard deviation divided by $\sqrt M$. Coverage among available intervals and availability across all attempts are distinct performance measures.
+
+## Decision framework and interpretation
+
+Choose dimensionality, population roots, dependence and missingness to match the intended application. Use the same generated training/test pairs for competing methods when possible; keep test data independent of training and tuning. A learning curve uses a specified population and test size, not a general sample-size formula. The 12B.6B pilot used 100 replicates per configuration; a result near 95 percent has a Monte Carlo SE of roughly 2.2 percentage points.
+
+## Worked reasoning exercise
+
+Compare two methods at a fixed size with similar mean external association but different failure rates. Choose neither solely on the successful-fit mean. Report performance, failures, uncertainty and whether the targeted estimation error is acceptable. If no method meets prespecified criteria, report that the planned grid did not identify a satisfactory sample size.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_learning_curve-01` | Classical moderate size grid | `learning-10d.Rd:29` | NORMAL_TOPIC |
+| `cca_learning_curve-02` | Ridge strong size grid | `learning-10d.Rd:30` | NORMAL_TOPIC |
+| `cca_learning_curve-03` | Joint shrinkage null grid | `learning-10d.Rd:39` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/11.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

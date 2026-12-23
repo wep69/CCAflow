@@ -1,0 +1,80 @@
+---
+title: "Interactive three-dimensional displays and uncertainty"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Interactive three-dimensional displays and uncertainty}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Interactive three-dimensional displays and uncertainty.](figures/infographics/36-visualization-3d.svg)
+
+## Scientific question
+
+How can three estimated axes and empirical uncertainty be shown without inventing a third axis?
+
+## Statistical approach
+
+Fit three estimable components, inspect their identity, and select three actual dimensions. Plot scores and vectors separately. Generate empirical ellipsoid geometry from complete bootstrap draws and suppress singular regions.
+
+The methodological background for this topic includes [@Fisher2016BootstrapPCA; @Wickham2011Tourr]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(seed=36)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+if(requireNamespace("plotly",quietly=TRUE)) cca_scores_3d(f)
+set.seed(36); draws <- matrix(rnorm(300),100,3)
+region <- cca_ellipsoid(draws)
+cca_uncertainty_geometry(region)
+if(requireNamespace("plotly",quietly=TRUE)) cca_uncertainty_plot(draws)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. A three-dimensional visual can obscure uncertainty and is not a confidence region with guaranteed coverage. Browser WebGL rendering and HTML export require local validation.
+
+## Exercise and review
+
+Construct a singular cloud and compare its diagnostic with a full-rank cloud. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+An empirical ellipsoid can be constructed from the covariance of a cloud of three coordinates and a chosen radial scale. A singular cloud does not support a three-dimensional covariance ellipsoid. A bootstrap cloud represents variability of an estimated object under a resampling mechanism; a scatter of observation scores represents variation among observations. Neither is automatically a confidence region for a population root.
+
+## Decision framework and interpretation
+
+Require three estimable axes, verify orientation and inspect the number of complete valid draws and rank. Label the geometry, coordinate system and nominal construction. Plotly adds an interactive viewpoint, not additional statistical information. Use static companion plots for publication, and verify WebGL and export locally. When a region is suppressed, retain the diagnostic rather than fabricating a third dimension.
+
+## Worked reasoning exercise
+
+If all draws have coordinates $(a,b,a+b)$, they lie in a plane and their 3D covariance is singular. An ellipsoid with positive volume would be misleading. Compare this with independent three-dimensional draws and inspect the returned diagnostic; a geometric display still does not establish calibrated simultaneous coverage.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_ellipsoid-01` | Small deterministic two-dimensional cloud | `geometry-06e.Rd:32` | NORMAL_TOPIC |
+| `cca_ellipsoid-02` | Three-dimensional Gaussian cloud | `geometry-06e.Rd:42` | NORMAL_TOPIC |
+| `cca_ellipsoid-03` | Singular line cloud with suppression | `geometry-06e.Rd:43` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/10.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+Manual tours provide a way to examine sensitivity to a selected variable through changes in a projection [@Spyrison2020Spinifex]. A geometric tour is not a test of statistical or causal importance.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

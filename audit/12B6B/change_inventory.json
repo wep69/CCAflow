@@ -1,0 +1,20 @@
+{
+  "modified_previous": [
+    "DESCRIPTION",
+    "LOCAL_VALIDATION.md",
+    "NEWS.md",
+    "R/calibration-10c.R",
+    "R/inference-06c.R",
+    "R/legacy-inference-12b1.R",
+    "R/plots-tables.R",
+    "README.md",
+    "inst/documentation/RELEASE_STATUS.md",
+    "inst/documentation/portal/index.html",
+    "inst/extdata/compatibility/capabilities_long.csv",
+    "man/inference-06c.Rd",
+    "man/inference-validation.Rd"
+  ],
+  "removed_previous": [],
+  "parent": "CCAflow_0.9.3.9012_source_12B6A.tar.gz",
+  "R_runtime": "NOT_RUN"
+}

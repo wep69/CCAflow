@@ -1,0 +1,77 @@
+---
+title: "Clustering and partition stability"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Clustering and partition stability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Clustering and partition stability.](figures/infographics/34-clustering.svg)
+
+## Scientific question
+
+Are observations or treatment means grouped in a reproducible way in canonical space?
+
+## Statistical approach
+
+Fix the score representation and selected dimensions. Compare Euclidean K-means and hierarchical methods with coverage-aware diagnostics. Use coassociation to compare partitions independently of arbitrary labels.
+
+The methodological background for this topic includes [@Helmer2024Stability]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_agri_data(seed=34)
+f <- cca_ridge(d$X,d$Y,ncomp=3)
+a <- cca_cluster(f,k=3,method="ward.D2")
+b <- cca_cluster(f,k=3,method="average")
+cca_cluster_validate(a)$summary
+cca_partition_agreement(a$membership,b$membership)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Joint scores can double-weight correlated information; internal indices depend on the geometry and do not establish biological classes. Noise must not count as one cluster.
+
+## Exercise and review
+
+Compare Ward and average linkage and inspect ARI, silhouette and coverage. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Clustering operates on a chosen geometry of observations or means. K-means minimizes within-cluster squared Euclidean distances for a fixed number of groups; Ward and average linkage use different hierarchical criteria. Scaling or duplicating score blocks changes distances and hence memberships. A high silhouette means cohesion relative to separation in the chosen metric, not evidence of a biological population partition.
+
+## Decision framework and interpretation
+
+Choose score block, scaling, dimensions and distance before comparing methods. Report noise and unassigned cases separately, particularly for density algorithms. Use adjusted Rand agreement or coassociation for labels that can be permuted. Soft memberships require their own interpretation. Inspect internal validation, coverage and stability; no one index should be used to discover and then certify a cluster on the same data.
+
+## Worked reasoning exercise
+
+Two clustering runs label the same groups as (1,1,2,2) and (2,2,1,1). Raw label equality is zero, yet the partitions agree exactly. Use a label-invariant comparison. If one run labels noise as unassigned, report its coverage rather than treating all noise as a biologically coherent group.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_cluster-01` | Joint-score k-means | `clustering-07a.Rd:27` | NORMAL_TOPIC |
+| `cca_cluster-02` | X-side Ward clustering | `clustering-07a.Rd:28` | NORMAL_TOPIC |
+| `cca_cluster-03` | Unstandardized Y-side average clustering | `clustering-07a.Rd:29` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/10.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

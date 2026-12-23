@@ -1,0 +1,17 @@
+test_that("paired plans preserve design units and seeded draws", {
+  p <- cca_resampling_plan(12, B=4, scheme="cluster",groups=rep(1:4,each=3),seed=3)
+  expect_identical(p,cca_resampling_plan(12,B=4,scheme="cluster",groups=rep(1:4,each=3),seed=3))
+  expect_true(all(vapply(p$indices,function(i) all(table(factor(i,levels=1:12))[seq(1,12,3)]==table(factor(i,levels=1:12))[seq(2,12,3)]),logical(1))))
+  expect_error(cca_resampling_plan(12,scheme="cluster",groups=rep(1,12)),"two clusters")
+  s <- cca_resampling_plan(12,B=3,scheme="stratified",strata=rep(1:2,c(5,7)),seed=1)
+  expect_true(all(vapply(s$indices,function(i) sum(i<=5)==5,logical(1))))
+  h <- cca_resampling_plan(12,B=3,scheme="hierarchical",groups=rep(1:3,each=4),subgroups=rep(1:2,each=2,length.out=12))
+  expect_true(all(lengths(h$indices)==12))
+})
+test_that("core refits retain failed attempts", {
+  f <- cca_ridge(iris[,1:2],iris[,3:4],ncomp=2)
+  p <- cca_resampling_plan(f$n,B=3,seed=1);p$indices[[1]] <- rep(1L,f$n)
+  b <- cca_bootstrap_design(f,p)
+  expect_false(b$ledger$valid[1]); expect_true(all(is.na(b$ordered_correlations[1,])))
+  expect_equal(nrow(b$ledger),3);expect_length(b$fits,3)
+})

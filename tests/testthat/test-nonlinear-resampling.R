@@ -17,6 +17,6 @@ test_that("kernel CCA retains original-variable interpretation and predicts", {
 test_that("bootstrap returns aligned reference component labels", {
   d <- cca_simulate(n=70,scenario="linear",seed=10)
   f <- cca_ridge(d$X,d$Y,.1,.1,ncomp=2)
-  b <- cca_bootstrap(f,B=25,seed=10)
+  b <- cca_test_boot_expected(f,B=25,seed=10)
   expect_true(all(unique(b$variable_draws$component) %in% c("CV1","CV2")))
 })

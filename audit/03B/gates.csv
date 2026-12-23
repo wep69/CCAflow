@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"60-node roadmap, scoped estimands and release criteria; validation not complete",03B,2026-12-05
+G02,Literature and gap analysis,PARTIAL,Targeted literature review and 18 requirements complete; systematic novelty and specialist reviews pending,03B,2026-12-05
+G03,Mathematics and statistics,PARTIAL,"03B: scoped experimental source, independent mathematical reference and planned R tests; runtime parity pending. Prior evidence retained in earlier gate ledgers.",03B,2026-12-05
+G04,Architecture/API compatibility,PARTIAL,"03B: scoped experimental source, independent mathematical reference and planned R tests; runtime parity pending. Prior evidence retained in earlier gate ledgers.",03B,2026-12-05
+G05,Implementation,PARTIAL,"03B: scoped experimental source, independent mathematical reference and planned R tests; runtime parity pending. Prior evidence retained in earlier gate ledgers.",03B,2026-12-05
+G06,Independent mathematical validation,PARTIAL,"03B: scoped experimental source, independent mathematical reference and planned R tests; runtime parity pending. Prior evidence retained in earlier gate ledgers.",03B,2026-12-05
+G07,Unit and regression tests,PARTIAL,"03B: scoped experimental source, independent mathematical reference and planned R tests; runtime parity pending. Prior evidence retained in earlier gate ledgers.",03B,2026-12-05
+G08,Simulation and benchmarks,PENDING,10,03B,2026-12-05
+G09,Scientific visualization,PARTIAL,2D/3D and uncertainty geometry contracts; implementation pending,03B,2026-12-05
+G10,Contrasting examples and applications,PENDING,10/11,03B,2026-12-05
+G11,Manual and vignettes,PARTIAL,"03B: scoped experimental source, independent mathematical reference and planned R tests; runtime parity pending. Prior evidence retained in earlier gate ledgers.",03B,2026-12-05
+G12,References/dependencies/compatibility,PARTIAL,Method-level dependencies recorded from code; external engine compatibility and installed versions pending,03B,2026-12-05
+G13,Reproducibility/runtime,BLOCKED_RUNTIME,R/Rscript unavailable; runtime tests and R CMD check not run.,03B,2026-12-05
+G14,Scientific audit and release,PENDING,12; not release certified,03B,2026-12-05

@@ -1,0 +1,77 @@
+---
+title: "Mixed and ordinal blocks"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Mixed and ordinal blocks}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Mixed and ordinal blocks.](figures/infographics/20-mixed-data.svg)
+
+## Scientific question
+
+How should a numeric latent association be distinguished from a relationship between observed ordinal categories?
+
+## Statistical approach
+
+Mixed CCA is an external latent-variable adapter. The core ordinary CCA requires numeric input; coding ordinal values as integers changes the estimand. Use a rank-based numerical baseline and compare only like representations.
+
+The methodological background for this topic includes [@Yoon2020MixedCCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("ordinal",n=100,seed=20)
+f <- cca_rank(d$X,d$Y,ncomp=2)
+cca_canonical_metrics(f)
+cca_capabilities("mixed")
+# Optional: inspect ?cca_mixed and verify engine-supported types before fitting.
+# cca_mixed(d$X,d$Y,type_x="ordinal",type_y="ordinal")
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. MixedCCA supports specified block types; no unrestricted mixture of arbitrary types within a block is certified. Latent association and observed scores are not equivalent.
+
+## Exercise and review
+
+Generate ordinal data and identify the measurement assumptions before fitting the optional engine. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Continuous, binary and ordinal variables have different measurement scales and covariance interpretations. Treating categories as consecutive numbers presumes a spacing that may not be defensible. Latent-variable association engines can model associations underlying ordinal responses, but observed numeric score proxies are a distinct object. A mixed-data engine may return model correlations even when its score mapping does not identify original-variable weights.
+
+## Decision framework and interpretation
+
+Record the type and coding of every variable, level frequencies and sparse categories. Compare a rank-based description with the supported mixed-data model only when their targets are clearly labeled. Verify the external engine, convergence and admissible correlation matrix. Do not use a numeric proxy score as proof of an identified latent canonical axis; structured projection and generic inference remain restricted.
+
+## Worked reasoning exercise
+
+A disease severity scale coded 0, 1, 2, 3 describes order, not necessarily equal biological increments. A Pearson correlation on these codes can differ from a latent ordinal model. Report the coding and estimand, and avoid interpreting a difference between the two methods as an error without checking their targets.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_mixed-01` | Binary/binary blocks | `advanced-methods.Rd:138` | CONDITIONAL_GUARD |
+| `cca_mixed-02` | Continuous treatment of zero-inflated blocks | `advanced-methods.Rd:142` | CONDITIONAL_GUARD |
+| `cca_mixed-03` | Continuous/binary mixed blocks | `advanced-methods.Rd:150` | CONDITIONAL_GUARD |
+
+Quick reference: `documentation/cheatsheets/04.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

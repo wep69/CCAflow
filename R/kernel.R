@@ -6,9 +6,12 @@
   X <- .cca_as_matrix(X, "X")
   if (is.null(Z)) Z <- X else Z <- .cca_as_matrix(Z, "Z")
   if (ncol(X) != ncol(Z)) .cca_stop("Kernel inputs must have the same number of columns.")
+  if (any(!is.finite(X)) || any(!is.finite(Z))) .cca_stop("Kernel inputs must be finite.")
+  if (kernel == "polynomial") { .cca_scalar_number(degree,"degree",1); if(degree!=floor(degree)) .cca_stop("degree must be integer."); .cca_scalar_number(coef0,"coef0",0) }
   if (kernel == "linear") return(X %*% t(Z))
   if (kernel == "polynomial") return((X %*% t(Z) + coef0)^degree)
   if (is.null(gamma)) gamma <- 1 / max(ncol(X), 1)
+  .cca_scalar_number(gamma,"gamma",.Machine$double.eps)
   xx <- rowSums(X^2); zz <- rowSums(Z^2)
   D2 <- outer(xx, zz, "+") - 2 * X %*% t(Z)
   D2[D2 < 0] <- 0
@@ -28,6 +31,7 @@
 
 .cca_kpca_fit <- function(Kc, tol = 1e-10) {
   ee <- eigen((Kc + t(Kc)) / 2, symmetric = TRUE)
+  if(min(ee$values)< -max(abs(ee$values))*tol) .cca_stop("Centered kernel is indefinite.")
   keep <- ee$values > max(ee$values, 1) * tol
   if (!any(keep)) .cca_stop("Centered kernel has no positive eigenvalues above tolerance.")
   U <- ee$vectors[, keep, drop = FALSE]
@@ -48,6 +52,7 @@ cca_kernel <- function(X, Y, kernel = c("rbf", "linear", "polynomial"),
                        center = TRUE, scale = TRUE,
                        na_action = c("fail", "complete"), tol = 1e-10) {
   kernel <- match.arg(kernel)
+  .cca_component_count(ncomp); if(is.null(ncomp)) .cca_stop("ncomp required for kernel CCA.")
   prep0 <- .cca_preprocess_pair(X, Y, center, scale, match.arg(na_action))
   Kx <- .cca_kernel_matrix(prep0$Xs, kernel = kernel, gamma = gamma_x, degree = degree, coef0 = coef0)
   Ky <- .cca_kernel_matrix(prep0$Ys, kernel = kernel, gamma = gamma_y, degree = degree, coef0 = coef0)
@@ -61,6 +66,8 @@ cca_kernel <- function(X, Y, kernel = c("rbf", "linear", "polynomial"),
   out$method <- "kernel"
   out$engine <- "internal-kernel-pca+ridge-cca"
   out$feature_weights_x <- out$weights_x; out$feature_weights_y <- out$weights_y
+  out$feature_metrics <- out$canonical_metrics; out$canonical_metrics <- NULL
+  out$raw_weights_x <- NULL;out$raw_weights_y <- NULL
   out$weight_space <- "kernel_pca"
   out$original_X <- prep0$X; out$original_Y <- prep0$Y
   out$X <- prep0$X; out$Y <- prep0$Y; out$Xs <- prep0$Xs; out$Ys <- prep0$Ys
@@ -71,10 +78,10 @@ cca_kernel <- function(X, Y, kernel = c("rbf", "linear", "polynomial"),
   out$cross_loadings_y <- stats::cor(prep0$Ys, out$scores_x, use = "pairwise.complete.obs")
   out$variance_extracted_x <- colMeans(out$loadings_x^2, na.rm = TRUE)
   out$variance_extracted_y <- colMeans(out$loadings_y^2, na.rm = TRUE)
-  out$redundancy_x <- out$variance_extracted_x * out$correlations^2
-  out$redundancy_y <- out$variance_extracted_y * out$correlations^2
-  out$communality_x <- rowSums(out$loadings_x^2, na.rm = TRUE)
-  out$communality_y <- rowSums(out$loadings_y^2, na.rm = TRUE)
+  out$redundancy_x <- colMeans(out$cross_loadings_x^2, na.rm = TRUE)
+  out$redundancy_y <- colMeans(out$cross_loadings_y^2, na.rm = TRUE)
+  out$communality_x <- .cca_projection_r2(prep0$Xs,out$scores_x)$r2
+  out$communality_y <- .cca_projection_r2(prep0$Ys,out$scores_y)$r2
   out$input_center_x <- prep0$center_x; out$input_center_y <- prep0$center_y
   out$input_scale_x <- prep0$scale_x; out$input_scale_y <- prep0$scale_y
   out$kernel <- kernel

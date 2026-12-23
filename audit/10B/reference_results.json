@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "ledger_complete": true,
+    "finite": true,
+    "fixed_direction_bound": true,
+    "summary_complete": true,
+    "classical_objective_parity": true
+  },
+  "replicates": 1200,
+  "fits": 3600,
+  "rows": 10800,
+  "summary_example": [
+    {
+      "scenario": "moderate",
+      "n": 60,
+      "ridge": 0,
+      "component": 1,
+      "replicates": 100,
+      "training_mean": 0.6880878960560282,
+      "external_mean": 0.477604531451709,
+      "external_mcse": 0.009103780911242093,
+      "population_direction_mean": 0.47425461438148125,
+      "gap_mean": 0.21048336460431913
+    },
+    {
+      "scenario": "moderate",
+      "n": 150,
+      "ridge": 0,
+      "component": 1,
+      "replicates": 100,
+      "training_mean": 0.6274306167423471,
+      "external_mean": 0.5579550161771496,
+      "external_mcse": 0.0035020648064343165,
+      "population_direction_mean": 0.5612228466380507,
+      "gap_mean": 0.06947560056519754
+    },
+    {
+      "scenario": "moderate",
+      "n": 400,
+      "ridge": 0,
+      "component": 1,
+      "replicates": 100,
+      "training_mean": 0.6114225031855259,
+      "external_mean": 0.5901533866796698,
+      "external_mcse": 0.0033342574485461943,
+      "population_direction_mean": 0.5876138078607341,
+      "gap_mean": 0.02126911650585621
+    }
+  ]
+}

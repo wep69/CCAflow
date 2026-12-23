@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "parent_manifest_verified": true,
+    "exact_166_exports": true,
+    "three_cases_each": true,
+    "unique_ids": true,
+    "distinct_purposes_within_export": true,
+    "all_source_locators_exact": true,
+    "one_instrumented_call_per_case": true,
+    "all_topic_hashes_match": true,
+    "script_delimiters_balanced": true,
+    "all_execution_not_run": true,
+    "all_guards_classified": true,
+    "all_expected_error_patterns_supplied": true,
+    "no_estimation_code_changed": true,
+    "namespace_preserved": true,
+    "all_previous_files_preserved": true
+  },
+  "checks_passed": 15,
+  "selected_cases": 498,
+  "exported_functions": 166,
+  "topics": 49,
+  "profiles": {
+    "NORMAL_TOPIC": 363,
+    "CONDITIONAL_GUARD": 120,
+    "OPT_IN_DONTRUN": 15
+  },
+  "contrast_basis": {
+    "DIFFERENT_CALL_AND_CONTEXT": 492,
+    "CONTEXT_AND_DOWNSTREAM_USE": 6
+  },
+  "expected": {
+    "RETURN": 494,
+    "RETURN_SUPPRESSION_ASSERTION_IN_TOPIC": 1,
+    "EXPECTED_ERROR": 2,
+    "RETURN_SINGULAR_REGION": 1
+  },
+  "targeted_edits": 37,
+  "targeted_topics": 15,
+  "modified_Rd_topics": 50,
+  "R_available": false,
+  "Rscript_available": false,
+  "runtime": "NOT_RUN",
+  "scope": "source curation, lexical checks and exact locators; not R parsing, execution, statistical or complete semantic certification"
+}

@@ -1,0 +1,15 @@
+# Local source syntax check; not a substitute for execution or R CMD check.
+args <- commandArgs(trailingOnly=TRUE)
+if (length(args)!=1L) stop("Usage: Rscript validate_12B6D.R PATH_TO_EXTRACTED_CCAflow")
+root <- normalizePath(args[1], mustWork=TRUE)
+files <- sort(list.files(file.path(root,"vignettes"), pattern="^[0-9][0-9]-.*[.]Rmd$", full.names=TRUE))
+stopifnot(length(files)==40L)
+if (!requireNamespace("knitr",quietly=TRUE)) stop("Install knitr for local source extraction.")
+ledger <- lapply(files,function(f){
+  tmp <- tempfile(fileext=".R")
+  result <- tryCatch({knitr::purl(f,output=tmp,documentation=0L,quiet=TRUE);parse(file=tmp);"PARSED_NOT_EXECUTED"},error=function(e) paste("ERROR",conditionMessage(e)))
+  unlink(tmp);data.frame(file=basename(f),status=result)
+})
+ledger <- do.call(rbind,ledger); print(ledger,row.names=FALSE)
+utils::write.csv(ledger,"CCAflow_12B6D_parse_ledger.csv",row.names=FALSE)
+if (any(ledger$status!="PARSED_NOT_EXECUTED")) quit(status=1L)

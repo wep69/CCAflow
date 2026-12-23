@@ -72,12 +72,13 @@ test_that("items 4 and 5: paired prediction requires aligned blocks and says wha
 
 test_that("items 7 and 8: bootstrap figures and reports are actually produced", {
   d <- cca_agri_data(seed = 1)
-  fit <- cca_classic(d$X, d$Y, ncomp = 2)
-  bt <- cca_bootstrap(fit, B = 19, seed = 1)
+  fit <- cca_test_boot_fit()
+  bt <- cca_test_boot_expected(fit, B = 49L, seed = 1)
+  expect_true(bt$correlation_ci$interval_available[1])
   skip_if_not_installed("ggplot2")
   for (q in c("loading", "cross_loading", "weight")) {
     p <- plot(bt, quantity = q, block = "x", component = 1, top = 5)
-    expect_s3_class(p, "ggplot")
+    cca_test_boot_plot_data(p)
     f <- tempfile(fileext = ".pdf")
     expect_silent(ggplot2::ggsave(f, p, width = 4, height = 3))
     expect_gt(file.size(f), 0)
@@ -99,14 +100,15 @@ test_that("items 7 and 8: bootstrap figures and reports are actually produced", 
 
 test_that("item 6: inference objects are reachable through cca_plot()", {
   d <- cca_agri_data(seed = 1)
-  fit <- cca_classic(d$X, d$Y, ncomp = 2)
+  fit <- cca_test_boot_fit()
   skip_if_not_installed("ggplot2")
-  bt <- cca_bootstrap(fit, B = 19, seed = 1)
+  bt <- cca_test_boot_expected(fit, B = 49L, seed = 1)
+  expect_true(bt$correlation_ci$interval_available[1])
   pv <- suppressWarnings(cca_validate(d$X, d$Y, folds = 3, repeats = 1, seed = 1))
   expect_s3_class(cca_plot(bt), "ggplot")
   expect_s3_class(cca_plot(pv), "ggplot")
   ## the same figure is reachable in both routes, without recursion
-  expect_s3_class(cca_plot(bt, quantity = "loading", block = "x", component = 1), "ggplot")
+  cca_test_boot_plot_data(cca_plot(bt, quantity = "loading", block = "x", component = 1))
   ## communality closes the last figure type that had no route
   expect_s3_class(cca_plot(fit, "communality"), "ggplot")
   ## an inference key on a fitted object points at the object to build

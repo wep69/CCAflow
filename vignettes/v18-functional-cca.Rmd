@@ -1,0 +1,75 @@
+---
+title: "Functional CCA for seasonal curves"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Functional CCA for seasonal curves}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Functional CCA for seasonal curves.](figures/infographics/18-functional-cca.svg)
+
+## Scientific question
+
+How can paired curves measured on a common time grid be related?
+
+## Statistical approach
+
+Represent each curve by spline coefficients, then estimate a regularized CCA of the coefficient blocks. Store the basis and apply it unchanged to supplementary curves. Subjects are the rows, not the individual times.
+
+The methodological background for this topic includes [@Sort2024FGCCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("functional",n=100,seed=18)
+f <- cca_functional(d$X,d$Y,time_x=d$extra$time_x,time_y=d$extra$time_y,ncomp=2)
+cca_canonical_metrics(f)
+cca_project_structured(f,X=d$X,Y=d$Y,time_x=d$extra$time_x,time_y=d$extra$time_y)
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. The common-grid implementation does not support arbitrary irregular grids; inference must reproduce curve-level sampling. Coefficient loadings belong to the basis representation.
+
+## Exercise and review
+
+Compare two spline dimensions and inspect stability of the association. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+Functional CCA treats each row as a paired curve rather than each time point as an independent replicate. The implementation represents fixed-grid curves through a finite basis and QR construction. A direction in basis-coefficient space is not a coefficient attached directly to each original time observation. The basis dimension and smoothing choices influence the representation and therefore the estimated association.
+
+## Decision framework and interpretation
+
+Inspect the time grids, curve identifiers, basis rank and missingness. Reuse the stored basis recipe for new curves on compatible grids. Plot the original curves and score summaries to check whether the estimated association is driven by amplitude, level or timing. The present contract does not establish general validity for irregular grids, repeated curves within subjects or inferential resampling of fitted coefficients.
+
+## Worked reasoning exercise
+
+Suppose 50 plants each provide 16 paired measurements across a season. The analysis has 50 paired curves, not 800 independent rows. Treat the plant as the unit, or the higher sampling cluster when appropriate. A score association describes variation among curves; it does not by itself establish the month when one process causes another.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_functional-01` | Simulated curves and supplied grids | `advanced-methods.Rd:156` | NORMAL_TOPIC |
+| `cca_functional-02` | Sinusoidal noisy curves | `advanced-methods.Rd:163` | NORMAL_TOPIC |
+| `cca_functional-03` | Polynomial curves with ridge | `advanced-methods.Rd:170` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/05.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

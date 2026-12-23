@@ -1,0 +1,15 @@
+{
+  "modified_previous_files": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/capabilities.R",
+    "README.md",
+    "inst/extdata/compatibility/capabilities_long.csv",
+    "inst/extdata/compatibility/method_inventory.csv",
+    "man/capabilities.Rd",
+    "tests/testthat/test-capabilities.R"
+  ],
+  "removed_previous_files": [],
+  "manifest_regenerated": true,
+  "estimator_code_unchanged": true
+}

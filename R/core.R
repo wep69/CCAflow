@@ -18,7 +18,7 @@ cca_fit <- function(X, Y,
                     method = c("classic", "ridge", "shrinkage", "sparse", "elastic",
                                "group_sparse", "robust", "mcd", "rank", "copula",
                                "kernel", "robust_sparse", "robust_kernel", "probabilistic",
-                               "bayes", "mixed", "deep"),
+                               "bayes", "mixed", "deep", "zoo"),
                     ...) {
   method <- match.arg(method)
   .cca_fit_method(method, X, Y, list(...))
@@ -29,11 +29,9 @@ cca_fit <- function(X, Y,
 cca_classic <- function(X, Y, ncomp = NULL, center = TRUE, scale = TRUE,
                         na_action = c("fail", "complete"), tol = 1e-10) {
   prep <- .cca_preprocess_pair(X, Y, center, scale, match.arg(na_action))
-  n <- nrow(prep$Xs)
-  Sxx <- crossprod(prep$Xs) / (n - 1)
-  Syy <- crossprod(prep$Ys) / (n - 1)
-  Sxy <- crossprod(prep$Xs, prep$Ys) / (n - 1)
-  sol <- .cca_cov_solution(Sxx, Syy, Sxy, ncomp, tol)
+  m <- .cca_core_moments(prep,tol)
+  Sxx <- m$x; Syy <- m$y; Sxy <- m$xy
+  sol <- .cca_core_solution(Sxx,Syy,Sxy,m,ncomp,tol)
   .cca_make_fit(
     "classic", prep, sol$xcoef, sol$ycoef,
     engine = "internal-whitened-svd", call = match.call(),
@@ -42,6 +40,9 @@ cca_classic <- function(X, Y, ncomp = NULL, center = TRUE, scale = TRUE,
                   na_action = match.arg(na_action), tol = tol),
     inference_scope = "classical"
   ) -> fit
+  fit <- .cca_metric_record(fit,m,Sxx,Syy,Sxy,sol,center,tol,"classical")
+  if (!isTRUE(center) || m$rank_x != fit$p || m$rank_y != fit$q || fit$n <= fit$p+fit$q)
+    fit$inference_scope <- "resampling"
   fit$refit_params <- fit$tuning
   fit
 }
@@ -51,15 +52,13 @@ cca_classic <- function(X, Y, ncomp = NULL, center = TRUE, scale = TRUE,
 cca_ridge <- function(X, Y, lambda_x = 0.1, lambda_y = 0.1, ncomp = NULL,
                       center = TRUE, scale = TRUE,
                       na_action = c("fail", "complete"), tol = 1e-10) {
-  if (lambda_x < 0 || lambda_y < 0) .cca_stop("Ridge penalties must be non-negative.")
+  .cca_scalar_number(lambda_x,"lambda_x",0); .cca_scalar_number(lambda_y,"lambda_y",0)
   prep <- .cca_preprocess_pair(X, Y, center, scale, match.arg(na_action))
-  n <- nrow(prep$Xs)
-  Sxx0 <- crossprod(prep$Xs) / (n - 1)
-  Syy0 <- crossprod(prep$Ys) / (n - 1)
-  Sxy <- crossprod(prep$Xs, prep$Ys) / (n - 1)
+  m <- .cca_core_moments(prep,tol)
+  Sxx0 <- m$x; Syy0 <- m$y; Sxy <- m$xy
   Sxx <- Sxx0 + lambda_x * diag(ncol(prep$Xs))
   Syy <- Syy0 + lambda_y * diag(ncol(prep$Ys))
-  sol <- .cca_cov_solution(Sxx, Syy, Sxy, ncomp, tol)
+  sol <- .cca_core_solution(Sxx,Syy,Sxy,m,ncomp,tol)
   fit <- .cca_make_fit(
     "ridge", prep, sol$xcoef, sol$ycoef, engine = "internal-ridge-svd",
     tuning = list(lambda_x = lambda_x, lambda_y = lambda_y,
@@ -70,6 +69,7 @@ cca_ridge <- function(X, Y, lambda_x = 0.1, lambda_y = 0.1, ncomp = NULL,
                   regularized_cov_x = Sxx, regularized_cov_y = Syy),
     inference_scope = "resampling"
   )
+  fit <- .cca_metric_record(fit,m,Sxx,Syy,Sxy,sol,center,tol,"ridge")
   fit$refit_params <- fit$tuning
   fit
 }
@@ -79,39 +79,49 @@ cca_ridge <- function(X, Y, lambda_x = 0.1, lambda_y = 0.1, ncomp = NULL,
 cca_shrinkage <- function(X, Y, alpha_x = NULL, alpha_y = NULL,
                           ncomp = NULL, engine = c("internal", "corpcor", "auto"),
                           center = TRUE, scale = TRUE,
-                          na_action = c("fail", "complete"), tol = 1e-10) {
-  engine <- match.arg(engine)
+                          na_action = c("fail", "complete"), tol = 1e-10,
+                          shrinkage_scope = c("marginal", "joint")) {
+  engine <- match.arg(engine); shrinkage_scope <- match.arg(shrinkage_scope)
+  requested_alpha_x <- alpha_x; requested_alpha_y <- alpha_y
   prep <- .cca_preprocess_pair(X, Y, center, scale, match.arg(na_action))
-  n <- nrow(prep$Xs)
-  Sxy <- crossprod(prep$Xs, prep$Ys) / (n - 1)
+  m <- .cca_core_moments(prep,tol); n <- nrow(prep$Xs)
+  Sxy <- m$xy; Sxx0 <- m$x; Syy0 <- m$y
   if (engine == "auto") engine <- if (requireNamespace("corpcor", quietly = TRUE)) "corpcor" else "internal"
   if (engine == "corpcor") {
     .cca_require("corpcor", "cca_shrinkage(engine='corpcor')")
-    Sxx <- corpcor::cov.shrink(prep$Xs, verbose = FALSE)
-    Syy <- corpcor::cov.shrink(prep$Ys, verbose = FALSE)
-    ax <- attr(Sxx, "lambda") %||% NA_real_
-    ay <- attr(Syy, "lambda") %||% NA_real_
+    if (!isTRUE(center)) .cca_stop("corpcor requires centered covariance; use center=TRUE.")
+    if (!is.null(alpha_x) || !is.null(alpha_y)) .cca_warn("corpcor estimates shrinkage internally; alpha_x and alpha_y are not used.")
+    if (shrinkage_scope == "joint") {
+      S <- corpcor::cov.shrink(cbind(prep$Xs,prep$Ys),verbose=FALSE)
+      ix <- seq_len(ncol(prep$Xs)); iy <- ncol(prep$Xs)+seq_len(ncol(prep$Ys))
+      Sxx <- S[ix,ix,drop=FALSE]; Syy <- S[iy,iy,drop=FALSE]; Sxy <- S[ix,iy,drop=FALSE]
+      ax <- ay <- attr(S,"lambda") %||% NA_real_
+    } else {
+      Sxx <- corpcor::cov.shrink(prep$Xs, verbose=FALSE)
+      Syy <- corpcor::cov.shrink(prep$Ys, verbose=FALSE)
+      ax <- attr(Sxx,"lambda") %||% NA_real_; ay <- attr(Syy,"lambda") %||% NA_real_
+    }
   } else {
-    Sxx0 <- crossprod(prep$Xs) / (n - 1)
-    Syy0 <- crossprod(prep$Ys) / (n - 1)
-    if (is.null(alpha_x)) alpha_x <- min(1, ncol(prep$Xs) / max(n - 1, 1)) * 0.1
-    if (is.null(alpha_y)) alpha_y <- min(1, ncol(prep$Ys) / max(n - 1, 1)) * 0.1
-    if (alpha_x < 0 || alpha_x > 1 || alpha_y < 0 || alpha_y > 1) .cca_stop("alpha_x and alpha_y must lie in [0, 1].")
-    Sxx <- (1 - alpha_x) * Sxx0 + alpha_x * diag(diag(Sxx0))
-    Syy <- (1 - alpha_y) * Syy0 + alpha_y * diag(diag(Syy0))
+    if (is.null(alpha_x)) alpha_x <- min(1,ncol(prep$Xs)/max(n-1,1))*0.1
+    if (is.null(alpha_y)) alpha_y <- min(1,ncol(prep$Ys)/max(n-1,1))*0.1
+    .cca_scalar_number(alpha_x,"alpha_x",0,1); .cca_scalar_number(alpha_y,"alpha_y",0,1)
+    Sxx <- (1-alpha_x)*Sxx0 + alpha_x*diag(diag(Sxx0),nrow=nrow(Sxx0))
+    Syy <- (1-alpha_y)*Syy0 + alpha_y*diag(diag(Syy0),nrow=nrow(Syy0))
+    if (shrinkage_scope == "joint") Sxy <- sqrt((1-alpha_x)*(1-alpha_y))*Sxy
     ax <- alpha_x; ay <- alpha_y
   }
-  sol <- .cca_cov_solution(Sxx, Syy, Sxy, ncomp, tol)
-  fit <- .cca_make_fit(
-    "shrinkage", prep, sol$xcoef, sol$ycoef,
-    engine = paste0(engine, "-shrinkage"),
-    tuning = list(alpha_x = ax, alpha_y = ay, ncomp = ncol(sol$xcoef),
-                  engine = engine, center = center, scale = scale,
-                  na_action = match.arg(na_action), tol = tol),
-    call = match.call(), extras = list(shrink_cov_x = Sxx, shrink_cov_y = Syy, cov_xy = Sxy),
-    inference_scope = "resampling"
-  )
+  sol <- .cca_core_solution(Sxx,Syy,Sxy,m,ncomp,tol)
+  fit <- .cca_make_fit("shrinkage",prep,sol$xcoef,sol$ycoef,
+    engine=paste0(engine,"-shrinkage"),
+    tuning=list(alpha_x=ax,alpha_y=ay,ncomp=ncol(sol$xcoef),engine=engine,center=center,scale=scale,
+                na_action=match.arg(na_action),tol=tol,shrinkage_scope=shrinkage_scope),
+    call=match.call(),extras=list(shrink_cov_x=Sxx,shrink_cov_y=Syy,cov_xy=m$xy,
+                                  shrink_cov_xy=Sxy),inference_scope="resampling")
+  fit <- .cca_metric_record(fit,m,Sxx,Syy,Sxy,sol,center,tol,paste0("shrinkage_",shrinkage_scope))
   fit$refit_params <- fit$tuning
+  # Re-estimate automatic penalties; record fitted values separately in tuning.
+  fit$refit_params$alpha_x <- if (engine=="corpcor") NULL else requested_alpha_x
+  fit$refit_params$alpha_y <- if (engine=="corpcor") NULL else requested_alpha_y
   fit
 }
 
@@ -143,6 +153,7 @@ print.cca_fit <- function(x, ...) {
 
 #' @export
 summary.cca_fit <- function(object, ...) {
+  object <- .cca_association_view(object)
   out <- list(
     method = object$method,
     engine = object$engine,
@@ -153,6 +164,7 @@ summary.cca_fit <- function(object, ...) {
     redundancy_x = object$redundancy_x,
     redundancy_y = object$redundancy_y,
     inference_scope = object$inference_scope,
+    association_space = object$association_space,
     tuning = object$tuning
   )
   class(out) <- "summary.cca_fit"
@@ -163,6 +175,7 @@ summary.cca_fit <- function(object, ...) {
 print.summary.cca_fit <- function(x, ...) {
   cat("CCAflow summary\n")
   cat("  Method:", x$method, "| Engine:", x$engine, "\n")
+  cat("  Association space:", x$association_space, "\n")
   print(round(cbind(
     correlation = x$correlations,
     variance_X = x$variance_extracted_x,

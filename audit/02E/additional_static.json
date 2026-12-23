@@ -1,0 +1,16 @@
+{
+  "registry_rows": 672,
+  "registry_copy_identical": true,
+  "delimiter_checks": {
+    "R/canonical-metrics.R": true,
+    "R/core.R": true,
+    "R/capabilities.R": true,
+    "R/validation-ledger.R": true,
+    "R/validation.R": true,
+    "tests/testthat/test-canonical-metrics.R": true,
+    "tests/testthat/test-capabilities.R": true,
+    "tests/testthat/test-validation-ledger.R": true,
+    "audit/02E/validate_windows.R": true
+  },
+  "scope": "Lexical checks only, not R parse"
+}

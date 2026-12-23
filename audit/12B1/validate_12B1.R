@@ -1,0 +1,10 @@
+# Run after installing the exact development snapshot in an isolated R library.
+args <- commandArgs(trailingOnly=TRUE)
+if(length(args)!=1L) stop("Supply extracted source directory")
+root <- normalizePath(args[1],mustWork=TRUE)
+stopifnot(as.character(utils::packageVersion("CCAflow"))=="0.9.3.9007")
+for(f in list.files(file.path(root,"R"),pattern="[.]R$",full.names=TRUE)) parse(f)
+library(CCAflow)
+stopifnot(requireNamespace("testthat",quietly=TRUE))
+testthat::test_file(file.path(root,"tests/testthat/test-legacy-inference-12b1.R"),stop_on_failure=TRUE,stop_on_warning=TRUE)
+writeLines(capture.output(sessionInfo()),"CCAflow_12B1_session.txt")

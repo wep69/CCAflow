@@ -1,0 +1,76 @@
+---
+title: "Data diagnostics, pairing and preprocessing"
+output: rmarkdown::html_vignette
+bibliography: CCAflow-references.bib
+vignette: >
+  %\VignetteIndexEntry{Data diagnostics, pairing and preprocessing}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+**Development status (0.9.3.9016).** R examples have not been executed in this snapshot. The capability registry separates source exposure, scientific conditions and runtime status. Permutation p-values require justified null invariance; bootstrap summaries are exploratory and may be suppressed for insufficient valid draws. Nominal coverage is not established for zero or repeated roots. Interpret coefficients in their verified fitted representation, not automatically as original-variable effects. Optional engines require separate probes.
+
+
+![Conceptual workflow and interpretation guardrail for Data diagnostics, pairing and preprocessing.](figures/infographics/04-data-diagnostics.svg)
+
+## Scientific question
+
+What happens when a sensor table is sorted differently or one variable is collinear?
+
+## Statistical approach
+
+Require unique explicit identifiers, then match Y only when its ID set equals X. Keep the row map when dropping incomplete paired rows. Inspect centered rank, scale and numerical condition before choosing a method. Fit transformations on training only.
+
+The methodological background for this topic includes [@Gonzalez2008CCA]. The cited work provides context, not certification of the present implementation.
+
+## Reproducible R workflow
+
+```{r}
+library(CCAflow)
+d <- cca_simulation_case("collinear",n=80,seed=4)
+i <- d$metadata$id
+p <- cca_prepare_design(d$X,d$Y[nrow(d$Y):1,],i,rev(i),pairing="match")
+p$diagnostics
+cca_apply_recipe(p,X=d$X[1:5,],ids_x=i[1:5])
+```
+
+## Interpretation and reporting
+
+State the fitted representation, the analysis unit, the number of components and the target of the calculation before interpreting the output. Do not treat missing rows as missing completely at random without evidence. Identifiers do not establish independence.
+
+## Exercise and review
+
+Introduce one missing value, inspect the retained IDs, and compare the rank diagnostics before and after removal. Keep a record of the configuration, compare the resulting tables using the same variable universe, and retain any warning or unavailable quantity rather than replacing it with zero.
+
+## Mathematical and methodological foundations
+
+The preprocessing recipe is part of the fitted model. If $x$ is a held-out row, its standardized version is $(x-\hat\mu_{train})/\hat\sigma_{train}$, with the same column ordering as training. Re-estimating either quantity using a test block changes the map. Centered rank cannot exceed $n-1$ and can be smaller when columns duplicate other columns. A finite condition number calculated on a retained numerical subspace does not establish full column rank.
+
+## Decision framework and interpretation
+
+Distinguish a missing value from a row without a partner. A missing partner requires reconciliation of identifiers; a missing measurement requires a documented analysis rule. Do not impute the two blocks separately using information from future validation observations. The recipe and the retained row map should accompany the fit. Use the collinear example to assess rank and sensitivity, rather than dropping a variable simply because its correlation with another is large.
+
+## Worked reasoning exercise
+
+A held-out soil value is 18; the training mean and SD are 12 and 3, while the holdout mean and SD are 15 and 2. The valid transformed value is 2, not 1.5. Explain why the second number belongs to a different fitted map. Verify that a permutation of columns is caught or explicitly corrected before projecting.
+
+## Three contrasting manual contexts
+
+
+| Case ID | Teaching purpose from the curated manual | Source topic and line | Execution profile |
+|---|---|---|---|
+| `cca_prepare_design-01` | Explicit paired IDs | `design-preparation.Rd:34` | NORMAL_TOPIC |
+| `cca_prepare_design-02` | Repeated plot/time metadata | `design-preparation.Rd:38` | NORMAL_TOPIC |
+| `cca_prepare_design-03` | Matched IDs and complete-case trace | `design-preparation.Rd:43` | NORMAL_TOPIC |
+
+Quick reference: `documentation/cheatsheets/01.md` in the installed package. The complete catalogue and topic runner are under `examples/12B6C`. Run each selected case in its topic context; the catalogue also records prerequisites, expected outcomes and source code. Optional and rejection cases require their stated conditions. These examples are source-reviewed, not executed here.
+
+## Further reading
+
+See the integrative tutorial (`01-foundations-to-advanced-tutorial`) for the complete workflow and the help pages for exact arguments.
+
+## References

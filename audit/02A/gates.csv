@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"60-node roadmap, scoped estimands and release criteria; validation not complete",02A,2026-12-05
+G02,Literature and gap analysis,PARTIAL,Targeted literature review and 18 requirements complete; systematic novelty and specialist reviews pending,02A,2026-12-05
+G03,Mathematics and statistics,PARTIAL,01C mathematical audit plus 01D method-specific restrictions; corrections pending,02A,2026-12-05
+G04,Architecture/API compatibility,PARTIAL,02A additive schema API and contracts; 02D capability/refit implementation pending,02A,2026-12-05
+G05,Implementation,PARTIAL,02A structural inspection and migration implemented; R execution pending,02A,2026-12-05
+G06,Independent mathematical validation,PARTIAL,24/24 numerical reference checks including counterexamples; R parity and calibration pending,02A,2026-12-05
+G07,Unit and regression tests,PARTIAL,New schema tests and static preservation checks; R execution pending,02A,2026-12-05
+G08,Simulation and benchmarks,PENDING,10,02A,2026-12-05
+G09,Scientific visualization,PARTIAL,2D/3D and uncertainty geometry contracts; implementation pending,02A,2026-12-05
+G10,Contrasting examples and applications,PENDING,10/11,02A,2026-12-05
+G11,Manual and vignettes,PARTIAL,New Rd documentation with three contrasting examples; full manual pending,02A,2026-12-05
+G12,References/dependencies/compatibility,PARTIAL,Method-level dependencies recorded from code; external engine compatibility and installed versions pending,02A,2026-12-05
+G13,Reproducibility/runtime,BLOCKED_RUNTIME,R and Rscript unavailable; source manifest verified separately,02A,2026-12-05
+G14,Scientific audit and release,PENDING,12; not release certified,02A,2026-12-05

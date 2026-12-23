@@ -1,0 +1,12 @@
+test_that("curated example catalogue covers all exported functions", {
+  path <- system.file("examples", "12B6C", "case_catalog.csv", package="CCAflow")
+  expect_true(nzchar(path))
+  x <- utils::read.csv(path,stringsAsFactors=FALSE,na.strings=NULL,check.names=FALSE)
+  expect_equal(nrow(x),498L)
+  expect_equal(anyDuplicated(x$case_id),0L)
+  expect_true(all(unique(x[["function"]]) %in% getNamespaceExports("CCAflow")))
+  expect_equal(length(unique(x[["function"]])),166L)
+  expect_true(all(table(x[["function"]])==3L))
+  expect_true(all(x$execution=="NOT_RUN"))
+  expect_true(all(file.exists(file.path(dirname(path),x$script))))
+})

@@ -1,0 +1,20 @@
+{
+  "phase": "03D",
+  "scope": "independent Python oracle, not R execution",
+  "checks": {
+    "reconstruction": true,
+    "orthogonality": true,
+    "ss_additivity": true,
+    "within_group_zero": true,
+    "between_within_cross": true,
+    "between_mean": true,
+    "unbalanced_order_dependence": true,
+    "cross_cov_additivity": true
+  },
+  "passed": 8,
+  "total": 8,
+  "values": {
+    "between_ss": 203.7227033276237,
+    "within_ss": 221.48771623145564
+  }
+}

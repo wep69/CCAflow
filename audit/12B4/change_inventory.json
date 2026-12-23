@@ -1,0 +1,37 @@
+{
+  "modified": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/extended.R",
+    "R/report-version.R",
+    "README.md",
+    "man/advanced-methods.Rd",
+    "man/diagnostics.Rd",
+    "tests/testthat/test-optional-engines.R"
+  ],
+  "added": [
+    "R/environment-12b4.R",
+    "audit/12B4/REPORT.md",
+    "audit/12B4/dependency_inventory.csv",
+    "audit/12B4/dependency_results.json",
+    "audit/12B4/findings.csv",
+    "audit/12B4/gates.csv",
+    "audit/12B4/local_environment.json",
+    "audit/12B4/local_python_metadata.json",
+    "audit/12B4/parent.sha256",
+    "audit/12B4/roadmap.csv",
+    "audit/12B4/subphases.csv",
+    "audit/12B4/validate_12B4.R",
+    "audit/12B4/verify_dependencies.py",
+    "audit/12B4/verify_static.py",
+    "inst/environment/README.md",
+    "inst/environment/install_profile.R",
+    "inst/environment/probe_environment.R",
+    "inst/environment/probe_python.py",
+    "inst/environment/requirements-zoo-candidate.txt",
+    "inst/extdata/environment/external_dependencies.csv",
+    "inst/extdata/environment/r_dependencies.csv",
+    "tests/testthat/test-environment-12b4.R"
+  ],
+  "removed": []
+}

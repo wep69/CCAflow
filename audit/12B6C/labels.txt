@@ -1,0 +1,166 @@
+cca_prepare|Default paired centering and scaling|Uncentered standardized botanical data|Centered unscaled vehicle measurements
+cca_audit|Synthetic agronomic blocks|Botanical paired measurements|Vehicle measurements with differing units
+cca_recommend|Nonlinear association flag|Mixed-data flag|High-dimensional and contamination flags
+cca_set_metadata|Attach treatment groups|Attach unique observation IDs|Attach supplementary vehicle attributes
+cca_version_info|Inspect fundamental dependency versions|Inspect optional graphics metadata|Capture environment and tool metadata
+cca_fit|Dispatch classical estimator|Dispatch high-dimensional ridge|Dispatch nonlinear kernel
+cca_classic|Simulated linear association|Synthetic agronomic association|Observed botanical association
+cca_ridge|High-dimensional regularization|Near-collinear variables|Observed vehicle scales
+cca_shrinkage|Automatic shrinkage in high dimensions|Fixed intensities under collinearity|Observed vehicle blocks
+cca_sparse|High-dimensional sparse direction|Synthetic sparse signal|Collinearity with explicit engine
+cca_elastic|High-dimensional L1 penalty|Sparse signal with combined L1/L2|Near-collinear signal
+cca_group_sparse|Grouped high-dimensional inputs|Grouped sparse generator|Grouped collinear variables
+cca_rank|Linear reference under rank transformation|Synthetic soil and plant data|Botanical rank association
+cca_copula|Gaussian-score transformation of simulated data|Agronomic transformed association|Vehicle transformed association
+cca_nonlinear|Kernel dispatch|Rank dispatch|Copula dispatch
+cca_robust|Contamination sensitivity|Heavy-tailed data|Synthetic agricultural reference
+cca_mcd|MCD under contamination|MCD under heavy tails|MCD on synthetic agricultural data
+cca_robust_sparse|Contamination and sparsity|Heavy tails and sparsity|Agronomic sparse representation
+cca_robust_kernel|Contaminated nonlinear representation|Heavy-tailed nonlinear representation|Agronomic nonlinear representation
+cca_robust_compare|Compare under injected outliers|Compare under heavy tails|Compare on agricultural reference
+cca_diagnose|Classical fit diagnostics|Resistant fit diagnostics|Kernel score diagnostics
+cca_kernel|RBF on nonmonotone association|Linear kernel reference|Polynomial kernel on agricultural blocks
+cca_probabilistic|Synthetic agriculture latent covariance|Botanical covariance model|Vehicle covariance model
+cca_bayes|One-dimensional agricultural Stan smoke fit|Two-dimensional botanical Stan smoke fit|Vehicle Stan smoke fit
+cca_deep|Linear callback with explicit transform|Fit-only callback on botanical data|Fit-only callback on unequal vehicle block widths
+cca_zoo|Explicit Python bridge on synthetic agriculture|One-dimensional botanical bridge|Vehicle bridge with unequal block widths
+cca_mixed|Binary/binary blocks|Continuous treatment of zero-inflated blocks|Continuous/binary mixed blocks
+cca_functional|Simulated curves and supplied grids|Sinusoidal noisy curves|Polynomial curves with ridge
+cca_dynamic|One-step lag on ordered economic data|Zero-lag weather association|Two-step lag on simulated autoregressive data
+cca_repeated|Synthetic agricultural occasions|Latent subject effects and four occasions|Simulated repeated botanical measurements
+cca_multiway|Independent tensors with one ridge dimension|Shared latent tensors with two ridge dimensions|Small full-rank matricized classical fit
+cca_gcca|Three simulated blocks|Botanical multiblock representation|Vehicle multiblock representation
+cca_rgcca|Simulated multiblock association|USArrests multiblock representation|Agricultural multiblock representation
+cca_sgcca|Sparse simulated multiblock|Sparse vehicle multiblock|Sparse agricultural multiblock
+cca_tgcca|Tensor engine smoke on simulated blocks|Tensor engine smoke on botanical blocks|Tensor engine smoke on USArrests blocks
+cca_kernel_gcca|Kernel repeated-curve representation|Fourier functional basis|B-spline basis and supplied grid
+cca_multiblock_tune|Tune RGCCA tau|Tune number of components|Kernel multiblock grid search
+cca_multiblock_cv|Predict third simulated block|Predict first vehicle block|Predict second agricultural block
+cca_multiblock_stability|Regularized multiblock bootstrap|Sparse selection stability|One-dimensional botanical bootstrap
+cca_infer|Synthetic agricultural classical inference illustration|Botanical asymptotic output illustration|Vehicle asymptotic output illustration
+cca_permutation|Sequential classical closure under iid simulation|Global fixed ridge permutation under iid simulation|Diagnostic observed-data permutation without p-values
+cca_permutation_time|Economic shift diagnostic|Weather shift diagnostic|Autoregressive shift diagnostic
+cca_bootstrap|Exploratory classical bootstrap|Deliberate suppression with 19 draws|High-dimensional fixed ridge bootstrap
+cca_bootstrap_grouped|Equal-size independent simulated clusters|Unequal-size independent simulated clusters|Reject one numeric cluster
+cca_stability|Classical effective coefficients|Internal sparse effective coefficients|High-dimensional ridge effective coefficients
+cca_weight_diagnostics|Agronomic classical weight diagnostics|High-dimensional ridge diagnostics|Vehicle inflation threshold
+cca_select_components|Wilks decision illustration|Sequential iid permutation decision|CV-based dimension choice
+cca_validate|Classical fixed estimator folds|High-dimensional ridge folds|Nonlinear kernel folds
+cca_validate_time|Economic rolling origin|Weather rolling origin|Autoregressive rolling origin
+cca_validate_grouped|Balanced simulated clusters|Unequal simulated clusters|Species-level transfer diagnostic
+cca_nested_cv|High-dimensional nested ridge tuning|Synthetic agricultural nested ridge tuning|Vehicle nested ridge tuning
+cca_tune|High-dimensional penalty grid|Agronomic penalty grid|Vehicle penalty grid
+cca_compare|High-dimensional linear/sparse comparison|Nonlinear method comparison|Agricultural classical and regularized comparison
+cca_simulate|Linear generator and truth|High-dimensional generator dimensions|Three-block generator
+cca_agri_data|Inspect generated variable names and treatment labels|Descriptive treatment means|Fixed train and supplementary projection
+cca_teach|Introductory narrative|Intermediate narrative|Advanced narrative
+cca_tour|Agricultural X projection|Botanical Y projection|Simulated linear X projection
+cca_grand_tour|Agricultural X grand tour|Botanical X grand tour|Vehicle Y grand tour
+cca_guided_tour|Agricultural X guided path|Botanical Y guided path|Simulated linear guided path
+cca_basis_tour|Agricultural start-to-end basis|Classical-to-resistant common-data basis|Botanical start-to-end basis
+cca_compare_tour|Agricultural classical versus ridge|Simulated linear classical versus ridge|Vehicle classical versus ridge
+cca_outlier_tour|Contaminated X projection|Heavy-tailed Y projection|Agricultural reference projection
+cca_tour_keyframes|Evenly spaced frames|Objective-guided selection|Static plot keyframes
+cca_tour_render|Single static frame|Grouped static frame|Optional spinifex renderer
+cca_explorer|Agronomic first axis|Botanical second axis and top two variables|Vehicle first axis and top three variables
+cca_plot|Canonical spectrum|Fitted scores|Classical structural correlation circle
+ theme_cca_publication|Default typography|Larger typography|Compact grid style
+cca_palette|Eight categorical colors|Five grayscale colors|Three group colors
+cca_export|Single-column PDF|Double-column TIFF|SVG vector export
+cca_table|Observed correlations|Coefficients and weight-space restrictions|Structural loadings
+cca_report|Exploratory bootstrap report|External validation and permutation diagnostic report|Kernel association report
+cca_object_schema|Classical fitted object|Prepared paired blocks|Kernel representation space
+cca_upgrade_object|Upgrade fitted classical object|Upgrade prepared blocks|Upgrade kernel object
+cca_prepare_design|Explicit paired IDs|Repeated plot/time metadata|Matched IDs and complete-case trace
+cca_apply_recipe|Transform full X block|Transform supplementary Y subset|Match and transform both blocks
+cca_canonical_metrics|Observed classical score correlation|Ridge optimization objective|Joint shrinkage PSD diagnostic
+cca_capabilities|Classical Wilks policy|Ridge iid bootstrap policy|Kernel input-weight restrictions
+cca_fit_prepared|Classical prepared blocks|Ridge prepared blocks|Joint shrinkage prepared blocks
+cca_refit|Classical subset refit|Ridge refit with penalty override|Shrinkage refit with intensity override
+cca_validation_audit|IID split ledger|Grouped split ledger|Rolling-origin ledger
+cca_means|Species means as descriptive aggregates|Alternative five-group batch means|Fifteen-group illustrative means
+cca_experimental|Mean-level ridge|Individual-level estimand|Fifteen-group two-dimensional ridge
+cca_project_experimental|Project replicates to three-group ridge means|Project replicates to fifteen-group ridge means|Project replicates to classical mean fit
+cca_weighted_means|Weights from metadata column|Equal weights supplied by ID|Alternating positive weights by ID
+cca_adjusted_means|Block adjustment|Block and numeric covariate adjustment|Numeric covariate adjustment
+cca_partial|Single nuisance classical adjustment|Single nuisance ridge adjustment|Continuous and categorical nuisance adjustment
+cca_project_partial|Project original reference rows|Project reference rows with joint nuisance adjustment|Supplementary subset with training adjustment
+cca_decompose_effects|Sequential A then B and interaction|Sequential B then A and interaction|Single A effect
+cca_multilevel|Declared unit decomposition|Alternative factor grouping A|Alternative factor grouping B
+cca_fit_effect|Within-unit ridge association|Between-unit association|Residual experimental association
+cca_decompose_strata|Three nested strata|Two nested strata|Single block stratum
+cca_mixed_means|Random intercept REML|Random intercept ML|Two intercept terms with explicit singularity policy
+cca_structure|First classical axis|X-side unscaled ridge coefficients|Y-side second ridge axis
+cca_structure_plot|Structural lollipop|Cross-loading heatmap|Standardized-weight dot plot
+cca_contribution|Full classical shares|X-side first ridge component|Y-side second classical component
+cca_redundancy|Block redundancy table|Ordered cumulative X-side variables|Y-side first-component redundancy
+cca_importance|Correlation-squared aggregation|Equal axis weighting|Custom weighting
+cca_importance_plot|Default importance display|Redundancy bars|Y-side cross-loading lollipop
+cca_importance_permutation|Marginal perturbation on held-out rows|Within-stratum perturbation|X-only perturbation
+cca_importance_dropout|Drop each variable in both blocks|X-only deletion refits|Y-only deletion refits
+cca_importance_group|Named variable groups|Default block summary|Partial group coverage
+cca_compare_importance|Full classical versus ridge importance|First-component comparison|Custom weighted comparison
+cca_importance_group_plot|Weighted group share|Group redundancy|Block-level display
+cca_selection_criteria|Inspect signed component metrics|Inspect bounded aggregate metrics|Check availability of a proposed rule metric
+cca_select_variables|Single loading threshold|Any of two structural rules|Aggregate redundancy top-k
+cca_sensitivity|Threshold sweep on first axis|Cross-loading threshold sweep|Aggregate redundancy sweep
+cca_sensitivity_plot|Default first-axis sweep|Heatmap of sensitivity|Aggregate sweep display
+cca_rank_variables|First-axis ranks|Absolute and signed metrics|Aggregate ranks with equal weighting
+cca_rank_consensus|Mean rank consensus|Weighted rank consensus|Pareto consensus
+cca_rank_compare|Top-one metric agreement|Aggregate rank agreement|Top-two metric agreement
+cca_rank_table|Long individual ranking table|Wide consensus table|Wide aggregate ranking table
+cca_selection_table|Detailed component selection|Component count summary|Aggregate selection summary
+cca_rank_plot|Rank heatmap|Rank bump display|Consensus display
+cca_selection_plot|Detailed component rules|Counts of selections|Aggregate selection
+cca_resampling_plan|Paired rows|Independent cluster units|Moving temporal blocks
+cca_bootstrap_design|Retained paired refits|Stratified refits|Ledger without retained fits
+cca_align|Self-alignment reference|Classical versus ridge|Alternative gap policy in self-alignment
+cca_subspace|Different orthogonal subspaces|Identical subspaces|One-dimensional angle comparison
+cca_align_bootstrap|Default paired alignment ledger|Alternative weak-gap threshold|Ridge alignment with similarity threshold
+cca_bootstrap_ci|Native percentile summaries|Basic bounds with raw domain flag|Matched-axis percentile summaries
+cca_permutation_sequential|Roy sequential test on strong iid signal|Wilks sequential joint test|Roy test under iid global null
+cca_bootstrap_importance|Component-level importance and ranks|Aggregate consensus|Loading-only first-axis top-one
+cca_bootstrap_importance_plot|Importance distribution|Rank distribution|Top-k frequency
+cca_ellipsoid|Small deterministic two-dimensional cloud|Three-dimensional Gaussian cloud|Singular line cloud with suppression
+cca_score_uncertainty|Fixed reference rows|Fixed centroid|Y-side fixed reference row
+cca_subspace_stability|Classical loading subspace|Ridge loading subspace|Alternative empirical interval level
+cca_loading_uncertainty|X structural loadings|Y structural loadings|X cross-loadings
+cca_cluster|Joint-score k-means|X-side Ward clustering|Unstandardized Y-side average clustering
+cca_cluster_plot|Joint partition coordinates|X-side Ward display|Alternative joint coordinate pair
+cca_cluster_means|Mean-level clusters with supplementary replicates|Mean-level Ward partition|Weighted means and supplementary replicates
+cca_cluster_means_plot|Display supplementary replicates|Hide supplementary replicates|Average-linkage mean-level display
+cca_cluster_extended|Ward partition|PAM partition|Density-based DBSCAN
+cca_cluster_compare|K-means and average linkage|Ward and complete linkage|Average and spectral clustering
+cca_cluster_soft|Gaussian X-side membership|Fuzzy Y-side membership|Gaussian joint membership
+cca_coassociation|Label permutation and noise|Missing assignment|Complete two-partition reference
+cca_cluster_consensus|Consensus with noise|Consensus with missing assignment|Complete-pair requirement
+cca_cluster_bootstrap|Joint bootstrap partitions|X-side average linkage|Y-side complete linkage
+cca_cluster_validate|Three-cluster Ward diagnostics|Two-cluster average diagnostics|Four-cluster complete diagnostics
+cca_partition_agreement|Agreement of different partitions|Self-agreement|Row-order invariance by ID
+cca_cluster_validation_plot|Ward validation display|Average validation display|Complete validation display
+cca_cluster_stability|Reference with noise-aware coassociation|Complete partition reference|Changed reference membership
+cca_scores_2d|Grouped X scores|Standardized Y scores|Reordered labelled axes
+cca_vectors_2d|Y-side associations|X-side associations|Selected X variable
+cca_biplot_panels|Classical panels|Y-side ridge panels|Reordered unstandardized panels
+cca_scores_3d|Three X axes|Standardized Y axes|Reordered three axes
+cca_vectors_3d|Y score associations|X score associations|Reordered Y axes
+cca_cluster_3d|Joint Ward partition|X average partition|Y complete partition with axis reorder
+cca_uncertainty_geometry|Three-dimensional mesh|Two-dimensional ellipse geometry|Alternative region level and mesh resolution
+cca_uncertainty_plot|Two-dimensional cloud|Singular two-dimensional cloud|Three-dimensional cloud with fixed estimate
+cca_importance_distribution_plot|Importance distribution|Rank distribution|Consensus distribution
+cca_selection_stability_plot|Consensus top-k|Structural top-k|Redundancy top-k
+cca_rank_probability_plot|Consensus rank probability|Attempted-draw denominator|Valid-draw denominator
+cca_tour_frames|Extract validated frames|Reject insufficient frame budget|Grouped frame extraction
+cca_tour_animation|Default frame timing|Slower frame timing|Grouped interactive animation
+cca_export_figure|Vector PDF|Raster PNG with explicit DPI|Sized vector SVG
+cca_sparse_support|Zero-penalty dense reference|Elastic net with nonzero penalty|Shared coordinate groups
+cca_project_structured|Functional grid recipe|Dynamic lag recipe|Tensor matricization recipe
+cca_maxvar|Three-block standardized consensus|Two-block one-dimensional consensus|Three-block unscaled consensus
+cca_multiblock_metrics|Three-block pairwise association|Two-block one-dimensional association|Unscaled three-block association
+cca_simulation_catalog|Inspect unique scenario registry|Find Gaussian families|Find subject-level scenarios
+cca_simulation_case|Nearly tied analytic roots|Lag-aligned truth|Multiblock structure
+cca_benchmark|Null classical reference|Strong classical/ridge comparison|Dense joint shrinkage reference
+cca_calibrate|Null false-positive illustration|Sparse signal and null later roots|Tied roots with Roy statistic
+cca_learning_curve|Classical moderate size grid|Ridge strong size grid|Joint shrinkage null grid
+cca_learning_plot|External association curve|Training association curve|Training-external gap curve
+cca_external_validate|Classical fixed external directions|Ridge fixed external directions|Joint shrinkage fixed external directions

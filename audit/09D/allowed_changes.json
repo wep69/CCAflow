@@ -1,0 +1,9 @@
+[
+  "DESCRIPTION",
+  "MANIFEST.sha256",
+  "NAMESPACE",
+  "NEWS.md",
+  "R/experimental.R",
+  "R/extended.R",
+  "man/advanced-methods.Rd"
+]

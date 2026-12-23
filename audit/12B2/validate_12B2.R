@@ -1,0 +1,11 @@
+# Run against the installed exact snapshot in an isolated R library.
+args<-commandArgs(trailingOnly=TRUE)
+if(length(args)!=1L) stop("Supply extracted source directory")
+root<-normalizePath(args[1],mustWork=TRUE)
+stopifnot(as.character(utils::packageVersion("CCAflow"))=="0.9.3.9008")
+for(f in list.files(file.path(root,"R"),pattern="[.]R$",full.names=TRUE)) parse(f)
+library(CCAflow)
+stopifnot(requireNamespace("testthat",quietly=TRUE))
+files<-c("test-interpretation-12b2.R","test-importance-structure.R","test-importance-04b.R","test-importance-04c.R","test-importance-05c.R","test-alignment-06b.R","test-bootstrap-importance-06d.R","test-visualization-08a.R","test-publication-weights.R","test-specialized-09b.R","test-partial-cca.R","test-legacy-inference-12b1.R")
+for(f in files) testthat::test_file(file.path(root,"tests/testthat",f),stop_on_failure=TRUE,stop_on_warning=TRUE)
+writeLines(capture.output(sessionInfo()),"CCAflow_12B2_session.txt")

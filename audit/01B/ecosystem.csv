@@ -1,0 +1,12 @@
+engine,url,scope,verification
+stats::cancor,https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cancor.html,classical reference,baseline comparator; docs lookup pending
+CCA,https://www.jstatsoft.org/article/view/v023i12,classical and regularized,published package paper
+PMA,https://cran.r-project.org/web/packages/PMA/refman/PMA.html,sparse PMD,official manual
+RGCCA,https://cran.r-project.org/web/packages/RGCCA/,regularized sparse multiblock,official listing; version not pinned
+mixedCCA,https://cran.rstudio.com/web/packages/mixedCCA/index.html,mixed continuous binary truncated continuous,official listing
+multiCCA,https://cran.rstudio.com/web/packages/multiCCA/index.html,multiple kernel and functional,official listing
+SurveyCC,https://search.r-project.org/CRAN/refmans/SurveyCC/html/surveycc.html,complex survey inference,official manual
+CCA-Zoo,https://pypi.org/project/cca-zoo/,linear nonlinear probabilistic deep,official registry; engine signatures not tested
+PermCCA,https://github.com/andersonwinkler/PermCCA,sequential permutation,public reference implementation; not executed
+CCP,https://cran.r-project.org/package=CCP,classical inference,candidate comparator; docs verification pending
+mixOmics,https://bioconductor.org/packages/mixOmics,multiview methods,candidate comparator; docs verification pending

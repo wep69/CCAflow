@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"60-node roadmap, scoped estimands and release criteria; validation not complete",06B,2026-12-05
+G02,Literature and gap analysis,PARTIAL,Targeted literature review and 18 requirements complete; systematic novelty and specialist reviews pending,06B,2026-12-05
+G03,Mathematics and statistics,PARTIAL,"06B: Optimal assignment, joint signs, principal angles, Procrustes geometry and weak-axis masking in new bootstrap API; legacy matching upgraded. R execution pending.",06B,2026-12-05
+G04,Architecture/API compatibility,PARTIAL,"06B: Optimal assignment, joint signs, principal angles, Procrustes geometry and weak-axis masking in new bootstrap API; legacy matching upgraded. R execution pending.",06B,2026-12-05
+G05,Implementation,PARTIAL,"06B: Optimal assignment, joint signs, principal angles, Procrustes geometry and weak-axis masking in new bootstrap API; legacy matching upgraded. R execution pending.",06B,2026-12-05
+G06,Independent mathematical validation,PARTIAL,"06B: Optimal assignment, joint signs, principal angles, Procrustes geometry and weak-axis masking in new bootstrap API; legacy matching upgraded. R execution pending.",06B,2026-12-05
+G07,Unit and regression tests,PARTIAL,"06B: Optimal assignment, joint signs, principal angles, Procrustes geometry and weak-axis masking in new bootstrap API; legacy matching upgraded. R execution pending.",06B,2026-12-05
+G08,Simulation and benchmarks,PENDING,10,06B,2026-12-05
+G09,Scientific visualization,PARTIAL,"05E: Tabelas longas e amplas, heatmaps, bump charts, posições consensuais e contagens de seleção. Independent references 4/4; R execution pending.",06B,2026-12-05
+G10,Contrasting examples and applications,PENDING,10/11,06B,2026-12-05
+G11,Manual and vignettes,PARTIAL,"06B: Optimal assignment, joint signs, principal angles, Procrustes geometry and weak-axis masking in new bootstrap API; legacy matching upgraded. R execution pending.",06B,2026-12-05
+G12,References/dependencies/compatibility,PARTIAL,"lme4 optional dependency added; engine installation, REML and compatibility untested.",06B,2026-12-05
+G13,Reproducibility/runtime,BLOCKED_RUNTIME,R/Rscript unavailable; runtime tests and R CMD check not run.,06B,2026-12-05
+G14,Scientific audit and release,PENDING,12; not release certified,06B,2026-12-05

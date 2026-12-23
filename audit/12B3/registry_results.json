@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "rectangular_unique_registry": true,
+    "old_pairs_preserved": true,
+    "dispatcher_matches_source": true,
+    "all_method_entrypoints_exported_and_defined": true,
+    "all_procedure_entrypoints_exported": true,
+    "runtime_never_promoted": true,
+    "maxvar_scoped": true,
+    "conditional_inference_restricted": true,
+    "bootstrap_exploratory": true,
+    "nonlinear_original_weights_blocked": true,
+    "structured_refits_blocked": true,
+    "no_stale_planned_rows": true,
+    "policy_context_consistent": true,
+    "gates_and_roadmap": true
+  },
+  "passed": 14,
+  "total": 14,
+  "methods": 29,
+  "procedures": 30,
+  "rows": 870,
+  "policy_counts": {
+    "CONDITIONAL": 250,
+    "NOT_APPLICABLE": 432,
+    "BLOCKED": 188
+  },
+  "source_counts": {
+    "EXPOSED": 224,
+    "LIMITED": 159,
+    "NOT_APPLICABLE": 432,
+    "REJECTED": 55
+  },
+  "old_pairs_retained": 672,
+  "runtime": "NOT_RUN"
+}

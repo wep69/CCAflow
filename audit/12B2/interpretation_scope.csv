@@ -1,0 +1,26 @@
+family,estimation_space,public_weight_policy,original_weight,public_association_space,runtime
+classic,ordinary numeric,affine verification,conditional,stored numeric input,NOT_RUN
+ridge,ordinary numeric,affine verification,conditional,stored numeric input,NOT_RUN
+shrinkage,ordinary numeric,affine verification,conditional,stored numeric input,NOT_RUN
+sparse,ordinary numeric,effective affine verification,conditional,stored numeric input,NOT_RUN
+elastic,ordinary numeric,effective affine verification,conditional,stored numeric input,NOT_RUN
+group_sparse,ordinary numeric,effective affine verification,conditional,stored numeric input,NOT_RUN
+robust,resistant scatter,affine verification,conditional,observed numeric input; not resistant scatter correlation,NOT_RUN
+mcd,resistant scatter,affine verification,conditional,observed numeric input; not resistant scatter correlation,NOT_RUN
+robust_sparse,resistant scatter,effective affine verification,conditional,observed numeric input; not resistant scatter correlation,NOT_RUN
+rank,empirical ranks,withheld in public original-weight views,no,stored numeric input Pearson association; historical cache transformed,NOT_RUN
+copula,normal scores,withheld in public original-weight views,no,stored numeric input Pearson association; historical cache transformed,NOT_RUN
+kernel,kernel PCA,withheld,no,stored numeric input,NOT_RUN
+robust_kernel,kernel PCA,withheld,no,stored numeric input,NOT_RUN
+deep,learned features,withheld,no,stored numeric input,NOT_RUN
+zoo,engine dependent,withheld,no,stored numeric input,NOT_RUN
+mixed,latent model with observed proxy scores,withheld,no,stored numeric encoding vs observed proxy scores,NOT_RUN
+probabilistic,model-covariance score directions,affine verification,conditional,stored numeric input; not latent model loadings,NOT_RUN
+bayes,posterior mean covariance score directions,affine verification,conditional,stored numeric input; not posterior latent loadings,NOT_RUN
+functional,basis coefficients,derived affine verification,no,basis coefficients,NOT_RUN
+dynamic,lag-aligned rows,derived affine verification,no,lag-aligned observations,NOT_RUN
+repeated,subject-wide features,derived affine verification,no,subject-wide features,NOT_RUN
+multiway,flattened tensor,derived affine verification,no,flattened tensor features,NOT_RUN
+partial,nuisance residuals,derived affine verification,no,nuisance residuals,NOT_RUN
+experimental,means/effects/strata,derived affine verification,no,declared experimental estimand,NOT_RUN
+multiblock,engine-specific multiblock,outside paired contract,no,method-specific output; audit 12B.3,NOT_RUN

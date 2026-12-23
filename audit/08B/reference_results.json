@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "coordinate_order": {
+      "pass": true,
+      "value": null
+    },
+    "pairwise_distance_invariance": {
+      "pass": true,
+      "value": null
+    },
+    "reject_insufficient_axes": {
+      "pass": true,
+      "value": null
+    },
+    "nonorthogonal_vector_can_exceed_sphere": {
+      "pass": true,
+      "value": 1.7319852318181312
+    },
+    "supplementary_affine_mean": {
+      "pass": true,
+      "value": null
+    },
+    "joint_coordinate_labels": {
+      "pass": true,
+      "value": null
+    }
+  },
+  "passed": 6,
+  "total": 6
+}

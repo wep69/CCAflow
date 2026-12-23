@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "population_covariance_psd": true,
+    "known_roots_mc": true,
+    "rotation_invariance": true,
+    "scale_invariance": true,
+    "conditional_roots": true,
+    "lag_alignment": true,
+    "rank_deficiency": true,
+    "tensor_matricization": true
+  },
+  "n_reference": 150000,
+  "sample_roots": [
+    0.8007387138812397,
+    0.3978365791030947,
+    0.1972805283998794,
+    0.0054366290445263836,
+    0.002155995802580347
+  ],
+  "population_roots": [
+    0.8,
+    0.4,
+    0.2,
+    0.0,
+    0.0
+  ]
+}

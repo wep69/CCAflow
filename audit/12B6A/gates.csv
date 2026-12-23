@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,"Backlog distinguishes scope, blockers and future features.",12B.6A,2026-12-06
+G02,Literature and gap analysis,PARTIAL,"28 bibliography keys inventoried; 4 priority metadata records reconfirmed; 24 inherited, external review incomplete.",12B.6A,2026-12-06
+G03,Mathematics and statistics,PARTIAL,F05 source safeguards implemented; F06 calibration and F17 dependence remain partial.,12B.6A,2026-12-06
+G04,Architecture/API compatibility,PARTIAL,"166 API signatures retained; passive version metadata semantics documented; CCA-Zoo explicit interpreter and API guard. 12B.6A: version probe, structured guard, positive/negative bootstrap examples and regression checks updated; R execution pending.",12B.6A,2026-12-06
+G05,Implementation,PARTIAL,"Shared affine verification and association view; runtime not verified. 12B.6A: version probe, structured guard, positive/negative bootstrap examples and regression checks updated; R execution pending.",12B.6A,2026-12-06
+G06,Independent mathematical validation,PARTIAL,9 independent numerical reference identities passed; no R parity certification.,12B.6A,2026-12-06
+G07,Unit and regression tests,BLOCKED,"Two new R regression blocks; optional Python test revised to require explicit configuration; R unavailable. 12B.6A: version probe, structured guard, positive/negative bootstrap examples and regression checks updated; R execution pending.",12B.6A,2026-12-06
+G08,Simulation and benchmarks,PARTIAL,Pilot results preserved; package-wide calibration absent.,12B.6A,2026-12-06
+G09,Scientific visualization,PARTIAL,Legacy plots now separate own-score blocks and disclose scaling; rendering pending.,12B.6A,2026-12-06
+G10,Contrasting examples and applications,PARTIAL,"Version-info examples cover core metadata, graphics and environment; full contrast and execution pending. 12B.6A: version probe, structured guard, positive/negative bootstrap examples and regression checks updated; R execution pending.",12B.6A,2026-12-06
+G11,Manual and vignettes,PARTIAL,"40 numbered HTMLs and combined PDF rebuilt; legacy sources retained; no R execution. 12B.6A: version probe, structured guard, positive/negative bootstrap examples and regression checks updated; R execution pending.",12B.6A,2026-12-06
+G12,References/dependencies/compatibility,PARTIAL,Citation aligned with DESCRIPTION; dependency metadata and external-engine validation pending.,12B.6A,2026-12-06
+G13,Reproducibility/runtime,BLOCKED,"R/Rscript absent. No R build/check; source-only rendering is not runtime certification. 12B.6A: version probe, structured guard, positive/negative bootstrap examples and regression checks updated; R execution pending.",12B.6A,2026-12-06
+G14,Scientific audit and release,BLOCKED,"Blocked: F01, F06 and outstanding validation and scope conditions. 12B.6A: version probe, structured guard, positive/negative bootstrap examples and regression checks updated; R execution pending.",12B.6A,2026-12-06

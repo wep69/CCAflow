@@ -1,0 +1,15 @@
+gate,criterion,status,evidence_or_next_step,phase,date
+G01,Scientific scope,PARTIAL,scope and 44-block inventory,01A,2026-12-05
+G02,Literature and gap analysis,PENDING,01B,01A,2026-12-05
+G03,Mathematics and statistics,PARTIAL,source risks identified; 01C,01A,2026-12-05
+G04,Architecture/API compatibility,PARTIAL,baseline API preserved; phase 02,01A,2026-12-05
+G05,Implementation,NOT_STARTED,no estimator changes in 01A,01A,2026-12-05
+G06,Independent mathematical validation,PENDING,01C/10,01A,2026-12-05
+G07,Unit and regression tests,PARTIAL,static checks; R suite pending,01A,2026-12-05
+G08,Simulation and benchmarks,PENDING,10,01A,2026-12-05
+G09,Scientific visualization,PARTIAL,existing API preserved; 08,01A,2026-12-05
+G10,Contrasting examples and applications,PENDING,10/11,01A,2026-12-05
+G11,Manual and vignettes,PARTIAL,existing files preserved; 11,01A,2026-12-05
+G12,References/dependencies/compatibility,PARTIAL,DESCRIPTION and original bibliography inventory; 01B/12,01A,2026-12-05
+G13,Reproducibility/runtime,BLOCKED_RUNTIME,manifest regenerated; R unavailable,01A,2026-12-05
+G14,Scientific audit and release,PENDING,12; not release certified,01A,2026-12-05

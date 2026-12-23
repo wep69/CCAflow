@@ -1,0 +1,45 @@
+block,capability,original_status,original_implementation,audit_01A,next_review
+1,State of the art,Complete documentation,"`STATE_OF_ART.md`, `inst/REFERENCES.bib`",SOURCE_RECORDED; runtime not verified,02/06/10/11
+2,Gap analysis,Complete documentation,"`STATE_OF_ART.md`, `ARCHITECTURE.md`",SOURCE_RECORDED; runtime not verified,02/06/10/11
+3,Unified mathematical foundation,Implemented + documented,"whitened-SVD covariance solver, vignettes 01–04",SOURCE_RECORDED; runtime not verified,02/06/10/11
+4,Uniform data architecture,Internal,"`cca_prepare()`, common `cca_fit` object, metadata",SOURCE_RECORDED; runtime not verified,02/06/10/11
+5,Automatic audit,Internal,"`cca_audit()`, `cca_diagnose()`",SOURCE_RECORDED; runtime not verified,02/06/10/11
+6,Reproducible preprocessing,Internal,stored centers/scales/transformation maps and refit recipes,SOURCE_RECORDED; runtime not verified,02/06/10/11
+7,Classical CCA,Internal,`cca_classic()`,SOURCE_RECORDED; runtime not verified,01C/09
+8,Classical sequential inference,Internal + optional adapter,"Wilks/Bartlett in `cca_infer()`, optional `CCP` cross-check",SOURCE_RECORDED; runtime not verified,01C/09
+9,Bootstrap inference,Internal,"`cca_bootstrap()`, grouped bootstrap, component order/sign alignment",SOURCE_RECORDED; runtime not verified,01C/09
+10,Canonical coefficients,Internal,standardized and raw weights in `cca_fit`,SOURCE_RECORDED; runtime not verified,01C/09
+11,Structure coefficients,Internal,X/Y loadings,SOURCE_RECORDED; runtime not verified,01C/09
+12,Cross-loadings,Internal,X-to-Y and Y-to-X cross-loadings,SOURCE_RECORDED; runtime not verified,01C/09
+13,Redundancy analysis,Internal,per-component X/Y redundancy,SOURCE_RECORDED; runtime not verified,01C/09
+14,Variance extracted / communality,Internal,stored in every compatible two-block fit,SOURCE_RECORDED; runtime not verified,01C/09
+15,Ridge CCA,Internal,`cca_ridge()`,SOURCE_RECORDED; runtime not verified,01C/09
+16,Shrinkage CCA,Internal + optional adapter,"`cca_shrinkage()`, optional `corpcor`",SOURCE_RECORDED; runtime not verified,01C/09
+17,Sparse CCA,Internal + optional adapter,"`cca_sparse()`, optional `PMA`",SOURCE_RECORDED; runtime not verified,01C/09
+18,Elastic-net-style CCA,Internal,`cca_elastic()`; explicitly labelled elastic-net-inspired,SOURCE_RECORDED; runtime not verified,01C/09
+19,Group/structured sparse CCA,Internal,`cca_group_sparse()`,SOURCE_RECORDED; runtime not verified,01C/09
+20,Stability selection,Internal,`cca_stability()`,SOURCE_RECORDED; runtime not verified,01C/09
+21,Resistant CCA,Internal + optional adapters,winsorized internal engine; `robustbase`/`MASS` optional,SOURCE_RECORDED; runtime not verified,01C/09
+22,MCD CCA,Adapter/fallback,`cca_mcd()` through `robustbase` or `MASS`,SOURCE_RECORDED; runtime not verified,01C/09
+23,Resistant sparse CCA,Internal workflow,`cca_robust_sparse()`,SOURCE_RECORDED; runtime not verified,01C/09
+24,Rank / copula CCA,Internal,"`cca_rank()`, `cca_copula()` with learned out-of-sample maps",SOURCE_RECORDED; runtime not verified,01C/09
+25,Mixed-data CCA,Adapter,`cca_mixed()` through `mixedCCA`,SOURCE_RECORDED; runtime not verified,01C/09
+26,Nonlinear CCA interface,Workflow,`cca_nonlinear()`,SOURCE_RECORDED; runtime not verified,01C/09
+27,Kernel CCA,Internal,"linear/polynomial/RBF kernels, kernel-PCA projection + ridge CCA",SOURCE_RECORDED; runtime not verified,01C/09
+28,Resistant kernel CCA,Internal workflow,resistant preprocessing + kernel CCA; not overclaimed as a new operator-level estimator,SOURCE_RECORDED; runtime not verified,01C/09
+29,Probabilistic CCA,Internal,Gaussian latent-factor pCCA fitted by EM,SOURCE_RECORDED; runtime not verified,01C/09
+30,Bayesian CCA,Internal model + adapter,"bundled Stan pCCA model through optional `rstan`, posterior rho summaries",SOURCE_RECORDED; runtime not verified,01C/09
+31,Deep CCA,Adapter,`cca_deep()` for user-configured models; fresh-model factory for resampling,SOURCE_RECORDED; runtime not verified,01C/09
+32,Functional CCA,Internal + adapter,spline-basis two-block CCA; multiple functional CCA through `multiCCA`,SOURCE_RECORDED; runtime not verified,01C/09
+33,Dynamic/time-series CCA,Internal workflow,"lag alignment, rolling-origin CV, circular-shift null",SOURCE_RECORDED; runtime not verified,01C/09
+34,Generalized CCA,Adapter,"`cca_gcca()` using current RGCCA `method=""gcca""`",SOURCE_RECORDED; runtime not verified,01C/09
+35,RGCCA / SGCCA,Adapter,"`cca_rgcca()`, `cca_sgcca()`",SOURCE_RECORDED; runtime not verified,01C/09
+36,Kernel/functional multiple CCA,Adapter,`cca_kernel_gcca()` and `multiCCA` grid search,SOURCE_RECORDED; runtime not verified,01C/09
+37,Repeated/multiway/tensor structures,Internal + adapter,"repeated long-to-wide, explicit matricization, and `cca_tgcca()` without flattening",SOURCE_RECORDED; runtime not verified,01C/09
+38,Model selection,Workflow,"`cca_tune()`, `cca_select_components()`, multiblock tuning",SOURCE_RECORDED; runtime not verified,02/06/10/11
+39,Nested cross-validation,Internal,`cca_nested_cv()`,SOURCE_RECORDED; runtime not verified,02/06/10/11
+40,Out-of-sample canonical association,Internal,signed held-out correlations; negative sign reversals are retained,SOURCE_RECORDED; runtime not verified,02/06/10/11
+41,Bootstrap stability,Internal,"order/sign component alignment, variable-level draws and intervals",SOURCE_RECORDED; runtime not verified,02/06/10/11
+42,Model comparison,Internal,"`cca_compare()` with training, signed validation and sparsity metrics",SOURCE_RECORDED; runtime not verified,02/06/10/11
+43,Didactic + visualization system,Workflow,"`cca_teach()`, 15 simulations, agronomy data, tours, explorer, static/interactive plots",SOURCE_RECORDED; runtime not verified,02/06/10/11
+44,Publication and reproducibility layer,Workflow,"`cca_plot()`, `cca_table()`, `cca_export()`, `cca_report()`, version audit",SOURCE_RECORDED; runtime not verified,02/06/10/11

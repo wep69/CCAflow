@@ -1,0 +1,41 @@
+number,file,title,words_before,words_after,added_words,primary_function,curated_cases,quick_reference,conceptual_figures,R_chunks,R_execution
+1,01-foundations-to-advanced-tutorial.Rmd,CCAflow: From foundations to advanced scientific workflows,4260,5745,1485,integrative,0,all,1,4,NOT_RUN
+2,02-getting-started.Rmd,Getting started with paired data,309,654,345,cca_audit,3,01,1,1,NOT_RUN
+3,03-mathematical-foundations.Rmd,Mathematical foundations of CCA,327,622,295,cca_canonical_metrics,3,01,1,1,NOT_RUN
+4,04-data-diagnostics.Rmd,"Data diagnostics, pairing and preprocessing",321,639,318,cca_prepare_design,3,01,1,1,NOT_RUN
+5,05-classical-cca.Rmd,Classical canonical correlation,296,625,329,cca_classic,3,01,1,1,NOT_RUN
+6,06-weights-structure.Rmd,Weights and structural coefficients,311,631,320,cca_structure,3,07,1,1,NOT_RUN
+7,07-cross-redundancy.Rmd,"Cross-loadings, communalities and redundancy",311,629,318,cca_redundancy,3,07,1,1,NOT_RUN
+8,08-dimension-inference.Rmd,Dimension selection and classical inference,307,599,292,cca_infer,3,09,1,1,NOT_RUN
+9,09-permutation.Rmd,Sequential permutation inference,307,632,325,cca_permutation_sequential,3,09,1,1,NOT_RUN
+10,10-ridge-shrinkage.Rmd,Ridge and shrinkage CCA,303,610,307,cca_ridge,3,02,1,1,NOT_RUN
+11,11-sparse-cca.Rmd,Sparse canonical directions,303,609,306,cca_sparse_support,3,02,1,1,NOT_RUN
+12,12-group-sparse.Rmd,Group-structured sparse CCA,287,578,291,cca_group_sparse,3,02,1,1,NOT_RUN
+13,13-resistant-cca.Rmd,Resistant canonical association,303,595,292,cca_robust,3,03,1,1,NOT_RUN
+14,14-rank-copula.Rmd,Rank and copula transformations,303,594,291,cca_rank,3,03,1,1,NOT_RUN
+15,15-kernel-cca.Rmd,Kernel and nonlinear canonical association,313,607,294,cca_kernel,3,03,1,1,NOT_RUN
+16,16-probabilistic-bayesian.Rmd,Probabilistic and Bayesian CCA,333,625,292,cca_probabilistic,3,04,1,1,NOT_RUN
+17,17-deep-cca.Rmd,Deep CCA and external encoders,329,625,296,cca_deep,3,04,1,1,NOT_RUN
+18,18-functional-cca.Rmd,Functional CCA for seasonal curves,307,607,300,cca_functional,3,05,1,1,NOT_RUN
+19,19-dynamic-cca.Rmd,Dynamic CCA and lagged association,311,615,304,cca_dynamic,3,05,1,1,NOT_RUN
+20,20-mixed-data.Rmd,Mixed and ordinal blocks,324,616,292,cca_mixed,3,04,1,1,NOT_RUN
+21,21-multiblock.Rmd,Multiblock canonical association,307,593,286,cca_maxvar,3,05,1,1,NOT_RUN
+22,22-tensor.Rmd,Tensor and multiway representations,297,584,287,cca_multiway,3,05,1,1,NOT_RUN
+23,23-partial-cca.Rmd,Partial canonical correlation,316,605,289,cca_partial,3,06,1,1,NOT_RUN
+24,24-experimental-design.Rmd,CCA and experimental designs,305,603,298,cca_experimental,3,06,1,1,NOT_RUN
+25,25-means-replicates.Rmd,Treatment means and supplementary replicates,323,610,287,cca_cluster_means,3,06,1,1,NOT_RUN
+26,26-adjusted-means.Rmd,Adjusted means and mixed models,334,625,291,cca_adjusted_means,3,06,1,1,NOT_RUN
+27,27-multilevel.Rmd,Multilevel and experimental-effect CCA,310,599,289,cca_multilevel,3,06,1,1,NOT_RUN
+28,28-variable-importance.Rmd,Variable importance across dimensions,299,582,283,cca_importance,3,07,1,1,NOT_RUN
+29,29-threshold-selection.Rmd,Selection criteria and threshold sensitivity,310,599,289,cca_select_variables,3,08,1,1,NOT_RUN
+30,30-ranking-consensus.Rmd,Individual and consensus ranking,308,584,276,cca_rank_consensus,3,08,1,1,NOT_RUN
+31,31-bootstrap.Rmd,Design-aware bootstrap plans,314,623,309,cca_bootstrap_ci,3,09,1,1,NOT_RUN
+32,32-alignment-subspace.Rmd,Axis alignment and subspace stability,309,599,290,cca_align_bootstrap,3,09,1,1,NOT_RUN
+33,33-bootstrap-selection.Rmd,Bootstrap importance and rank stability,316,595,279,cca_bootstrap_importance,3,09,1,1,NOT_RUN
+34,34-clustering.Rmd,Clustering and partition stability,308,594,286,cca_cluster,3,10,1,1,NOT_RUN
+35,35-visualization-2d.Rmd,Scientific two-dimensional displays,311,589,278,cca_vectors_2d,3,10,1,1,NOT_RUN
+36,36-visualization-3d.Rmd,Interactive three-dimensional displays and uncertainty,322,613,291,cca_ellipsoid,3,10,1,1,NOT_RUN
+37,37-cross-validation.Rmd,Cross-validation and tuning,306,603,297,cca_validate,3,11,1,1,NOT_RUN
+38,38-agriculture-environment.Rmd,Agricultural and environmental applications,311,598,287,cca_agri_data,3,12,1,1,NOT_RUN
+39,39-simulation-sample-size.Rmd,"Simulation, calibration and sample size",330,638,308,cca_learning_curve,3,11,1,1,NOT_RUN
+40,40-publication-reporting.Rmd,Reproducible reporting and publication,336,629,293,cca_report,3,12,1,1,NOT_RUN

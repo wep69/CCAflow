@@ -1,0 +1,26 @@
+{
+  "phase": "03E",
+  "scope": "independent Python oracle, not R execution",
+  "checks": {
+    "nested_reconstruction": true,
+    "nested_orthogonality": true,
+    "stratum_ranks": true,
+    "balanced_gls_group_means": true,
+    "gls_normal_equations": true,
+    "fixed_covariance_psd": true
+  },
+  "passed": 6,
+  "total": 6,
+  "values": {
+    "stratum_df": [
+      5,
+      18,
+      24
+    ],
+    "known_variance_gls_means": [
+      2.063338993797461,
+      2.9365742697041677,
+      0.7942215856080439
+    ]
+  }
+}

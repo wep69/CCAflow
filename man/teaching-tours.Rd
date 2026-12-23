@@ -48,8 +48,10 @@ cca_explorer(object, component = 1, top = 15, interactive = FALSE)
 \item{...}{Additional rendering arguments.}
 }
 \value{Simulation data, a teaching-lab object, a tour object, a list of keyframes, a plot/widget, or a four-panel explorer.}
-\details{The canonical tour interpolates from an initial projection to a canonical basis. \pkg{spinifex} can render the retained basis path as a layered tour and animate it via plotly or gganimate. Static keyframes remain reproducible and suitable for manuscript panels.}
+\details{Canonical tours use standardized stored numeric features. If an affine coefficient is verified, the target is its orthonormalized span; otherwise the target is a labelled loading surrogate, not a canonical weight basis. Comparison tours require identical stored features and row order. The canonical tour interpolates from an initial projection to a canonical basis. \pkg{spinifex} can render the retained basis path as a layered tour and animate it via plotly or gganimate. Static keyframes remain reproducible and suitable for manuscript panels.}
 \examples{
+# Reproducible topic setup; numerical output requires local R validation.
+set.seed(1262026)
 ## Reusable fits and discrepant datasets (fast, reproducible)
 ag <- cca_agri_data(n = 120, seed = 1)
 fit_ag <- cca_classic(ag$X, ag$Y)
@@ -90,7 +92,7 @@ lapply(sim_blocks$blocks, dim)
 sim_outliers <- cca_simulate(n = 80, scenario = "outliers", seed = 4)
 sim_nonmono  <- cca_simulate(n = 80, scenario = "nonmonotone", seed = 5)
 
-## ---- cca_agri_data: three sample sizes with distinct seeds ----
+## ---- cca_agri_data: data audit, group summaries and fixed holdout ----
 ag60 <- cca_agri_data(n = 60, seed = 10)
 nrow(ag60$X)
 names(ag60$X)
@@ -98,10 +100,15 @@ names(ag60$Y)
 levels(ag60$treatment)
 
 ag120 <- cca_agri_data(n = 120, seed = 20)
-nrow(ag120$X)
+# Descriptive treatment means of synthetic soil variables, not ANOVA.
+aggregate(ag120$X,list(treatment=ag120$treatment),mean)
 
 ag200 <- cca_agri_data(n = 200, seed = 30)
-nrow(ag200$X)
+# Disjoint fixed training and supplementary data (synthetic illustration).
+fit200 <- cca_ridge(ag200$X[1:140,],ag200$Y[1:140,],ncomp=2)
+pr200 <- predict(fit200,newdata_x=ag200$X[141:200,],
+  newdata_y=ag200$Y[141:200,])
+cor(pr200$x[,1],pr200$y[,1])
 
 ## ---- cca_tour: canonical projection paths (renderer = "none") ----
 tour_agri <- cca_tour(fit_ag, block = "x", frames = 12, renderer = "none")
@@ -185,16 +192,18 @@ print(kf_agri$index)
 kf_guided <- cca_tour_keyframes(guided_lin, n = 3, strategy = "objective")
 print(kf_guided$index)
 
-kf_iris <- cca_tour_keyframes(tour_iris, n = 5, strategy = "even", plots = TRUE)
-length(kf_iris$plots)
+if(requireNamespace("ggplot2",quietly=TRUE)) {
+  kf_iris <- cca_tour_keyframes(tour_iris,n=5,strategy="even",plots=TRUE)
+  length(kf_iris$plots)
+}
 
 ## ---- cca_tour_render: static keyframe and layered spinifex rendering ----
-p_frame <- cca_tour_render(tour_agri, engine = "static", frame = 6)
-class(p_frame)
-
-p_group <- cca_tour_render(tour_agri, engine = "static", frame = 12,
-                           group = ag$treatment)
-class(p_group)
+if(requireNamespace("ggplot2",quietly=TRUE)) {
+  p_frame <- cca_tour_render(tour_agri,engine="static",frame=6)
+  class(p_frame)
+  p_group <- cca_tour_render(tour_agri,engine="static",frame=12,group=ag$treatment)
+  class(p_group)
+}
 
 ## spinifex renders the retained path; angle = 0 keeps the stored frames
 if (requireNamespace("spinifex", quietly = TRUE)) {
@@ -203,12 +212,12 @@ if (requireNamespace("spinifex", quietly = TRUE)) {
 }
 
 ## ---- cca_explorer: four-panel association explorer ----
-ex_agri <- cca_explorer(fit_ag, component = 1, interactive = FALSE)
-names(ex_agri)
-
-ex_iris <- cca_explorer(fit_iris, component = 1, interactive = FALSE)
-names(ex_iris)
-
-ex_mtcars <- cca_explorer(fit_mtcars, component = 1, interactive = FALSE)
-names(ex_mtcars)
+if(requireNamespace("ggplot2",quietly=TRUE)) {
+  ex_agri <- cca_explorer(fit_ag,component=1,interactive=FALSE)
+  names(ex_agri)
+  ex_iris <- cca_explorer(fit_iris,component=2,top=2,interactive=FALSE)
+  names(ex_iris)
+  ex_mtcars <- cca_explorer(fit_mtcars,component=1,top=3,interactive=FALSE)
+  names(ex_mtcars)
+}
 }

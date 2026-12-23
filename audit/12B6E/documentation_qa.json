@@ -1,0 +1,42 @@
+{
+  "bibliographic_identity_matches": 28,
+  "DOI_records": 24,
+  "institutional_records_without_invented_DOI": 4,
+  "records_with_added_fields": 9,
+  "bibliography_files_equal": true,
+  "cited_distinct_keys": 28,
+  "html_citation_reference_matches": 40,
+  "html_rendered": 40,
+  "html_conversion_warnings": 0,
+  "local_file_links_checked": 306,
+  "missing_local_links": [],
+  "pdfs": {
+    "CCAflow_atlas.pdf": {
+      "pages": 255,
+      "blank_pages": [],
+      "out_of_page_text_blocks": []
+    },
+    "CCAflow_cheatsheets.pdf": {
+      "pages": 12,
+      "blank_pages": [],
+      "out_of_page_text_blocks": []
+    },
+    "CCAflow_infographics.pdf": {
+      "pages": 40,
+      "blank_pages": [],
+      "out_of_page_text_blocks": []
+    },
+    "CCAflow_vignettes.pdf": {
+      "pages": 137,
+      "blank_pages": [],
+      "out_of_page_text_blocks": []
+    }
+  },
+  "R_sources_unchanged": 56,
+  "Rd_topics_unchanged": 51,
+  "R_chunks_unchanged": true,
+  "R_available": false,
+  "Rscript_available": false,
+  "runtime": "NOT_RUN",
+  "visual_review": "selected vignette and cheat sheet pages; not all pages visually inspected"
+}

@@ -1,0 +1,118 @@
+vignette,case_id,function,purpose,topic,line,profile,script,expected,runtime
+02-getting-started.Rmd,cca_audit-01,cca_audit,Synthetic agronomic blocks,diagnostics,49,NORMAL_TOPIC,topics/diagnostics.R,RETURN,NOT_RUN
+02-getting-started.Rmd,cca_audit-02,cca_audit,Botanical paired measurements,diagnostics,50,NORMAL_TOPIC,topics/diagnostics.R,RETURN,NOT_RUN
+02-getting-started.Rmd,cca_audit-03,cca_audit,Vehicle measurements with differing units,diagnostics,51,NORMAL_TOPIC,topics/diagnostics.R,RETURN,NOT_RUN
+03-mathematical-foundations.Rmd,cca_canonical_metrics-01,cca_canonical_metrics,Observed classical score correlation,canonical-metrics,13,NORMAL_TOPIC,topics/canonical-metrics.R,RETURN,NOT_RUN
+03-mathematical-foundations.Rmd,cca_canonical_metrics-02,cca_canonical_metrics,Ridge optimization objective,canonical-metrics,14,NORMAL_TOPIC,topics/canonical-metrics.R,RETURN,NOT_RUN
+03-mathematical-foundations.Rmd,cca_canonical_metrics-03,cca_canonical_metrics,Joint shrinkage PSD diagnostic,canonical-metrics,15,NORMAL_TOPIC,topics/canonical-metrics.R,RETURN,NOT_RUN
+04-data-diagnostics.Rmd,cca_prepare_design-01,cca_prepare_design,Explicit paired IDs,design-preparation,34,NORMAL_TOPIC,topics/design-preparation.R,RETURN,NOT_RUN
+04-data-diagnostics.Rmd,cca_prepare_design-02,cca_prepare_design,Repeated plot/time metadata,design-preparation,38,NORMAL_TOPIC,topics/design-preparation.R,RETURN,NOT_RUN
+04-data-diagnostics.Rmd,cca_prepare_design-03,cca_prepare_design,Matched IDs and complete-case trace,design-preparation,43,NORMAL_TOPIC,topics/design-preparation.R,RETURN,NOT_RUN
+05-classical-cca.Rmd,cca_classic-01,cca_classic,Simulated linear association,core-methods,106,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+05-classical-cca.Rmd,cca_classic-02,cca_classic,Synthetic agronomic association,core-methods,108,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+05-classical-cca.Rmd,cca_classic-03,cca_classic,Observed botanical association,core-methods,110,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+06-weights-structure.Rmd,cca_structure-01,cca_structure,First classical axis,importance-structure,30,NORMAL_TOPIC,topics/importance-structure.R,RETURN,NOT_RUN
+06-weights-structure.Rmd,cca_structure-02,cca_structure,X-side unscaled ridge coefficients,importance-structure,32,NORMAL_TOPIC,topics/importance-structure.R,RETURN,NOT_RUN
+06-weights-structure.Rmd,cca_structure-03,cca_structure,Y-side second ridge axis,importance-structure,33,NORMAL_TOPIC,topics/importance-structure.R,RETURN,NOT_RUN
+07-cross-redundancy.Rmd,cca_redundancy-01,cca_redundancy,Block redundancy table,importance-04b,23,NORMAL_TOPIC,topics/importance-04b.R,RETURN,NOT_RUN
+07-cross-redundancy.Rmd,cca_redundancy-02,cca_redundancy,Ordered cumulative X-side variables,importance-04b,24,NORMAL_TOPIC,topics/importance-04b.R,RETURN,NOT_RUN
+07-cross-redundancy.Rmd,cca_redundancy-03,cca_redundancy,Y-side first-component redundancy,importance-04b,29,NORMAL_TOPIC,topics/importance-04b.R,RETURN,NOT_RUN
+08-dimension-inference.Rmd,cca_infer-01,cca_infer,Synthetic agricultural classical inference illustration,inference-validation,68,NORMAL_TOPIC,topics/inference-validation.R,RETURN,NOT_RUN
+08-dimension-inference.Rmd,cca_infer-02,cca_infer,Botanical asymptotic output illustration,inference-validation,70,NORMAL_TOPIC,topics/inference-validation.R,RETURN,NOT_RUN
+08-dimension-inference.Rmd,cca_infer-03,cca_infer,Vehicle asymptotic output illustration,inference-validation,72,NORMAL_TOPIC,topics/inference-validation.R,RETURN,NOT_RUN
+09-permutation.Rmd,cca_permutation_sequential-01,cca_permutation_sequential,Roy sequential test on strong iid signal,inference-06c,35,NORMAL_TOPIC,topics/inference-06c.R,RETURN,NOT_RUN
+09-permutation.Rmd,cca_permutation_sequential-02,cca_permutation_sequential,Wilks sequential joint test,inference-06c,37,NORMAL_TOPIC,topics/inference-06c.R,RETURN,NOT_RUN
+09-permutation.Rmd,cca_permutation_sequential-03,cca_permutation_sequential,Roy test under iid global null,inference-06c,44,NORMAL_TOPIC,topics/inference-06c.R,RETURN,NOT_RUN
+10-ridge-shrinkage.Rmd,cca_ridge-01,cca_ridge,High-dimensional regularization,core-methods,116,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+10-ridge-shrinkage.Rmd,cca_ridge-02,cca_ridge,Near-collinear variables,core-methods,119,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+10-ridge-shrinkage.Rmd,cca_ridge-03,cca_ridge,Observed vehicle scales,core-methods,122,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+11-sparse-cca.Rmd,cca_sparse_support-01,cca_sparse_support,Zero-penalty dense reference,sparse-support-09a,14,NORMAL_TOPIC,topics/sparse-support-09a.R,RETURN,NOT_RUN
+11-sparse-cca.Rmd,cca_sparse_support-02,cca_sparse_support,Elastic net with nonzero penalty,sparse-support-09a,16,NORMAL_TOPIC,topics/sparse-support-09a.R,RETURN,NOT_RUN
+11-sparse-cca.Rmd,cca_sparse_support-03,cca_sparse_support,Shared coordinate groups,sparse-support-09a,18,NORMAL_TOPIC,topics/sparse-support-09a.R,RETURN,NOT_RUN
+12-group-sparse.Rmd,cca_group_sparse-01,cca_group_sparse,Grouped high-dimensional inputs,core-methods,161,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+12-group-sparse.Rmd,cca_group_sparse-02,cca_group_sparse,Grouped sparse generator,core-methods,168,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+12-group-sparse.Rmd,cca_group_sparse-03,cca_group_sparse,Grouped collinear variables,core-methods,174,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+13-resistant-cca.Rmd,cca_robust-01,cca_robust,Contamination sensitivity,core-methods,209,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+13-resistant-cca.Rmd,cca_robust-02,cca_robust,Heavy-tailed data,core-methods,211,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+13-resistant-cca.Rmd,cca_robust-03,cca_robust,Synthetic agricultural reference,core-methods,213,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+14-rank-copula.Rmd,cca_rank-01,cca_rank,Linear reference under rank transformation,core-methods,180,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+14-rank-copula.Rmd,cca_rank-02,cca_rank,Synthetic soil and plant data,core-methods,182,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+14-rank-copula.Rmd,cca_rank-03,cca_rank,Botanical rank association,core-methods,184,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+15-kernel-cca.Rmd,cca_kernel-01,cca_kernel,RBF on nonmonotone association,core-methods,249,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+15-kernel-cca.Rmd,cca_kernel-02,cca_kernel,Linear kernel reference,core-methods,251,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+15-kernel-cca.Rmd,cca_kernel-03,cca_kernel,Polynomial kernel on agricultural blocks,core-methods,253,NORMAL_TOPIC,topics/core-methods.R,RETURN,NOT_RUN
+16-probabilistic-bayesian.Rmd,cca_probabilistic-01,cca_probabilistic,Synthetic agriculture latent covariance,advanced-methods,61,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+16-probabilistic-bayesian.Rmd,cca_probabilistic-02,cca_probabilistic,Botanical covariance model,advanced-methods,65,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+16-probabilistic-bayesian.Rmd,cca_probabilistic-03,cca_probabilistic,Vehicle covariance model,advanced-methods,68,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+17-deep-cca.Rmd,cca_deep-01,cca_deep,Linear callback with explicit transform,advanced-methods,106,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+17-deep-cca.Rmd,cca_deep-02,cca_deep,Fit-only callback on botanical data,advanced-methods,110,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+17-deep-cca.Rmd,cca_deep-03,cca_deep,Fit-only callback on unequal vehicle block widths,advanced-methods,114,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+18-functional-cca.Rmd,cca_functional-01,cca_functional,Simulated curves and supplied grids,advanced-methods,156,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+18-functional-cca.Rmd,cca_functional-02,cca_functional,Sinusoidal noisy curves,advanced-methods,163,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+18-functional-cca.Rmd,cca_functional-03,cca_functional,Polynomial curves with ridge,advanced-methods,170,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+19-dynamic-cca.Rmd,cca_dynamic-01,cca_dynamic,One-step lag on ordered economic data,advanced-methods,176,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+19-dynamic-cca.Rmd,cca_dynamic-02,cca_dynamic,Zero-lag weather association,advanced-methods,180,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+19-dynamic-cca.Rmd,cca_dynamic-03,cca_dynamic,Two-step lag on simulated autoregressive data,advanced-methods,194,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+20-mixed-data.Rmd,cca_mixed-01,cca_mixed,Binary/binary blocks,advanced-methods,138,CONDITIONAL_GUARD,topics/advanced-methods.R,RETURN,NOT_RUN
+20-mixed-data.Rmd,cca_mixed-02,cca_mixed,Continuous treatment of zero-inflated blocks,advanced-methods,142,CONDITIONAL_GUARD,topics/advanced-methods.R,RETURN,NOT_RUN
+20-mixed-data.Rmd,cca_mixed-03,cca_mixed,Continuous/binary mixed blocks,advanced-methods,150,CONDITIONAL_GUARD,topics/advanced-methods.R,RETURN,NOT_RUN
+21-multiblock.Rmd,cca_maxvar-01,cca_maxvar,Three-block standardized consensus,multiblock-09e,25,NORMAL_TOPIC,topics/multiblock-09e.R,RETURN,NOT_RUN
+21-multiblock.Rmd,cca_maxvar-02,cca_maxvar,Two-block one-dimensional consensus,multiblock-09e,27,NORMAL_TOPIC,topics/multiblock-09e.R,RETURN,NOT_RUN
+21-multiblock.Rmd,cca_maxvar-03,cca_maxvar,Three-block unscaled consensus,multiblock-09e,28,NORMAL_TOPIC,topics/multiblock-09e.R,RETURN,NOT_RUN
+22-tensor.Rmd,cca_multiway-01,cca_multiway,Independent tensors with one ridge dimension,advanced-methods,244,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+22-tensor.Rmd,cca_multiway-02,cca_multiway,Shared latent tensors with two ridge dimensions,advanced-methods,251,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+22-tensor.Rmd,cca_multiway-03,cca_multiway,Small full-rank matricized classical fit,advanced-methods,258,NORMAL_TOPIC,topics/advanced-methods.R,RETURN,NOT_RUN
+23-partial-cca.Rmd,cca_partial-01,cca_partial,Single nuisance classical adjustment,partial-cca,31,NORMAL_TOPIC,topics/partial-cca.R,RETURN,NOT_RUN
+23-partial-cca.Rmd,cca_partial-02,cca_partial,Single nuisance ridge adjustment,partial-cca,33,NORMAL_TOPIC,topics/partial-cca.R,RETURN,NOT_RUN
+23-partial-cca.Rmd,cca_partial-03,cca_partial,Continuous and categorical nuisance adjustment,partial-cca,39,NORMAL_TOPIC,topics/partial-cca.R,RETURN,NOT_RUN
+24-experimental-design.Rmd,cca_experimental-01,cca_experimental,Mean-level ridge,experimental,29,NORMAL_TOPIC,topics/experimental.R,RETURN,NOT_RUN
+24-experimental-design.Rmd,cca_experimental-02,cca_experimental,Individual-level estimand,experimental,31,NORMAL_TOPIC,topics/experimental.R,RETURN,NOT_RUN
+24-experimental-design.Rmd,cca_experimental-03,cca_experimental,Fifteen-group two-dimensional ridge,experimental,40,NORMAL_TOPIC,topics/experimental.R,RETURN,NOT_RUN
+25-means-replicates.Rmd,cca_cluster_means-01,cca_cluster_means,Mean-level clusters with supplementary replicates,clustering-07b,32,NORMAL_TOPIC,topics/clustering-07b.R,RETURN,NOT_RUN
+25-means-replicates.Rmd,cca_cluster_means-02,cca_cluster_means,Mean-level Ward partition,clustering-07b,33,NORMAL_TOPIC,topics/clustering-07b.R,RETURN,NOT_RUN
+25-means-replicates.Rmd,cca_cluster_means-03,cca_cluster_means,Weighted means and supplementary replicates,clustering-07b,35,NORMAL_TOPIC,topics/clustering-07b.R,RETURN,NOT_RUN
+26-adjusted-means.Rmd,cca_adjusted_means-01,cca_adjusted_means,Block adjustment,experimental-adjustment,29,NORMAL_TOPIC,topics/experimental-adjustment.R,RETURN,NOT_RUN
+26-adjusted-means.Rmd,cca_adjusted_means-02,cca_adjusted_means,Block and numeric covariate adjustment,experimental-adjustment,35,NORMAL_TOPIC,topics/experimental-adjustment.R,RETURN,NOT_RUN
+26-adjusted-means.Rmd,cca_adjusted_means-03,cca_adjusted_means,Numeric covariate adjustment,experimental-adjustment,36,NORMAL_TOPIC,topics/experimental-adjustment.R,RETURN,NOT_RUN
+27-multilevel.Rmd,cca_multilevel-01,cca_multilevel,Declared unit decomposition,multilevel-cca,37,NORMAL_TOPIC,topics/multilevel-cca.R,RETURN,NOT_RUN
+27-multilevel.Rmd,cca_multilevel-02,cca_multilevel,Alternative factor grouping A,multilevel-cca,45,NORMAL_TOPIC,topics/multilevel-cca.R,RETURN,NOT_RUN
+27-multilevel.Rmd,cca_multilevel-03,cca_multilevel,Alternative factor grouping B,multilevel-cca,46,NORMAL_TOPIC,topics/multilevel-cca.R,RETURN,NOT_RUN
+28-variable-importance.Rmd,cca_importance-01,cca_importance,Correlation-squared aggregation,importance-04c,31,NORMAL_TOPIC,topics/importance-04c.R,RETURN,NOT_RUN
+28-variable-importance.Rmd,cca_importance-02,cca_importance,Equal axis weighting,importance-04c,33,NORMAL_TOPIC,topics/importance-04c.R,RETURN,NOT_RUN
+28-variable-importance.Rmd,cca_importance-03,cca_importance,Custom weighting,importance-04c,34,NORMAL_TOPIC,topics/importance-04c.R,RETURN,NOT_RUN
+29-threshold-selection.Rmd,cca_select_variables-01,cca_select_variables,Single loading threshold,cca-05a,33,NORMAL_TOPIC,topics/cca-05a.R,RETURN,NOT_RUN
+29-threshold-selection.Rmd,cca_select_variables-02,cca_select_variables,Any of two structural rules,cca-05a,35,NORMAL_TOPIC,topics/cca-05a.R,RETURN,NOT_RUN
+29-threshold-selection.Rmd,cca_select_variables-03,cca_select_variables,Aggregate redundancy top-k,cca-05a,37,NORMAL_TOPIC,topics/cca-05a.R,RETURN,NOT_RUN
+30-ranking-consensus.Rmd,cca_rank_consensus-01,cca_rank_consensus,Mean rank consensus,cca-05d,24,NORMAL_TOPIC,topics/cca-05d.R,RETURN,NOT_RUN
+30-ranking-consensus.Rmd,cca_rank_consensus-02,cca_rank_consensus,Weighted rank consensus,cca-05d,25,NORMAL_TOPIC,topics/cca-05d.R,RETURN,NOT_RUN
+30-ranking-consensus.Rmd,cca_rank_consensus-03,cca_rank_consensus,Pareto consensus,cca-05d,26,NORMAL_TOPIC,topics/cca-05d.R,RETURN,NOT_RUN
+31-bootstrap.Rmd,cca_bootstrap_ci-01,cca_bootstrap_ci,Native percentile summaries,inference-06c,33,NORMAL_TOPIC,topics/inference-06c.R,RETURN,NOT_RUN
+31-bootstrap.Rmd,cca_bootstrap_ci-02,cca_bootstrap_ci,Basic bounds with raw domain flag,inference-06c,39,NORMAL_TOPIC,topics/inference-06c.R,RETURN,NOT_RUN
+31-bootstrap.Rmd,cca_bootstrap_ci-03,cca_bootstrap_ci,Matched-axis percentile summaries,inference-06c,41,NORMAL_TOPIC,topics/inference-06c.R,RETURN,NOT_RUN
+32-alignment-subspace.Rmd,cca_align_bootstrap-01,cca_align_bootstrap,Default paired alignment ledger,alignment-06b,29,NORMAL_TOPIC,topics/alignment-06b.R,RETURN,NOT_RUN
+32-alignment-subspace.Rmd,cca_align_bootstrap-02,cca_align_bootstrap,Alternative weak-gap threshold,alignment-06b,37,NORMAL_TOPIC,topics/alignment-06b.R,RETURN,NOT_RUN
+32-alignment-subspace.Rmd,cca_align_bootstrap-03,cca_align_bootstrap,Ridge alignment with similarity threshold,alignment-06b,38,NORMAL_TOPIC,topics/alignment-06b.R,RETURN,NOT_RUN
+33-bootstrap-selection.Rmd,cca_bootstrap_importance-01,cca_bootstrap_importance,Component-level importance and ranks,bootstrap-importance-06d,35,NORMAL_TOPIC,topics/bootstrap-importance-06d.R,RETURN,NOT_RUN
+33-bootstrap-selection.Rmd,cca_bootstrap_importance-02,cca_bootstrap_importance,Aggregate consensus,bootstrap-importance-06d,38,NORMAL_TOPIC,topics/bootstrap-importance-06d.R,RETURN,NOT_RUN
+33-bootstrap-selection.Rmd,cca_bootstrap_importance-03,cca_bootstrap_importance,Loading-only first-axis top-one,bootstrap-importance-06d,42,NORMAL_TOPIC,topics/bootstrap-importance-06d.R,RETURN,NOT_RUN
+34-clustering.Rmd,cca_cluster-01,cca_cluster,Joint-score k-means,clustering-07a,27,NORMAL_TOPIC,topics/clustering-07a.R,RETURN,NOT_RUN
+34-clustering.Rmd,cca_cluster-02,cca_cluster,X-side Ward clustering,clustering-07a,28,NORMAL_TOPIC,topics/clustering-07a.R,RETURN,NOT_RUN
+34-clustering.Rmd,cca_cluster-03,cca_cluster,Unstandardized Y-side average clustering,clustering-07a,29,NORMAL_TOPIC,topics/clustering-07a.R,RETURN,NOT_RUN
+35-visualization-2d.Rmd,cca_vectors_2d-01,cca_vectors_2d,Y-side associations,visualization-08a,33,CONDITIONAL_GUARD,topics/visualization-08a.R,RETURN,NOT_RUN
+35-visualization-2d.Rmd,cca_vectors_2d-02,cca_vectors_2d,X-side associations,visualization-08a,41,CONDITIONAL_GUARD,topics/visualization-08a.R,RETURN,NOT_RUN
+35-visualization-2d.Rmd,cca_vectors_2d-03,cca_vectors_2d,Selected X variable,visualization-08a,42,CONDITIONAL_GUARD,topics/visualization-08a.R,RETURN,NOT_RUN
+36-visualization-3d.Rmd,cca_ellipsoid-01,cca_ellipsoid,Small deterministic two-dimensional cloud,geometry-06e,32,NORMAL_TOPIC,topics/geometry-06e.R,RETURN,NOT_RUN
+36-visualization-3d.Rmd,cca_ellipsoid-02,cca_ellipsoid,Three-dimensional Gaussian cloud,geometry-06e,42,NORMAL_TOPIC,topics/geometry-06e.R,RETURN,NOT_RUN
+36-visualization-3d.Rmd,cca_ellipsoid-03,cca_ellipsoid,Singular line cloud with suppression,geometry-06e,43,NORMAL_TOPIC,topics/geometry-06e.R,RETURN_SINGULAR_REGION,NOT_RUN
+37-cross-validation.Rmd,cca_validate-01,cca_validate,Classical fixed estimator folds,inference-validation,179,NORMAL_TOPIC,topics/inference-validation.R,RETURN,NOT_RUN
+37-cross-validation.Rmd,cca_validate-02,cca_validate,High-dimensional ridge folds,inference-validation,184,NORMAL_TOPIC,topics/inference-validation.R,RETURN,NOT_RUN
+37-cross-validation.Rmd,cca_validate-03,cca_validate,Nonlinear kernel folds,inference-validation,190,NORMAL_TOPIC,topics/inference-validation.R,RETURN,NOT_RUN
+38-agriculture-environment.Rmd,cca_agri_data-01,cca_agri_data,Inspect generated variable names and treatment labels,teaching-tours,96,NORMAL_TOPIC,topics/teaching-tours.R,RETURN,NOT_RUN
+38-agriculture-environment.Rmd,cca_agri_data-02,cca_agri_data,Descriptive treatment means,teaching-tours,102,NORMAL_TOPIC,topics/teaching-tours.R,RETURN,NOT_RUN
+38-agriculture-environment.Rmd,cca_agri_data-03,cca_agri_data,Fixed train and supplementary projection,teaching-tours,106,NORMAL_TOPIC,topics/teaching-tours.R,RETURN,NOT_RUN
+39-simulation-sample-size.Rmd,cca_learning_curve-01,cca_learning_curve,Classical moderate size grid,learning-10d,29,NORMAL_TOPIC,topics/learning-10d.R,RETURN,NOT_RUN
+39-simulation-sample-size.Rmd,cca_learning_curve-02,cca_learning_curve,Ridge strong size grid,learning-10d,30,NORMAL_TOPIC,topics/learning-10d.R,RETURN,NOT_RUN
+39-simulation-sample-size.Rmd,cca_learning_curve-03,cca_learning_curve,Joint shrinkage null grid,learning-10d,39,NORMAL_TOPIC,topics/learning-10d.R,RETURN,NOT_RUN
+40-publication-reporting.Rmd,cca_report-01,cca_report,Exploratory bootstrap report,publication,197,NORMAL_TOPIC,topics/publication.R,RETURN,NOT_RUN
+40-publication-reporting.Rmd,cca_report-02,cca_report,External validation and permutation diagnostic report,publication,206,NORMAL_TOPIC,topics/publication.R,RETURN,NOT_RUN
+40-publication-reporting.Rmd,cca_report-03,cca_report,Kernel association report,publication,212,NORMAL_TOPIC,topics/publication.R,RETURN,NOT_RUN

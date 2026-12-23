@@ -1,0 +1,8 @@
+args<-commandArgs(trailingOnly=TRUE);if(length(args)!=1L) stop("Supply extracted CCAflow directory.")
+pkg<-normalizePath(args[1],mustWork=TRUE);if(!requireNamespace("testthat",quietly=TRUE)) stop("Install testthat first.")
+lib<-tempfile("ccaflow-library-");dir.create(lib)
+utils::install.packages(pkg,repos=NULL,type="source",lib=lib)
+.libPaths(c(lib,.libPaths()));library(CCAflow)
+stopifnot(as.character(utils::packageVersion("CCAflow"))=="0.9.0.9003")
+testthat::test_dir(file.path(pkg,"tests","testthat"),stop_on_failure=TRUE)
+print(sessionInfo())

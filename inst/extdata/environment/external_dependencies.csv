@@ -1,0 +1,9 @@
+component,profile,requirement,source,runtime
+Python,python,3.11 candidate interpreter,local explicit virtualenv,NOT_RUN
+cca-zoo,python,==2.5.0 candidate; 4.x blocked,PyPI and version 2.5 documentation; not a certified pin,NOT_RUN
+numpy/scipy/scikit-learn,python,resolve from selected distribution metadata; capture exact installed versions,PyPI transitive requirements,NOT_RUN
+torch/lightning,deep,user encoder-specific; no universal pin,cca_deep callbacks/model contract,NOT_RUN
+Rtools/C++,stan,match installed R version; compile test required,CRAN Rtools and RStan instructions,NOT_RUN
+StanHeaders/Rcpp/RcppEigen,stan,resolve rstan dependency set; record exact versions,rstan installed DESCRIPTION,NOT_RUN
+Pandoc,reports,available for HTML/Word and self-contained widgets,rmarkdown and htmlwidgets,NOT_RUN
+TeX,reports,optional for PDF vignette builds; not required for static ggplot PDF export,local render workflow,NOT_RUN

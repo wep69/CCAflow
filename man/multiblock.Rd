@@ -56,6 +56,8 @@ cca_multiblock_stability(object, type = c("bootstrap", "stability"),
 \value{A multiblock wrapper retaining the external-engine fit and method metadata.}
 \details{These functions require optional packages and preserve the external fit rather than silently translating unsupported inferential quantities into the two-block interface.}
 \examples{
+# Reproducible topic setup; numerical output requires local R validation.
+set.seed(1262026)
 ## Multiblock datasets used across the examples
 tb <- cca_simulate(n = 60, scenario = "three_blocks", rho = 0.7, seed = 1)$blocks
 ir_bl <- list(sepal = as.matrix(iris[, 1:2]), petal = as.matrix(iris[, 3:4]))
@@ -181,8 +183,8 @@ if (requireNamespace("RGCCA", quietly = TRUE)) {
   st <- cca_multiblock_stability(fit, type = "stability", n_boot = 10)
   print(st)
 
-  fit <- cca_rgcca(ir_bl, ncomp = 2)
-  bs <- cca_multiblock_stability(fit, type = "bootstrap", n_boot = 10)
+  fit <- cca_rgcca(ir_bl, ncomp = 1)
+  bs <- cca_multiblock_stability(fit, type = "bootstrap", n_boot = 20)
   bs$stats
 }
 }

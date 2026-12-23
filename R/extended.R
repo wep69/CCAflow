@@ -13,6 +13,10 @@ cca_probabilistic <- function(X, Y, ncomp = 2, center = TRUE, scale = TRUE,
                               na_action = c("fail", "complete"), max_iter = 500,
                               tol = 1e-6, psi_floor = 1e-6, seed = 1) {
   prep <- .cca_preprocess_pair(X, Y, center, scale, match.arg(na_action))
+  .cca_component_count(ncomp);if(is.null(ncomp)) .cca_stop("ncomp required.")
+  .cca_scalar_number(max_iter,"max_iter",1,.Machine$integer.max);if(max_iter!=floor(max_iter)) .cca_stop("max_iter must be integer.")
+  .cca_scalar_number(tol,"tol",.Machine$double.eps,1);.cca_scalar_number(psi_floor,"psi_floor",.Machine$double.eps)
+  if(!isTRUE(center)) .cca_warn("pCCA uses a zero-mean model in the supplied coordinate space.")
   Z <- cbind(prep$Xs, prep$Ys)
   n <- nrow(Z); p <- ncol(prep$Xs); q <- ncol(prep$Ys); d <- p + q
   k <- min(as.integer(ncomp), p, q)
@@ -51,7 +55,7 @@ cca_probabilistic <- function(X, Y, ncomp = 2, center = TRUE, scale = TRUE,
     C[seq_len(p), seq_len(p)] <- C[seq_len(p), seq_len(p)] + Psi_x
     C[p + seq_len(q), p + seq_len(q)] <- C[p + seq_len(q), p + seq_len(q)] + Psi_y
     ll[it] <- .cca_loglik_gaussian(S, C, n)
-    if (it > 1 && abs(ll[it] - ll[it - 1]) <= tol * (1 + abs(ll[it - 1]))) {
+    if (it > 1 && ll[it] >= ll[it-1] - 1e-10*(1+abs(ll[it-1])) && abs(ll[it] - ll[it - 1]) <= tol * (1 + abs(ll[it - 1]))) {
       converged <- TRUE
       ll <- ll[seq_len(it)]
       break
@@ -75,6 +79,10 @@ cca_probabilistic <- function(X, Y, ncomp = 2, center = TRUE, scale = TRUE,
                   model_cov_x = Sxx, model_cov_y = Syy, model_cov_xy = Sxy),
     inference_scope = "model-based"
   )
+  fit$model_correlations <- sol$cor
+  fit$model_correlation_scope <- "model_covariance_not_observed_scores"
+  fit$likelihood_decreases <- which(diff(ll)< -1e-8*(1+abs(head(ll,-1))))
+  if(length(fit$likelihood_decreases) || !converged) .cca_warn("pCCA EM did not demonstrate monotone convergence; inspect log_likelihood.")
   fit$refit_params <- fit$tuning
   fit
 }
@@ -87,6 +95,9 @@ cca_bayes <- function(X, Y, ncomp = 2, center = TRUE, scale = TRUE,
                       max_posterior_draws = 1000, ...) {
   .cca_require("rstan", "cca_bayes")
   prep <- .cca_preprocess_pair(X, Y, center, scale, match.arg(na_action))
+  .cca_component_count(ncomp);if(is.null(ncomp)) .cca_stop("ncomp required.")
+  .cca_scalar_number(max_posterior_draws,"max_posterior_draws",1,.Machine$integer.max)
+  if(max_posterior_draws!=floor(max_posterior_draws)) .cca_stop("max_posterior_draws must be integer.")
   k <- min(as.integer(ncomp), ncol(prep$Xs), ncol(prep$Ys))
   stan_file <- system.file("stan", "pcca.stan", package = "CCAflow")
   if (!nzchar(stan_file)) .cca_stop("The bundled Stan model could not be located.")
@@ -106,16 +117,16 @@ cca_bayes <- function(X, Y, ncomp = 2, center = TRUE, scale = TRUE,
       "\"parameters { real x; }\")."), conditionMessage(e))))
   ex <- rstan::extract(sf, pars = c("Wx", "Wy", "sigma_x", "sigma_y"), permuted = TRUE)
   nd <- dim(ex$Wx)[1]
-  use <- seq_len(min(nd, as.integer(max_posterior_draws)))
+  if(nd<1) .cca_stop("No posterior draws.")
+  use <- unique(as.integer(round(seq(1,nd,length.out=min(nd,max_posterior_draws)))))
   rho_draws <- matrix(NA_real_, length(use), k)
   Sxx_sum <- matrix(0, ncol(prep$Xs), ncol(prep$Xs))
   Syy_sum <- matrix(0, ncol(prep$Ys), ncol(prep$Ys))
   Sxy_sum <- matrix(0, ncol(prep$Xs), ncol(prep$Ys))
   for (ii in seq_along(use)) {
     s <- use[ii]
-    Wx <- ex$Wx[s, , , drop = FALSE][1, , ]
-    Wy <- ex$Wy[s, , , drop = FALSE][1, , ]
-    if (k == 1) { Wx <- matrix(Wx, ncol = 1); Wy <- matrix(Wy, ncol = 1) }
+    Wx <- matrix(ex$Wx[s,,,drop=FALSE],nrow=ncol(prep$Xs),ncol=k)
+    Wy <- matrix(ex$Wy[s,,,drop=FALSE],nrow=ncol(prep$Ys),ncol=k)
     sx <- as.numeric(ex$sigma_x[s, ]); sy <- as.numeric(ex$sigma_y[s, ])
     Sxx <- Wx %*% t(Wx) + diag(sx^2, length(sx))
     Syy <- Wy %*% t(Wy) + diag(sy^2, length(sy))
@@ -137,10 +148,26 @@ cca_bayes <- function(X, Y, ncomp = 2, center = TRUE, scale = TRUE,
                   posterior_mean_cov_x = Sxx, posterior_mean_cov_y = Syy,
                   posterior_mean_cov_xy = Sxy), inference_scope = "bayesian"
   )
+  fit$model_correlations <- sol$cor
+  fit$model_correlation_scope <- "posterior_mean_covariance_not_posterior_mean_root"
+  fit$posterior_draw_indices <- use
+  fit$posterior_scope <- "ordered_covariance_roots_not_identified_latent_axes"
+  fit$sampler_diagnostics <- tryCatch({sp<-rstan::get_sampler_params(sf,inc_warmup=FALSE);list(divergences=sum(vapply(sp,function(z)sum(z[,"divergent__"]),numeric(1))),chains=length(sp))},error=function(e)list(error=conditionMessage(e)))
   class(fit) <- c("cca_bayes", "cca_fit")
   fit
 }
 
+# Strict external encoder output contract, preserving component orientation at prediction.
+.cca_encoder_scores <- function(U,V,n,k) {
+  U<-as.matrix(U);V<-as.matrix(V);.cca_component_count(k);if(is.null(k)) .cca_stop("Encoder ncomp required.")
+  if(!is.numeric(U)||!is.numeric(V)||nrow(U)!=n||nrow(V)!=n||ncol(U)<k||ncol(V)<k||any(!is.finite(U))||any(!is.finite(V))) .cca_stop("Encoder scores have invalid shape or nonfinite entries.")
+  U<-U[,seq_len(k),drop=FALSE];V<-V[,seq_len(k),drop=FALSE]
+  list(x=U,y=V)
+}
+.cca_encoder_orient <- function(U,V) {
+  r<-.cca_cor_cols(U,V);if(any(!is.finite(r))) .cca_stop("Encoder produced constant or undefined score components.")
+  list(sign=ifelse(r<0,-1,1),cor=abs(r))
+}
 #' Deep CCA adapter for a user-configured Python/R deep model
 #' @export
 cca_deep <- function(X, Y, model = NULL, model_factory = NULL,
@@ -169,8 +196,8 @@ cca_deep <- function(X, Y, model = NULL, model_factory = NULL,
     U <- as.matrix(tr[[1]]); V <- as.matrix(tr[[2]])
     fitted_model <- model
   }
-  m <- min(ncomp, ncol(U), ncol(V)); U <- U[, seq_len(m), drop = FALSE]; V <- V[, seq_len(m), drop = FALSE]
-  rho <- abs(.cca_cor_cols(U, V))
+  m <- ncomp; z<-.cca_encoder_scores(U,V,nrow(prep$X),m);U<-z$x;V<-z$y
+  ori<-.cca_encoder_orient(U,V);V<-sweep(V,2,ori$sign,"*");rho<-ori$cor
   out <- list(call = match.call(), method = "deep", engine = "user-configured-deep-model",
               n = nrow(prep$X), p = ncol(prep$X), q = ncol(prep$Y), X = prep$X, Y = prep$Y,
               Xs = prep$Xs, Ys = prep$Ys, center_x = prep$center_x, center_y = prep$center_y,
@@ -181,9 +208,10 @@ cca_deep <- function(X, Y, model = NULL, model_factory = NULL,
               cross_loadings_x = stats::cor(prep$Xs, V), cross_loadings_y = stats::cor(prep$Ys, U),
               variance_extracted_x = colMeans(stats::cor(prep$Xs, U)^2),
               variance_extracted_y = colMeans(stats::cor(prep$Ys, V)^2),
-              redundancy_x = colMeans(stats::cor(prep$Xs, U)^2) * rho^2,
-              redundancy_y = colMeans(stats::cor(prep$Ys, V)^2) * rho^2,
-              communality_x = rowSums(stats::cor(prep$Xs, U)^2), communality_y = rowSums(stats::cor(prep$Ys, V)^2),
+              redundancy_x = colMeans(stats::cor(prep$Xs, V)^2),
+              redundancy_y = colMeans(stats::cor(prep$Ys, U)^2),
+              communality_x = .cca_projection_r2(prep$Xs,U)$r2, communality_y = .cca_projection_r2(prep$Ys,V)$r2,
+              encoder_sign_y=ori$sign, encoder_ncomp=m,
               model = fitted_model, model_factory = model_factory,
               fit_fun = fit_fun, transform_fun = transform_fun,
               inference_scope = "resampling",
@@ -201,10 +229,11 @@ predict.cca_deep <- function(object, newdata_x = NULL, newdata_y = NULL, ...) {
   if (is.null(newdata_x) || is.null(newdata_y)) .cca_stop("Deep CCA prediction currently requires both paired blocks.")
   X <- .cca_center_scale(.cca_as_matrix(newdata_x, "newdata_x"), center_values = object$center_x, scale_values = object$scale_x)$data
   Y <- .cca_center_scale(.cca_as_matrix(newdata_y, "newdata_y"), center_values = object$center_y, scale_values = object$scale_y)$data
-  if (!is.null(object$transform_fun)) return(object$transform_fun(object$model, X, Y, ...))
-  .cca_require("reticulate", "predict.cca_deep")
-  tr <- object$model$transform(list(X, Y))
-  list(x = as.matrix(tr[[1]]), y = as.matrix(tr[[2]]))
+  if (!is.null(object$transform_fun)) tr<-object$transform_fun(object$model, X, Y, ...) else {
+    .cca_require("reticulate", "predict.cca_deep");tr<-object$model$transform(list(X,Y))
+  }
+  z<-.cca_encoder_scores(tr[[1]],tr[[2]],nrow(X),object$encoder_ncomp %||% length(object$correlations))
+  z$y<-sweep(z$y,2,object$encoder_sign_y %||% rep(1,ncol(z$y)),"*");z
 }
 
 
@@ -222,14 +251,7 @@ cca_zoo <- function(X, Y, model = "CCA",
                     na_action = c("fail", "complete")) {
   .cca_require("reticulate", "cca_zoo")
   module <- match.arg(module); na_action <- match.arg(na_action)
-  if (!is.null(python)) reticulate::use_python(python, required = TRUE)
-  has_py <- tryCatch(isTRUE(reticulate::py_available(initialize = FALSE)), error = function(e) FALSE)
-  if (!has_py) {
-    .cca_stop("No Python interpreter is available in the active reticulate configuration. Configure a Python environment with 'cca-zoo' outside CCAflow, then retry.")
-  }
-  if (!reticulate::py_module_available("cca_zoo")) {
-    .cca_stop("Python package 'cca-zoo' is not available in the active reticulate environment. Install/configure it outside CCAflow, then retry.")
-  }
+  environment_info <- .cca_zoo_environment(python)
   prep <- .cca_preprocess_pair(X, Y, center, scale, na_action)
   pymod <- reticulate::import(paste0("cca_zoo.", module), convert = TRUE)
   if (!reticulate::py_has_attr(pymod, model)) {
@@ -248,10 +270,8 @@ cca_zoo <- function(X, Y, model = "CCA",
     .cca_stop(paste0("CCA-Zoo transform failed: ", conditionMessage(e)))
   })
   U <- as.matrix(tr[[1]]); V <- as.matrix(tr[[2]])
-  m <- min(as.integer(ncomp), ncol(U), ncol(V))
-  U <- U[, seq_len(m), drop = FALSE]; V <- V[, seq_len(m), drop = FALSE]
-  rho_signed <- .cca_cor_cols(U, V)
-  sgn <- ifelse(is.finite(rho_signed) & rho_signed < 0, -1, 1)
+  m <- ncomp;z<-.cca_encoder_scores(U,V,nrow(prep$X),m);U<-z$x;V<-z$y
+  ori<-.cca_encoder_orient(U,V);rho_signed<-.cca_cor_cols(U,V);sgn<-ori$sign
   V <- sweep(V, 2, sgn, "*")
   rho <- abs(rho_signed)
   cn <- paste0("CV", seq_len(m)); colnames(U) <- colnames(V) <- cn
@@ -282,20 +302,23 @@ cca_zoo <- function(X, Y, model = "CCA",
               center_x = prep$center_x, center_y = prep$center_y,
               scale_x = prep$scale_x, scale_y = prep$scale_y,
               weights_x = Wx, weights_y = Wy,
-              raw_weights_x = if (!is.null(Wx)) sweep(Wx, 1, prep$scale_x, "/") else NULL,
-              raw_weights_y = if (!is.null(Wy)) sweep(Wy, 1, prep$scale_y, "/") else NULL,
+              raw_weights_x = NULL, raw_weights_y = NULL,
+              engine_weights_x=Wx, engine_weights_y=Wy, weight_space="engine_dependent",
               scores_x = U, scores_y = V, correlations = rho,
               loadings_x = Lx, loadings_y = Ly,
               cross_loadings_x = Cx, cross_loadings_y = Cy,
               variance_extracted_x = vex, variance_extracted_y = vey,
-              redundancy_x = vex * rho^2, redundancy_y = vey * rho^2,
-              communality_x = rowSums(Lx^2), communality_y = rowSums(Ly^2),
+              redundancy_x = colMeans(Cx^2), redundancy_y = colMeans(Cy^2),
+              communality_x = .cca_projection_r2(prep$Xs,U)$r2, communality_y = .cca_projection_r2(prep$Ys,V)$r2,
+              encoder_sign_y=sgn, encoder_ncomp=m,
               model = estimator, zoo_module = module, zoo_model = model,
               model_args = model_args, inference_scope = "resampling",
               tuning = list(model = model, module = module, ncomp = m,
                             model_args = model_args, center = center, scale = scale),
               refit_params = list(model = model, module = module, ncomp = m,
                                   model_args = model_args, center = center, scale = scale))
+  out$engine_version <- environment_info$version
+  out$python_executable <- environment_info$python
   class(out) <- c("cca_zoo", "cca_fit")
   out
 }
@@ -307,7 +330,9 @@ predict.cca_zoo <- function(object, newdata_x = NULL, newdata_y = NULL, ...) {
   X <- .cca_center_scale(.cca_as_matrix(newdata_x, "newdata_x"), center_values = object$center_x, scale_values = object$scale_x)$data
   Y <- .cca_center_scale(.cca_as_matrix(newdata_y, "newdata_y"), center_values = object$center_y, scale_values = object$scale_y)$data
   tr <- object$model$transform(reticulate::tuple(X, Y))
-  list(x = as.matrix(tr[[1]]), y = as.matrix(tr[[2]]))
+  z<-.cca_encoder_scores(tr[[1]],tr[[2]],nrow(X),object$encoder_ncomp %||% length(object$correlations))
+  if(is.null(object$encoder_sign_y)) .cca_warn("Legacy Zoo fit has no stored orientation; refit for projection parity.")
+  z$y<-sweep(z$y,2,object$encoder_sign_y %||% rep(1,ncol(z$y)),"*");z
 }
 
 #' Semiparametric sparse CCA for mixed data types
@@ -340,40 +365,36 @@ cca_mixed <- function(X, Y, type_x = "continuous", type_y = "continuous",
                        inference_scope = "method-specific")
   fit$correlations_observed_score <- fit$correlations
   fit$correlations <- as.numeric(res$cancor)
+  fit$model_correlations <- as.numeric(res$cancor)
+  fit$model_correlation_scope <- "latent_mixed_engine_not_observed_proxy_scores"
+  fit$score_scope <- "standardized_observed_linear_proxy_not_latent_scores"
+  fit$weight_space <- "observed_proxy_not_latent_weights"
   class(fit) <- c("cca_mixed", "cca_fit")
   fit
 }
 
 .cca_basis_coefficients <- function(block, time, df = 6, degree = 3) {
-  if (is.matrix(block) || is.data.frame(block)) block <- list(curve = .cca_as_matrix(block, "functional block"))
-  if (!is.list(block) || !length(block)) .cca_stop("Functional blocks must be matrices or lists of matrices.")
-  mats <- lapply(block, .cca_as_matrix, name = "functional curve")
-  n <- unique(vapply(mats, nrow, integer(1)))
-  if (length(n) != 1) .cca_stop("All functional variables in a block must have the same number of subjects.")
-  Tn <- unique(vapply(mats, ncol, integer(1)))
-  if (length(Tn) != 1) .cca_stop("All functional variables in a block must share the same grid length.")
-  if (length(time) != Tn) .cca_stop("time has incompatible length.")
-  B <- splines::bs(time, df = df, degree = degree, intercept = TRUE)
-  G <- .cca_safe_solve(crossprod(B)) %*% t(B)
-  coefs <- lapply(seq_along(mats), function(j) {
-    C <- t(G %*% t(mats[[j]]))
-    nm <- names(mats)[j] %||% paste0("f", j)
-    colnames(C) <- paste0(nm, "_b", seq_len(ncol(C)))
-    C
-  })
-  list(coefs = do.call(cbind, coefs), basis = B, time = time, df = df, degree = degree, names = names(mats))
+  mats <- .cca_curve_mats(block)
+  .cca_component_count(df); .cca_component_count(degree)
+  if(is.null(df)||is.null(degree)||df<degree+1L||df>length(time)||!is.numeric(time)||any(!is.finite(time))||any(diff(time)<=0)||length(time)!=ncol(mats[[1]])) .cca_stop("Invalid functional training grid or spline dimension.")
+  B <- splines::bs(time, df=df, degree=degree, intercept=TRUE)
+  qb<-qr(B);if(qb$rank!=ncol(B)) .cca_stop("Spline basis is rank deficient.")
+  G<-qr.coef(qb,diag(nrow(B)))
+  recipe<-list(basis=B,time=time,df=df,degree=degree,names=names(mats),operator=G)
+  recipe$coefs<-.cca_curve_apply(mats,recipe);recipe
 }
 
 #' Functional CCA using spline basis coefficients
 #' @export
-cca_functional <- function(X, Y, time_x = seq_len(ncol(as.matrix(if (is.list(X)) X[[1]] else X))),
-                           time_y = seq_len(ncol(as.matrix(if (is.list(Y)) Y[[1]] else Y))),
+cca_functional <- function(X, Y, time_x = seq_len(ncol(as.matrix(if (is.list(X) && !is.data.frame(X)) X[[1]] else X))),
+                           time_y = seq_len(ncol(as.matrix(if (is.list(Y) && !is.data.frame(Y)) Y[[1]] else Y))),
                            basis_df_x = 6, basis_df_y = 6, degree = 3,
                            method = c("ridge", "classic"), ncomp = 2,
                            lambda_x = 0.1, lambda_y = 0.1) {
   method <- match.arg(method)
   fx <- .cca_basis_coefficients(X, time_x, basis_df_x, degree)
   fy <- .cca_basis_coefficients(Y, time_y, basis_df_y, degree)
+  .cca_structured_pair_ids(rownames(fx$coefs),rownames(fy$coefs))
   if (method == "ridge") fit <- cca_ridge(fx$coefs, fy$coefs, lambda_x, lambda_y, ncomp)
   else fit <- cca_classic(fx$coefs, fy$coefs, ncomp)
   fit$method <- "functional"; fit$engine <- paste0("spline-basis+", method)
@@ -390,6 +411,9 @@ cca_functional <- function(X, Y, time_x = seq_len(ncol(as.matrix(if (is.list(X))
 #' @export
 cca_dynamic <- function(X, Y, lag = 0L, method = "ridge", ncomp = 2, ...) {
   pair <- .cca_pair(X, Y, finite = TRUE); X <- pair$X; Y <- pair$Y
+  .cca_structured_pair_ids(rownames(X),rownames(Y))
+  .cca_scalar_number(lag,"lag",-.Machine$integer.max,.Machine$integer.max)
+  if(lag!=floor(lag)) .cca_stop("lag must be an integer.")
   lag <- as.integer(lag)
   n <- nrow(X)
   if (abs(lag) >= n - 2) .cca_stop("Absolute lag is too large for the available series length.")
@@ -397,7 +421,7 @@ cca_dynamic <- function(X, Y, lag = 0L, method = "ridge", ncomp = 2, ...) {
   else if (lag < 0) { iy <- seq_len(n + lag); ix <- iy - lag }
   else { ix <- iy <- seq_len(n) }
   fit <- .cca_fit_method(method, X[ix, , drop = FALSE], Y[iy, , drop = FALSE], c(list(ncomp = ncomp), list(...)))
-  fit$dynamic <- list(lag = lag, x_index = ix, y_index = iy)
+  fit$dynamic <- list(lag = lag, x_index = ix, y_index = iy, convention="Y[t+lag] versus X[t]")
   fit$base_method <- fit$method; fit$method <- "dynamic"
   class(fit) <- c("cca_dynamic", class(fit))
   fit
@@ -406,31 +430,12 @@ cca_dynamic <- function(X, Y, lag = 0L, method = "ridge", ncomp = 2, ...) {
 #' Repeated-measures long-to-wide CCA helper
 #' @export
 cca_repeated <- function(data, id, time, x_vars, y_vars, method = "ridge", ncomp = 2, ...) {
-  faltam <- setdiff(c(id, time, x_vars, y_vars), names(data))
-  if (length(faltam))
-    .cca_stop(sprintf("Column(s) not found in data: %s. Available columns: %s.",
-                      paste(faltam, collapse = ", "), paste(names(data), collapse = ", ")))
-  if (!is.data.frame(data)) .cca_stop("data must be a data.frame.")
-  ids <- data[[id]]; times <- data[[time]]
-  uid <- unique(ids); ut <- sort(unique(times))
-  make_block <- function(vars) {
-    out <- matrix(NA_real_, length(uid), length(vars) * length(ut))
-    cn <- character(ncol(out)); k <- 1L
-    for (v in vars) for (tt in ut) {
-      cn[k] <- paste0(v, "_t", tt)
-      for (i in seq_along(uid)) {
-        z <- data[ids == uid[i] & times == tt, v]
-        if (length(z)) out[i, k] <- mean(as.numeric(z), na.rm = TRUE)
-      }
-      k <- k + 1L
-    }
-    colnames(out) <- cn; rownames(out) <- uid; out
-  }
-  X <- make_block(x_vars); Y <- make_block(y_vars)
-  keep <- stats::complete.cases(X, Y)
-  fit <- .cca_fit_method(method, X[keep, , drop = FALSE], Y[keep, , drop = FALSE], c(list(ncomp = ncomp), list(...)))
-  fit$repeated <- list(id = id, time = time, ids = uid[keep], time_levels = ut,
-                       x_vars = x_vars, y_vars = y_vars)
+  z<-.cca_repeated_matrix(data,id,time,x_vars,y_vars)
+  if(length(z$excluded)) .cca_warn("Incomplete subjects were excluded; inspect repeated$excluded_ids.")
+  if(z$duplicate_cells) .cca_warn("Duplicate subject/time cells were averaged; inspect repeated$duplicate_cells.")
+  fit <- .cca_fit_method(method,z$X,z$Y,c(list(ncomp=ncomp),list(...)))
+  fit$repeated <- list(id=id,time=time,ids=z$ids,time_levels=z$time_levels,x_vars=x_vars,y_vars=y_vars,
+                       excluded_ids=z$excluded,duplicate_cells=z$duplicate_cells)
   fit$base_method <- fit$method; fit$method <- "repeated"
   class(fit) <- c("cca_repeated", class(fit))
   fit
@@ -439,11 +444,8 @@ cca_repeated <- function(data, id, time, x_vars, y_vars, method = "ridge", ncomp
 #' Explicit tensor matricization followed by CCA
 #' @export
 cca_multiway <- function(X, Y, method = "ridge", ncomp = 2, ...) {
-  flatten <- function(A, nm) {
-    if (length(dim(A)) < 2L) .cca_stop(sprintf("%s must have observations in the first array dimension.", nm))
-    n <- dim(A)[1]; matrix(A, nrow = n, dimnames = list(NULL, paste0(tolower(nm), "_", seq_len(prod(dim(A)[-1])))))
-  }
-  Xm <- flatten(X, "X"); Ym <- flatten(Y, "Y")
+  Xm <- .cca_tensor_flatten(X,"X"); Ym <- .cca_tensor_flatten(Y,"Y")
+  .cca_structured_pair_ids(rownames(Xm),rownames(Ym))
   fit <- .cca_fit_method(method, Xm, Ym, c(list(ncomp = ncomp), list(...)))
   fit$multiway <- list(dim_x = dim(X), dim_y = dim(Y)); fit$base_method <- fit$method; fit$method <- "multiway"
   class(fit) <- c("cca_multiway", class(fit))
@@ -463,21 +465,22 @@ cca_rgcca <- function(blocks, ncomp = 2, connection = NULL, tau = "optimal",
                       sparsity = 1, scheme = "factorial", scale = TRUE,
                       method = "rgcca", ...) {
   .cca_require("RGCCA", "cca_rgcca")
+  blocks <- .cca_multiblock_inputs(blocks,tensor=identical(method,"tgcca"))
   fit <- RGCCA::rgcca(blocks = blocks, connection = connection, tau = tau,
                       ncomp = ncomp, scheme = scheme, scale = scale,
                       method = method, sparsity = sparsity, ...)
   tau_efetivo <- tryCatch(fit$tau, error = function(e) NULL)
   if (is.null(tau_efetivo)) tau_efetivo <- tau
   ncomp_pedido <- ncomp
-  ncomp_efetivo <- tryCatch(ncol(fit$Y[[1]]), error = function(e) NA_integer_)
-  if (!is.na(ncomp_efetivo) && !is.null(ncomp_pedido) && ncomp_efetivo < ncomp_pedido)
-    .cca_warn(sprintf(paste0("ncomp was reduced from %d to %d, the rank supported by the ",
-                             "blocks. The fitted object records the effective value."),
-                      as.integer(ncomp_pedido), as.integer(ncomp_efetivo)))
+  ncomp_by_block <- if(is.list(fit$Y)) vapply(fit$Y,function(z) if(length(dim(z))==2L) ncol(z) else NA_integer_,integer(1)) else NA_integer_
+  ncomp_efetivo <- ncomp_by_block[1L]
+  requested <- if(length(ncomp_pedido)==1L) rep(ncomp_pedido,length(ncomp_by_block)) else ncomp_pedido
+  if(length(requested)==length(ncomp_by_block)&&any(ncomp_by_block<requested,na.rm=TRUE))
+    .cca_warn("ncomp was reduced in at least one block; inspect ncomp_by_block.")
   out <- list(method = method, engine = "RGCCA::rgcca",
               fit = fit, blocks = blocks, components = fit$Y, weights = fit$a,
               adjusted_weights = fit$astar, AVE = fit$AVE, call = match.call(),
-              tau = tau_efetivo, ncomp = ncomp_efetivo)
+              tau = tau_efetivo, ncomp = ncomp_efetivo, ncomp_by_block=ncomp_by_block, requested_ncomp=ncomp_pedido)
   class(out) <- c("cca_multiblock", "cca_rgcca")
   out
 }
@@ -585,7 +588,10 @@ cca_multiblock_cv <- function(blocks, response, method = "rgcca",
                   prediction_model = prediction_model, metric = metric, k = k,
                   n_run = n_run, n_cores = n_cores, ...),
   warning = function(w) {
-    if (grepl("extra argument", conditionMessage(w), fixed = TRUE)) invokeRestart("muffleWarning")
+    msg <- conditionMessage(w)
+    if (grepl("connection", msg, fixed = TRUE) &&
+        (grepl("extra argument", msg, fixed = TRUE) ||
+         grepl("argumento extra", msg, fixed = TRUE))) invokeRestart("muffleWarning")
   })
 }
 
